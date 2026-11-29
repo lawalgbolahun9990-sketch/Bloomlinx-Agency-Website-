@@ -41,8 +41,8 @@ export default function Hero() {
           measurable results.
         </p>
         <div className="mt-8 flex flex-wrap items-center justify-start gap-x-8 gap-y-4 md:mt-10">
-          <PillButton tone="gold">Book a Discovery Call</PillButton>
-          <TextLink href="#approach" className="text-gold [text-shadow:0_0_8px_rgba(184,146,90,0.45)]">Explore Our Approach</TextLink>
+          <PillButton tone="rose">Book a Discovery Call</PillButton>
+          <TextLink href="#approach" className="text-rose [text-shadow:0_0_8px_rgba(185,75,99,0.48)]">Explore Our Approach</TextLink>
         </div>
       </div>
 
