@@ -52,7 +52,11 @@ function Dropdown({
   return (
     <div className={`group relative ${className}`}>
       <button
-        className="flex items-center gap-1.5 border-0 bg-transparent p-0 text-[0.95rem] font-semibold transition-opacity hover:opacity-65"
+        className={`flex items-center gap-1.5 rounded-full border px-3 py-2 text-[0.95rem] font-semibold transition-all ${
+          heroOverlay
+            ? "border-white/35 shadow-[0_1px_5px_rgba(0,0,0,0.16)]"
+            : "border-forest/45 shadow-[0_1px_5px_rgba(0,0,0,0.16)]"
+        } hover:border-forest/70 hover:shadow-[0_2px_7px_rgba(0,0,0,0.2)]`}
       >
         {label}
         <ChevronDown
@@ -107,21 +111,21 @@ export default function Nav() {
         className={`fixed inset-x-0 top-0 z-50 border-b transition-all duration-300 ${
           scrolled || open
             ? "border-forest/10 bg-cream/85 backdrop-blur-xl"
-            : "border-transparent bg-transparent"
+            : "border-forest/15 bg-transparent"
         }`}
       >
         <div className="mx-auto flex h-[76px] max-w-[1680px] items-center justify-between px-5 md:h-[92px] md:px-12">
           <Logo />
-          <div className="hidden items-center gap-9 font-semibold text-[#1B241E] lg:flex">
-            <Dropdown label="Our Approach" items={approach} className="text-[#1B241E]" />
-            <Dropdown label="Services" items={services} className="text-[#1B241E]" />
-            <a href="#showcase" className="text-[0.95rem] font-semibold text-[#1B241E] transition-opacity hover:opacity-60">
+          <div className={`hero-nav hidden items-center gap-9 font-semibold lg:flex ${scrolled || open ? "text-forest" : "text-cream"}`}>
+            <Dropdown label="Our Approach" items={approach} className="text-[#1B241E]" heroOverlay={!scrolled && !open} />
+            <Dropdown label="Services" items={services} className="text-[#1B241E]" heroOverlay={!scrolled && !open} />
+            <a href="#showcase" className="relative z-20 text-[0.95rem] font-semibold text-[#1B241E] transition-opacity hover:opacity-60">
               Creative Showcase
             </a>
-            <a href="#about" className="text-[0.95rem] text-[#1B241E] transition-opacity hover:opacity-60">
+            <a href="#about" className="relative z-20 text-[0.95rem] text-[#1B241E] transition-opacity hover:opacity-60">
               About
             </a>
-            <a href="#faq" className="text-[0.95rem] text-[#1B241E] transition-opacity hover:opacity-60">
+            <a href="#faq" className="relative z-20 text-[0.95rem] text-[#1B241E] transition-opacity hover:opacity-60">
               FAQ
             </a>
           </div>
