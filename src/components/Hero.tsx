@@ -27,14 +27,14 @@ export default function Hero() {
       <div className="absolute inset-0 hidden bg-[linear-gradient(to_right,rgba(244,234,216,0.95)_0%,rgba(244,234,216,0.8)_30%,rgba(244,234,216,0)_58%)] md:block" />
 
       <div className="relative z-10 mx-auto flex w-full max-w-[1680px] flex-1 flex-col justify-center px-5 pb-10 pt-[120px] md:px-12 md:pt-[150px]">
-        <h1 className="display flex max-w-[min(100%,43rem)] flex-col items-start text-left leading-[0.86]">
-          <span className="mb-5 pl-1 font-sans text-[clamp(1.15rem,2vw,1.65rem)] font-medium tracking-[-0.02em] text-forest/80">
-            Creator influence
+        <h1 className="display flex max-w-[min(100%,48rem)] flex-col items-start text-left leading-[0.9]">
+          <span className="mb-5 max-w-[36rem] pl-1 font-sans text-[clamp(1.05rem,2vw,1.6rem)] font-medium leading-snug tracking-[-0.02em] text-forest/80">
+            Converting creator influence into
           </span>
-          <span className="pl-1 text-[clamp(2.5rem,4.6vw,4.1rem)] leading-[0.95]">
+          <span className="pl-1 text-[clamp(2.7rem,5.2vw,4.6rem)] leading-[0.94] tracking-[-0.035em]">
             Measurable
           </span>
-          <span className="mt-1 text-[clamp(3.1rem,5.6vw,5rem)] leading-[0.9]">
+          <span className="mt-1 pl-1 text-[clamp(3.6rem,7vw,6.2rem)] leading-[0.88] tracking-[-0.045em]">
             Brand
           </span>
           <span className="mt-1 text-[clamp(4.7rem,9.2vw,8.2rem)] leading-[0.82] tracking-[-0.055em]">
