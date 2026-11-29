@@ -1,4 +1,4 @@
-import { useState, type FormEvent } from "react";
+import { useEffect, useState, type FormEvent } from "react";
 import {
   ArrowUpRight,
   Check,
@@ -250,68 +250,183 @@ export function Showcase() {
 /* ------------------------------------------------------------------ */
 const services = [
   {
-    t: "Creative strategy",
-    d: "Every campaign starts with the brand and its objectives. We connect positioning, audience insight and platform behaviour into a clear creative direction.",
+    stage: "01",
+    name: "Strategy",
+    title: "Start with the right direction.",
+    description:
+      "We turn brand positioning, audience insight and platform behaviour into a clear creative direction for the campaign.",
     tags: ["Positioning", "Audience insight", "Content direction"],
+    image: "/images/campaign.jpg",
+    alt: "Beauty campaign concept and creative direction",
+    note: "THE THINKING",
   },
   {
-    t: "UGC production",
-    d: "Creator-led content developed for beauty brands — from creator selection and briefing to finished assets built for organic and paid use.",
-    tags: ["Creator casting", "Briefing", "Content production"],
+    stage: "02",
+    name: "Creation",
+    title: "Make content people want to watch.",
+    description:
+      "We match brands with relevant creators, shape the brief and produce creator-led assets designed for social-first storytelling.",
+    tags: ["Creator casting", "Briefing", "UGC production"],
+    image: "/images/creator-film.jpg",
+    alt: "Beauty creator filming social-first content",
+    note: "THE CREATIVE",
   },
   {
-    t: "Paid social",
-    d: "TikTok Spark Ads and Meta Partnership Ads that put creator content in front of the audiences who matter most.",
+    stage: "03",
+    name: "Distribution",
+    title: "Put the creative in front of the right people.",
+    description:
+      "We distribute creator content through TikTok Spark Ads and Meta Partnership Ads, connecting strong creative with relevant audiences.",
     tags: ["TikTok Spark Ads", "Meta Partnership Ads"],
+    image: "/images/creator-2.jpg",
+    alt: "Creator-led beauty content prepared for social distribution",
+    note: "THE REACH",
   },
   {
-    t: "Performance focus",
-    d: "Campaign monitoring and ongoing optimisation, so creative and media keep improving together rather than being managed in isolation.",
+    stage: "04",
+    name: "Optimisation",
+    title: "Learn, refine and make it work harder.",
+    description:
+      "We monitor campaign performance, identify what is resonating and refine creative and media decisions as results come in.",
     tags: ["Monitoring", "Optimisation", "Creative iteration"],
+    image: "/images/texture.jpg",
+    alt: "Close-up beauty product texture representing creative iteration",
+    note: "THE IMPROVEMENT",
   },
 ];
 
 export function Services() {
+  const [active, setActive] = useState(0);
+  const [paused, setPaused] = useState(false);
+  const current = services[active];
+
+  useEffect(() => {
+    if (paused) return;
+    const timer = window.setInterval(() => {
+      setActive((index) => (index + 1) % services.length);
+    }, 5500);
+    return () => window.clearInterval(timer);
+  }, [paused]);
+
+  const goTo = (index: number) => {
+    setActive((index + services.length) % services.length);
+  };
+
   return (
     <section id="services" className="bg-paper py-14 md:py-32">
       <div className="mx-auto max-w-[1680px] px-5 md:px-12">
         <Reveal>
-          <SectionHead eyebrow="" className="max-w-4xl">
-            From creative direction <em className="text-rose">to paid distribution.</em>
-          </SectionHead>
-          <p className="mt-8 max-w-2xl text-left text-lg leading-snug text-forest/75">
-            One connected approach instead of disconnected creative and media
-            activities. Every stage has a clear role.
-          </p>
+          <div className="flex flex-col gap-5 md:flex-row md:items-end md:justify-between">
+            <div>
+              <SectionHead eyebrow="" className="max-w-4xl">
+                From creative direction <em className="text-rose">to paid distribution.</em>
+              </SectionHead>
+              <p className="mt-6 max-w-2xl text-left text-base leading-snug text-forest/75 md:mt-8 md:text-lg">
+                One connected campaign journey — from the first strategic decision
+                to the creative, distribution and optimisation that follow.
+              </p>
+            </div>
+            <p className="eyebrow hidden shrink-0 pb-2 md:block">HOW WE WORK / 4 STAGES</p>
+          </div>
         </Reveal>
 
-        <div className="mt-9 border-t border-forest/20 md:mt-20">
-          {services.map((s, i) => (
-            <Reveal key={s.t} delay={i * 60}>
-              <div className="group grid gap-3 border-b border-forest/20 py-6 transition-colors duration-500 hover:bg-cream md:grid-cols-12 md:gap-8 md:px-4 md:py-12">
-                <span className="eyebrow pt-3 opacity-50 md:col-span-1">0{i + 1}</span>
-                <h3 className="display text-3xl transition-transform duration-500 group-hover:translate-x-2 md:col-span-5 md:text-6xl">
-                  {s.t}
-                </h3>
-                <div className="md:col-span-5">
-                  <p className="max-w-2xl text-left leading-snug text-forest/75">{s.d}</p>
-                  <div className="mt-5 flex flex-wrap gap-2">
-                    {s.tags.map((t) => (
-                      <span key={t} className="rounded-full border border-forest/25 px-3.5 py-1.5 text-xs">
-                        {t}
-                      </span>
-                    ))}
-                  </div>
+        <div
+          className="mt-9 overflow-hidden rounded-[24px] bg-forest text-cream md:mt-16 md:rounded-[32px]"
+          onMouseEnter={() => setPaused(true)}
+          onMouseLeave={() => setPaused(false)}
+          onFocusCapture={() => setPaused(true)}
+          onBlurCapture={(event) => {
+            if (!event.currentTarget.contains(event.relatedTarget as Node | null)) {
+              setPaused(false);
+            }
+          }}
+        >
+          <div className="grid lg:grid-cols-[0.88fr_1.12fr]">
+            <div className="flex min-h-[350px] flex-col justify-between p-5 sm:p-8 md:min-h-[470px] md:p-12">
+              <div>
+                <div className="flex items-center gap-3">
+                  <span className="text-xs tracking-[0.2em] text-blush">{current.stage} / 04</span>
+                  <span className="h-px w-10 bg-cream/30" />
+                  <span className="eyebrow text-cream/55">{current.note}</span>
                 </div>
-                <ArrowUpRight
-                  size={28}
-                  strokeWidth={1.3}
-                  className="hidden justify-self-end opacity-0 transition-all duration-500 group-hover:opacity-100 md:col-span-1 md:block"
-                />
+                <p className="mt-10 text-xs font-semibold uppercase tracking-[0.22em] text-blush md:mt-14">
+                  {current.name}
+                </p>
+                <h3 className="display mt-4 max-w-xl text-4xl leading-[1.04] sm:text-5xl md:mt-5 md:text-6xl">
+                  {current.title}
+                </h3>
+                <p className="mt-5 max-w-lg text-sm leading-relaxed text-cream/70 md:mt-7 md:text-base">
+                  {current.description}
+                </p>
+                <div className="mt-6 flex flex-wrap gap-2">
+                  {current.tags.map((tag) => (
+                    <span
+                      key={tag}
+                      className="rounded-full border border-cream/25 px-3 py-1.5 text-[11px] text-cream/80"
+                    >
+                      {tag}
+                    </span>
+                  ))}
+                </div>
               </div>
-            </Reveal>
-          ))}
+
+              <div className="mt-10 flex items-center justify-between gap-5">
+                <div className="flex items-center gap-2" aria-label="Choose a campaign stage">
+                  {services.map((service, index) => (
+                    <button
+                      key={service.stage}
+                      type="button"
+                      onClick={() => goTo(index)}
+                      aria-label={`Show stage ${index + 1}: ${service.name}`}
+                      aria-current={active === index ? "step" : undefined}
+                      className={`h-1.5 rounded-full transition-all duration-300 ${active === index ? "w-10 bg-blush" : "w-5 bg-cream/30 hover:bg-cream/60"}`}
+                    />
+                  ))}
+                </div>
+                <div className="flex items-center gap-2">
+                  <button
+                    type="button"
+                    onClick={() => goTo(active - 1)}
+                    aria-label="Previous stage"
+                    className="grid h-11 w-11 place-items-center rounded-full border border-cream/30 transition-colors hover:bg-cream hover:text-forest"
+                  >
+                    <ArrowUpRight className="rotate-[225deg]" size={18} />
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => goTo(active + 1)}
+                    aria-label="Next stage"
+                    className="grid h-11 w-11 place-items-center rounded-full bg-blush text-forest transition-colors hover:bg-cream"
+                  >
+                    <ArrowUpRight className="rotate-45" size={18} />
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <div className="relative min-h-[280px] overflow-hidden bg-[#292A27] sm:min-h-[380px] lg:min-h-[470px]">
+              <img
+                key={current.image}
+                src={current.image}
+                alt={current.alt}
+                className="absolute inset-0 h-full w-full object-cover transition-opacity duration-700"
+              />
+              <div className="absolute inset-0 bg-gradient-to-t from-forest/65 via-forest/5 to-forest/10" />
+              <div className="absolute left-5 top-5 rounded-full border border-white/35 bg-forest/25 px-4 py-2 text-[10px] font-semibold tracking-[0.2em] text-white backdrop-blur-md md:left-8 md:top-8">
+                BLOOMLINX / {current.stage}
+              </div>
+              <div className="absolute inset-x-5 bottom-5 flex items-end justify-between gap-4 text-white md:inset-x-8 md:bottom-8">
+                <p className="display max-w-xs text-3xl leading-tight md:text-4xl">
+                  {current.name}<span className="text-blush">.</span>
+                </p>
+                <span className="text-xs tracking-[0.18em] text-white/75">0{active + 1} — 04</span>
+              </div>
+            </div>
+          </div>
         </div>
+        <p className="mt-4 text-center text-[11px] text-forest/45 md:text-right">
+          {paused ? "Select a stage or use the arrows to explore." : "Automatically advances · Hover or focus to pause"}
+        </p>
       </div>
     </section>
   );
