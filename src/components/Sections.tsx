@@ -6,45 +6,9 @@ import {
   MessageCircle,
   Play,
   Plus,
-  Sparkles,
 } from "lucide-react";
 import { PillButton, Reveal, SectionHead, TextLink } from "./ui";
 import { Logo } from "./Nav";
-
-/* ------------------------------------------------------------------ */
-/* Marquee                                                             */
-/* ------------------------------------------------------------------ */
-const words = [
-  "Beauty",
-  "UGC production",
-  "Creative strategy",
-  "TikTok Spark Ads",
-  "Meta Partnership Ads",
-  "Beauty culture",
-  "Audience insight",
-  "Paid social",
-  "Content direction",
-  "Performance",
-];
-
-export function Marquee() {
-  const row = [...words, ...words];
-  return (
-    <div className="overflow-hidden bg-forest py-5 text-cream md:py-7">
-      <div className="marquee-track flex">
-        {row.map((w, i) => (
-          <span
-            key={i}
-            className="display flex items-center gap-8 px-4 text-3xl italic md:gap-12 md:px-6 md:text-5xl"
-          >
-            {w}
-            <Sparkles size={18} className="text-blush" />
-          </span>
-        ))}
-      </div>
-    </div>
-  );
-}
 
 /* ------------------------------------------------------------------ */
 /* About / Opportunity — bento                                         */
