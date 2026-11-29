@@ -83,6 +83,7 @@ export function About() {
             />
             <div className="absolute inset-0 bg-gradient-to-t from-forest/70 via-transparent to-transparent" />
             <div className="absolute inset-x-0 bottom-0 p-6 text-cream md:p-9">
+              <p className="eyebrow mb-3 opacity-80">Brand · audience · creative</p>
               <p className="display max-w-md text-3xl md:text-5xl">
                 Beauty is visual. <em>Make every impression count.</em>
               </p>
@@ -92,6 +93,7 @@ export function About() {
 
         <Reveal delay={100} className="md:col-span-5">
           <div className="flex h-full flex-col justify-between rounded-[28px] bg-blush p-7 md:p-9">
+            <p className="eyebrow opacity-70">Who we are</p>
             <div>
               <p className="display mt-10 text-3xl md:text-[2.6rem]">
                 An independent beauty creative &amp; performance advertising agency.
@@ -112,6 +114,7 @@ export function About() {
 
         <Reveal delay={200} className="md:col-span-5">
           <div className="rounded-[28px] bg-forest p-7 text-cream md:p-9">
+            <p className="eyebrow mb-8 opacity-60">How we show up</p>
             <div className="grid grid-cols-3 gap-4">
               {[
                 ["6", "stages, brand to optimisation"],
