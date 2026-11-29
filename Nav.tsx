@@ -1,0 +1,164 @@
+import { useEffect, useState } from "react";
+import { ArrowRight, ChevronDown, Menu, X } from "lucide-react";
+
+export function Logo({ className = "" }: { className?: string }) {
+  return (
+    <a
+      href="#top"
+      className={`font-serif text-[2rem] leading-none tracking-[-0.05em] md:text-[2.4rem] ${className}`}
+      aria-label="Bloomlinx home"
+    >
+      Bloomlinx
+    </a>
+  );
+}
+
+const approach = [
+  { label: "The Bloomlinx lens", href: "#approach" },
+  { label: "Beauty in motion", href: "#showcase" },
+  { label: "Campaign thinking", href: "#campaign" },
+];
+const services = [
+  { label: "Creative strategy", href: "#services" },
+  { label: "UGC production", href: "#services" },
+  { label: "Paid social", href: "#services" },
+  { label: "Performance focus", href: "#services" },
+];
+
+function Dropdown({
+  label,
+  items,
+}: {
+  label: string;
+  items: { label: string; href: string }[];
+}) {
+  return (
+    <div className="group relative">
+      <button className="flex items-center gap-1.5 py-2 text-[0.95rem] transition-opacity hover:opacity-60">
+        {label}
+        <ChevronDown
+          size={15}
+          className="transition-transform duration-300 group-hover:rotate-180"
+        />
+      </button>
+      <div className="invisible absolute left-1/2 top-full z-50 w-56 -translate-x-1/2 translate-y-2 pt-3 opacity-0 transition-all duration-200 group-hover:visible group-hover:translate-y-0 group-hover:opacity-100">
+        <div className="rounded-2xl border border-forest/10 bg-paper p-2 shadow-[0_20px_50px_-20px_rgba(19,36,27,0.35)]">
+          {items.map((i) => (
+            <a
+              key={i.label}
+              href={i.href}
+              className="block rounded-xl px-4 py-2.5 text-sm transition-colors hover:bg-sand/70"
+            >
+              {i.label}
+            </a>
+          ))}
+        </div>
+      </div>
+    </div>
+  );
+}
+
+export default function Nav() {
+  const [scrolled, setScrolled] = useState(false);
+  const [open, setOpen] = useState(false);
+
+  useEffect(() => {
+    const on = () => setScrolled(window.scrollY > 24);
+    on();
+    window.addEventListener("scroll", on, { passive: true });
+    return () => window.removeEventListener("scroll", on);
+  }, []);
+
+  useEffect(() => {
+    document.body.style.overflow = open ? "hidden" : "";
+  }, [open]);
+
+  const mobileLinks = [
+    ["Our Approach", "#approach"],
+    ["Services", "#services"],
+    ["Creative Showcase", "#showcase"],
+    ["Creators", "#creators"],
+    ["About", "#about"],
+    ["FAQ", "#faq"],
+  ];
+
+  return (
+    <>
+      <nav
+        className={`fixed inset-x-0 top-0 z-50 border-b transition-all duration-300 ${
+          scrolled || open
+            ? "border-forest/10 bg-cream/85 backdrop-blur-xl"
+            : "border-forest/15 bg-transparent"
+        }`}
+      >
+        <div className="mx-auto flex h-[76px] max-w-[1680px] items-center justify-between px-5 md:h-[92px] md:px-12">
+          <Logo />
+          <div className="hidden items-center gap-9 lg:flex">
+            <Dropdown label="Our Approach" items={approach} />
+            <Dropdown label="Services" items={services} />
+            <a href="#showcase" className="text-[0.95rem] transition-opacity hover:opacity-60">
+              Creative Showcase
+            </a>
+            <a href="#about" className="text-[0.95rem] transition-opacity hover:opacity-60">
+              About
+            </a>
+            <a href="#faq" className="text-[0.95rem] transition-opacity hover:opacity-60">
+              FAQ
+            </a>
+          </div>
+          <div className="flex items-center gap-3">
+            <a
+              href="#contact"
+              className="group hidden items-center gap-3 rounded-full bg-forest px-6 py-3 text-[0.92rem] font-medium text-cream transition-colors hover:bg-moss sm:inline-flex"
+            >
+              Book a Discovery Call
+              <ArrowRight size={17} className="transition-transform group-hover:translate-x-1" />
+            </a>
+            <button
+              onClick={() => setOpen((o) => !o)}
+              className="grid h-11 w-11 place-items-center rounded-full border border-forest/20 lg:hidden"
+              aria-label="Toggle menu"
+            >
+              {open ? <X size={20} /> : <Menu size={20} />}
+            </button>
+          </div>
+        </div>
+      </nav>
+
+      {/* Mobile menu */}
+      <div
+        className={`fixed inset-0 z-40 bg-cream pt-[96px] transition-all duration-500 lg:hidden ${
+          open ? "visible opacity-100" : "invisible opacity-0"
+        }`}
+      >
+        <div className="flex h-full flex-col justify-between px-6 pb-10">
+          <ul>
+            {mobileLinks.map(([l, h], i) => (
+              <li key={l} className="border-b border-forest/10">
+                <a
+                  href={h}
+                  onClick={() => setOpen(false)}
+                  className="display flex items-baseline justify-between py-4 text-[2.4rem]"
+                  style={{
+                    transform: open ? "none" : "translateY(14px)",
+                    transition: `transform .6s ${i * 60}ms cubic-bezier(.2,.7,.2,1)`,
+                  }}
+                >
+                  {l}
+                  <span className="font-sans text-xs opacity-40">0{i + 1}</span>
+                </a>
+              </li>
+            ))}
+          </ul>
+          <a
+            href="#contact"
+            onClick={() => setOpen(false)}
+            className="flex items-center justify-between rounded-full bg-forest px-7 py-4 font-medium text-cream"
+          >
+            Book a Discovery Call <ArrowRight size={18} />
+          </a>
+        </div>
+      </div>
+    </>
+  );
+}
