@@ -49,7 +49,7 @@ function Dropdown({
 }) {
   return (
     <div className={`group relative ${className}`}>
-      <button className="flex items-center gap-1.5 py-2 text-[0.95rem] transition-opacity hover:opacity-60">
+      <button className="flex items-center gap-1.5 py-2 text-[0.95rem] font-semibold text-inherit transition-opacity hover:opacity-60">
         {label}
         <ChevronDown
           size={15}
