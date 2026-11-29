@@ -53,7 +53,7 @@ function Dropdown({
     <div className={`group relative ${className}`}>
       <button
         className="flex items-center gap-1.5 py-2 text-[0.95rem] font-semibold text-inherit transition-opacity hover:opacity-60"
-        style={heroOverlay ? { textShadow: "0 2px 3px rgba(0,0,0,0.95), 0 3px 9px rgba(0,0,0,0.75)" } : undefined}
+        style={heroOverlay ? { textShadow: "0 2px 2px rgba(0,0,0,1), 0 3px 7px rgba(0,0,0,0.98), 0 0 12px rgba(0,0,0,0.7)", WebkitTextStroke: "0.35px rgba(0,0,0,0.65)", filter: "drop-shadow(0 2px 3px rgba(0,0,0,0.8))" } : undefined}
       >
         {label}
         <ChevronDown
