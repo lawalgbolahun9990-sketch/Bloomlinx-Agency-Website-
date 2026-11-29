@@ -52,7 +52,11 @@ function Dropdown({
   return (
     <div className={`group relative ${className}`}>
       <button
-        className="flex items-center gap-1.5 rounded-full border border-forest/45 px-3 py-2 text-[0.95rem] font-semibold text-inherit shadow-[0_1px_5px_rgba(0,0,0,0.16)] transition-all hover:border-forest/70 hover:shadow-[0_2px_7px_rgba(0,0,0,0.2)]"
+        className={`flex items-center gap-1.5 rounded-full border px-3 py-2 text-[0.95rem] font-semibold transition-all ${
+          heroOverlay
+            ? "border-white/35 shadow-[0_1px_5px_rgba(0,0,0,0.16)]"
+            : "border-forest/45 shadow-[0_1px_5px_rgba(0,0,0,0.16)]"
+        } hover:border-forest/70 hover:shadow-[0_2px_7px_rgba(0,0,0,0.2)]`}
       >
         {label}
         <ChevronDown
@@ -114,7 +118,11 @@ export default function Nav() {
           <Logo />
           <div
             className={`hidden items-center gap-9 font-semibold lg:flex ${scrolled || open ? "text-forest" : "text-cream"}`}
-            style={{ textShadow: scrolled || open ? "none" : "0 1px 5px rgba(0, 0, 0, 0.38)" }}
+            style={{
+              textShadow: scrolled || open
+                ? "none"
+                : "0 0 3px rgba(255,255,255,0.55), 0 1px 7px rgba(255,255,255,0.28), 0 1px 5px rgba(0,0,0,0.38)",
+            }}
           >
             <Dropdown label="Our Approach" items={approach} className={scrolled || open ? "text-forest" : "text-cream"} heroOverlay={!scrolled && !open} />
             <Dropdown label="Services" items={services} className={scrolled || open ? "text-forest" : "text-cream"} heroOverlay={!scrolled && !open} />
