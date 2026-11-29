@@ -101,12 +101,12 @@ export default function Nav() {
         className={`fixed inset-x-0 top-0 z-50 border-b transition-all duration-300 ${
           scrolled || open
             ? "border-forest/10 bg-cream/85 backdrop-blur-xl"
-            : "border-forest/10 bg-cream/60 text-forest backdrop-blur-md"
+            : "border-forest/15 bg-transparent"
         }`}
       >
         <div className="mx-auto flex h-[76px] max-w-[1680px] items-center justify-between px-5 md:h-[92px] md:px-12">
           <Logo />
-          <div className="hidden items-center gap-9 lg:flex">
+          <div className={`hidden items-center gap-9 lg:flex ${scrolled || open ? "text-forest" : "text-paper"}`}>
             <Dropdown label="Our Approach" items={approach} />
             <Dropdown label="Services" items={services} />
             <a href="#showcase" className="text-[0.95rem] transition-opacity hover:opacity-60">
