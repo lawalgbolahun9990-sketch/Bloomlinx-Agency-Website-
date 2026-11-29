@@ -83,7 +83,6 @@ export function About() {
             />
             <div className="absolute inset-0 bg-gradient-to-t from-forest/70 via-transparent to-transparent" />
             <div className="absolute inset-x-0 bottom-0 p-6 text-cream md:p-9">
-              <p className="eyebrow mb-3 opacity-80">Brand · audience · creative</p>
               <p className="display max-w-md text-3xl md:text-5xl">
                 Beauty is visual. <em>Make every impression count.</em>
               </p>
@@ -93,7 +92,6 @@ export function About() {
 
         <Reveal delay={100} className="md:col-span-5">
           <div className="flex h-full flex-col justify-between rounded-[28px] bg-blush p-7 md:p-9">
-            <p className="eyebrow opacity-70">Who we are</p>
             <div>
               <p className="display mt-10 text-3xl md:text-[2.6rem]">
                 An independent beauty creative &amp; performance advertising agency.
@@ -114,7 +112,6 @@ export function About() {
 
         <Reveal delay={200} className="md:col-span-5">
           <div className="rounded-[28px] bg-forest p-7 text-cream md:p-9">
-            <p className="eyebrow mb-8 opacity-60">How we show up</p>
             <div className="grid grid-cols-3 gap-4">
               {[
                 ["6", "stages, brand to optimisation"],
@@ -188,7 +185,6 @@ export function Approach() {
                 />
               </div>
               <p className="display mt-10 text-4xl md:mt-16 md:text-5xl">{t}</p>
-              <p className="eyebrow mt-3 opacity-60">{s}</p>
               <p
                 className={`mt-4 max-w-xs text-sm leading-snug transition-all duration-500 ${
                   active === i ? "opacity-80" : "opacity-45"
@@ -256,9 +252,8 @@ export function Showcase() {
             communicates product value and gives brands creative assets built
             for organic storytelling and paid advertising.
           </p>
-          <div className="mt-8 flex flex-wrap items-center gap-6">
+          <div className="mt-8 flex flex-wrap items-center justify-center gap-6">
             <PillButton href="#services">See how we work</PillButton>
-            <span className="eyebrow opacity-50">Illustrative footage</span>
           </div>
         </Reveal>
 
@@ -358,14 +353,14 @@ const creators = [
 export function Creators() {
   return (
     <section id="creators" className="mx-auto max-w-[1680px] px-5 py-20 md:px-12 md:py-32">
-      <div className="flex flex-col justify-between gap-8 md:flex-row md:items-end">
-        <Reveal className="max-w-3xl">
+      <div className="flex flex-col items-center justify-center gap-8 text-center">
+        <Reveal className="w-full max-w-3xl">
           <SectionHead eyebrow="">
             The people behind <em className="text-rose">the creative.</em>
           </SectionHead>
         </Reveal>
-        <Reveal delay={100} className="max-w-sm">
-          <p className="leading-snug text-forest/75">
+        <Reveal delay={100} className="mx-auto max-w-2xl">
+          <p className="text-center leading-snug text-forest/75">
             A curated network of beauty and lifestyle creators bringing
             products, routines and brand stories to life. Selection is shaped
             by creative strengths, audience relevance and campaign fit.
