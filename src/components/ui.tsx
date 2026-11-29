@@ -103,8 +103,7 @@ export function SectionHead({
 }) {
   return (
     <div className={className}>
-      <p className="eyebrow mb-5 opacity-70">{eyebrow}</p>
-      <h2 className="display text-[2.7rem] sm:text-6xl lg:text-[4.6rem]">
+      <h2 className="display text-center text-[2.7rem] sm:text-6xl lg:text-[4.6rem]">
         {children}
       </h2>
     </div>
