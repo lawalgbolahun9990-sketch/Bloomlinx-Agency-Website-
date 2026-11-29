@@ -77,7 +77,7 @@ export function About() {
         <Reveal className="md:col-span-7 md:row-span-2">
           <div className="relative h-full min-h-[380px] overflow-hidden rounded-[28px] md:min-h-[640px]">
             <img
-              src="images/group.jpg"
+              src="/images/group.jpg"
               alt="Beauty creators laughing together with cosmetics"
               className="absolute inset-0 h-full w-full object-cover transition-transform duration-[1500ms] hover:scale-105"
             />
@@ -164,7 +164,7 @@ export function Approach() {
           </Reveal>
           <Reveal delay={150} className="hidden lg:col-span-4 lg:block">
             <div className="ml-auto h-72 w-56 overflow-hidden rounded-t-[999px] rounded-b-[24px]">
-              <img src="images/texture.jpg" alt="Serum droplet" className="h-full w-full object-cover" />
+              <img src="/images/texture.jpg" alt="Serum droplet" className="h-full w-full object-cover" />
             </div>
           </Reveal>
         </div>
@@ -264,9 +264,9 @@ export function Showcase() {
 
         <Reveal delay={150} className="lg:col-span-7">
           <div className="grid grid-cols-3 items-center gap-3 sm:gap-6">
-            <PhoneCard src="images/creator-2.jpg" tag="Spark Ad" likes="UGC" rotate="-3deg" className="mt-10" />
-            <PhoneCard src="images/creator-film.jpg" tag="Creator-led" likes="Routine" />
-            <PhoneCard src="images/texture.jpg" tag="Partnership Ad" likes="Texture" rotate="3deg" className="mt-14" />
+            <PhoneCard src="/images/creator-2.jpg" tag="Spark Ad" likes="UGC" rotate="-3deg" className="mt-10" />
+            <PhoneCard src="/images/creator-film.jpg" tag="Creator-led" likes="Routine" />
+            <PhoneCard src="/images/texture.jpg" tag="Partnership Ad" likes="Texture" rotate="3deg" className="mt-14" />
           </div>
         </Reveal>
       </div>
@@ -350,9 +350,9 @@ export function Services() {
 /* Creators                                                            */
 /* ------------------------------------------------------------------ */
 const creators = [
-  { n: "Julia Tsao", h: "@ChicAndRise · TikTok", a: ["72.2K", "followers"], b: ["14.7M", "likes"], img: "images/creator-1.jpg", bg: "bg-blush" },
-  { n: "Lora Muruha", h: "@lora.decoded · TikTok + Instagram", a: ["9.9K", "TikTok followers"], b: ["1.5M", "post views / 28d"], img: "images/creator-2.jpg", bg: "bg-lilac" },
-  { n: "Oreva Arupi", h: "@skinwithreva · TikTok + Instagram", a: ["45.6K", "TikTok followers"], b: ["288K", "likes"], img: "images/creator-3.jpg", bg: "bg-sand" },
+  { n: "Julia Tsao", h: "@ChicAndRise · TikTok", a: ["72.2K", "followers"], b: ["14.7M", "likes"], img: "/images/creator-1.jpg", bg: "bg-blush" },
+  { n: "Lora Muruha", h: "@lora.decoded · TikTok + Instagram", a: ["9.9K", "TikTok followers"], b: ["1.5M", "post views / 28d"], img: "/images/creator-2.jpg", bg: "bg-lilac" },
+  { n: "Oreva Arupi", h: "@skinwithreva · TikTok + Instagram", a: ["45.6K", "TikTok followers"], b: ["288K", "likes"], img: "/images/creator-3.jpg", bg: "bg-sand" },
 ];
 
 export function Creators() {
@@ -439,7 +439,7 @@ export function Campaign() {
           </div>
           <div className="relative min-h-[360px] md:min-h-[640px]">
             <img
-              src="images/campaign.jpg"
+              src="/images/campaign.jpg"
               alt="Editorial flat lay of beauty products on blush silk"
               className="absolute inset-0 h-full w-full object-cover"
             />
