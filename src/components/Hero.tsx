@@ -28,11 +28,9 @@ export default function Hero() {
 
       <div className="relative z-10 mx-auto flex w-full max-w-[1680px] flex-1 flex-col justify-center px-5 pb-10 pt-[120px] md:px-12 md:pt-[150px]">
         <h1 className="display text-left text-[3.1rem] leading-[0.93] sm:text-[4.5rem] md:text-[min(6.6vw,7.6rem)]">
-          Creative that
+          We make beauty
           <br />
-          connects culture
-          <br />
-          with commerce.
+          content perform.
         </h1>
         <p className="mt-6 max-w-[28rem] self-start text-left text-[1.05rem] leading-snug text-forest/75 md:mt-9 md:text-[1.22rem]">
           Bloomlinx helps international beauty brands turn creator-led content
