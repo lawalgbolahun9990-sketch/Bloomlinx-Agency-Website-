@@ -52,12 +52,12 @@ export function PillButton({
 }: {
   children: ReactNode;
   href?: string;
-  tone?: "dark" | "light" | "rose";
+  tone?: "dark" | "light" | "gold";
   className?: string;
 }) {
   const tones =
-    tone === "rose"
-      ? "bg-rose text-cream hover:bg-[#a83f56]"
+    tone === "gold"
+      ? "bg-gold text-forest shadow-[0_0_0_1px_rgba(184,146,90,0.75),0_0_14px_rgba(184,146,90,0.5)] hover:bg-[#c6a574] hover:shadow-[0_0_0_1px_rgba(184,146,90,0.95),0_0_20px_rgba(184,146,90,0.7)]"
       : tone === "dark"
         ? "bg-forest text-cream hover:bg-moss"
         : "bg-cream text-forest hover:bg-white";
