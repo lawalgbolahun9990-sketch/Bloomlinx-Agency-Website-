@@ -101,7 +101,7 @@ export default function Nav() {
         className={`fixed inset-x-0 top-0 z-50 border-b transition-all duration-300 ${
           scrolled || open
             ? "border-forest/10 bg-cream/85 backdrop-blur-xl"
-            : "border-forest/15 bg-transparent"
+            : "border-forest/10 bg-cream/60 text-forest backdrop-blur-md"
         }`}
       >
         <div className="mx-auto flex h-[76px] max-w-[1680px] items-center justify-between px-5 md:h-[92px] md:px-12">
