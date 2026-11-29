@@ -27,22 +27,12 @@ export default function Hero() {
       <div className="absolute inset-0 hidden bg-[linear-gradient(to_right,rgba(244,234,216,0.95)_0%,rgba(244,234,216,0.8)_30%,rgba(244,234,216,0)_58%)] md:block" />
 
       <div className="relative z-10 mx-auto flex w-full max-w-[1680px] flex-1 flex-col justify-center px-5 pb-10 pt-[120px] md:px-12 md:pt-[150px]">
-        <h1 className="display flex max-w-[min(100%,48rem)] flex-col items-start text-left leading-[0.9]">
-          <span className="pl-1 text-[clamp(2.15rem,4.4vw,3.8rem)] leading-[0.98] tracking-[-0.035em]">
-            Converting
-          </span>
-          <span className="pl-1 text-[clamp(2.15rem,4.4vw,3.8rem)] leading-[0.98] tracking-[-0.035em]">
-            Creator influence <span className="inline-block align-baseline font-sans text-[clamp(1rem,1.8vw,1.5rem)] font-medium tracking-normal text-forest/75">into</span>
-          </span>
-          <span className="mt-5 pl-1 text-[clamp(3.2rem,6.3vw,5.4rem)] leading-[0.9] tracking-[-0.045em]">
-            Measurable
-          </span>
-          <span className="mt-1 pl-1 text-[clamp(3.2rem,6.3vw,5.4rem)] leading-[0.9] tracking-[-0.045em]">
-            Brand
-          </span>
-          <span className="mt-1 text-[clamp(3.2rem,6.3vw,5.4rem)] leading-[0.9] tracking-[-0.045em]">
-            Growth.
-          </span>
+        <h1 className="display flex max-w-[min(100%,48rem)] flex-col items-start text-left text-[clamp(2.55rem,5.2vw,4.5rem)] leading-[0.98] tracking-[-0.04em]">
+          <span className="pl-1">Converting</span>
+          <span className="pl-1">Creator influence into</span>
+          <span className="mt-4 pl-1 text-rose">Measurable</span>
+          <span className="mt-1 pl-1">Brand</span>
+          <span className="mt-1 pl-1 text-rose">Growth.</span>
         </h1>
         <p className="mt-6 max-w-[28rem] self-start text-left text-[1.05rem] leading-snug text-forest/75 md:mt-9 md:text-[1.22rem]">
           Bloomlinx helps international beauty brands turn creator-led content
