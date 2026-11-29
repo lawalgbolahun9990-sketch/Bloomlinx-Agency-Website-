@@ -5,10 +5,18 @@ export function Logo({ className = "" }: { className?: string }) {
   return (
     <a
       href="#top"
-      className={`font-serif text-[2rem] leading-none tracking-[-0.05em] md:text-[2.4rem] ${className}`}
+      className={`inline-flex items-center gap-2.5 text-forest ${className}`}
       aria-label="Bloomlinx home"
     >
-      Bloomlinx
+      <img
+        src="https://www.bloomlinxagency.com/images/favicon.png"
+        alt=""
+        aria-hidden="true"
+        className="h-8 w-8 shrink-0 object-contain md:h-9 md:w-9"
+      />
+      <span className="font-brand text-[1.55rem] font-extrabold leading-none tracking-[-0.055em] md:text-[1.8rem]">
+        Bloomlinx
+      </span>
     </a>
   );
 }
