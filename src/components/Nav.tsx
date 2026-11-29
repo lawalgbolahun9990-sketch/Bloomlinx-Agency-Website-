@@ -18,7 +18,7 @@ export function Logo({ className = "" }: { className?: string }) {
         <span className="text-[1.42rem] font-extrabold leading-[0.9] tracking-[-0.055em] md:text-[1.62rem]">
           Bloomlinx
         </span>
-        <span className="pl-[1px] text-[0.58rem] font-bold uppercase leading-none tracking-[0.29em] md:text-[0.64rem]">
+        <span className="pl-[1px] text-[0.72rem] font-bold uppercase leading-none tracking-[0.25em] md:text-[0.78rem]">
           Agency
         </span>
       </span>
