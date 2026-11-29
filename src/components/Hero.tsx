@@ -25,8 +25,13 @@ export default function Hero() {
       <div className="absolute inset-0 bg-[linear-gradient(to_bottom,#f4ead8_0%,#f4ead8_42%,rgba(244,234,216,0)_62%)] md:hidden" />
       {/* Desktop fade */}
       <div className="absolute inset-0 hidden bg-[linear-gradient(to_right,rgba(244,234,216,0.95)_0%,rgba(244,234,216,0.8)_30%,rgba(244,234,216,0)_58%)] md:block" />
-      {/* Soft top-edge gradient behind the navigation */}
-      <div className="pointer-events-none absolute inset-x-0 top-0 z-[1] h-[72px] bg-[linear-gradient(to_bottom,rgba(247,243,238,0.88)_0%,rgba(247,243,238,0.45)_55%,transparent_100%)]" />
+      {/* Hero navigation scrim */}
+      <div
+        className="hero-nav-scrim pointer-events-none absolute left-0 right-0 top-0 z-10 h-[88px]"
+        style={{
+          background: "linear-gradient(to bottom, rgba(247, 243, 238, 0.9) 0%, rgba(247, 243, 238, 0.4) 60%, rgba(247, 243, 238, 0) 100%)",
+        }}
+      />
 
       <div className="relative z-10 mx-auto flex w-full max-w-[1680px] flex-1 flex-col justify-center px-5 pb-10 pt-[120px] md:px-12 md:pt-[150px]">
         <h1 className="display flex max-w-[min(100%,48rem)] flex-col items-start text-left text-[clamp(2.55rem,5.2vw,4.5rem)] leading-[1.02] tracking-[-0.04em] [-webkit-text-stroke:0.45px_rgba(19,36,27,0.32)]">
