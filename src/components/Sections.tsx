@@ -52,14 +52,14 @@ export function Marquee() {
 export function About() {
   return (
     <section id="about" className="mx-auto max-w-[1680px] px-5 py-20 md:px-12 md:py-32">
-      <div className="grid gap-10 lg:grid-cols-12 lg:gap-16 text-center">
+      <div className="grid gap-10 lg:grid-cols-12 lg:gap-16">
         <Reveal className="lg:col-span-7">
           <SectionHead eyebrow="">
             Beauty brands need <em className="text-rose">creative that performs.</em>
           </SectionHead>
         </Reveal>
         <Reveal delay={120} className="flex flex-col justify-end gap-6 lg:col-span-5">
-          <p className="mx-auto max-w-2xl text-center text-lg leading-snug text-forest/75 md:text-xl">
+          <p className="max-w-2xl text-left text-lg leading-snug text-forest/75 md:text-xl">
             They need creative that connects with people and advertising that
             puts it in front of the audiences who matter. Bloomlinx brings
             creator-led content production and paid media management together —
@@ -83,8 +83,7 @@ export function About() {
             />
             <div className="absolute inset-0 bg-gradient-to-t from-forest/70 via-transparent to-transparent" />
             <div className="absolute inset-x-0 bottom-0 p-6 text-cream md:p-9">
-              <p className="eyebrow mb-3 opacity-80">Brand · audience · creative</p>
-              <p className="display max-w-md text-3xl md:text-5xl">
+                            <p className="display max-w-md text-3xl md:text-5xl">
                 Beauty is visual. <em>Make every impression count.</em>
               </p>
             </div>
@@ -93,8 +92,7 @@ export function About() {
 
         <Reveal delay={100} className="md:col-span-5">
           <div className="flex h-full flex-col justify-between rounded-[28px] bg-blush p-7 md:p-9">
-            <p className="eyebrow opacity-70">Who we are</p>
-            <div>
+                        <div>
               <p className="display mt-10 text-3xl md:text-[2.6rem]">
                 An independent beauty creative &amp; performance advertising agency.
               </p>
@@ -114,8 +112,7 @@ export function About() {
 
         <Reveal delay={200} className="md:col-span-5">
           <div className="rounded-[28px] bg-forest p-7 text-cream md:p-9">
-            <p className="eyebrow mb-8 opacity-60">How we show up</p>
-            <div className="grid grid-cols-3 gap-4">
+                        <div className="grid grid-cols-3 gap-4">
               {[
                 ["6", "stages, brand to optimisation"],
                 ["2", "ad formats: Spark & Partnership"],
@@ -156,7 +153,7 @@ export function Approach() {
             <SectionHead eyebrow="">
               Creative is the seed. <em className="text-blush">Distribution helps it grow.</em>
             </SectionHead>
-            <p className="mx-auto mt-8 max-w-2xl text-center text-lg leading-snug text-cream/70 md:text-xl">
+            <p className="mt-8 max-w-2xl text-left text-lg leading-snug text-cream/70 md:text-xl">
               We connect audience insight with creative direction, bring the
               idea to life through creators and activate it through paid
               social advertising.
@@ -249,13 +246,13 @@ export function Showcase() {
           <SectionHead eyebrow="">
             Creative made <em className="text-rose">to move.</em>
           </SectionHead>
-          <p className="mx-auto mt-8 max-w-2xl text-center text-lg leading-snug text-forest/75">
+          <p className="mt-8 max-w-2xl text-left text-lg leading-snug text-forest/75">
             A routine, a texture, a ritual someone recognises. We work with
             creators to produce content that feels native to social platforms,
             communicates product value and gives brands creative assets built
             for organic storytelling and paid advertising.
           </p>
-          <div className="mt-8 flex flex-wrap items-center justify-center gap-6">
+          <div className="mt-8 flex flex-wrap items-center justify-start gap-6">
             <PillButton href="#services">See how we work</PillButton>
           </div>
         </Reveal>
@@ -306,7 +303,7 @@ export function Services() {
           <SectionHead eyebrow="" className="max-w-4xl">
             From creative direction <em className="text-rose">to paid distribution.</em>
           </SectionHead>
-          <p className="mx-auto mt-8 max-w-2xl text-center text-lg leading-snug text-forest/75">
+          <p className="mt-8 max-w-2xl text-left text-lg leading-snug text-forest/75">
             One connected approach instead of disconnected creative and media
             activities. Every stage has a clear role.
           </p>
@@ -321,7 +318,7 @@ export function Services() {
                   {s.t}
                 </h3>
                 <div className="md:col-span-5">
-                  <p className="mx-auto max-w-2xl text-center leading-snug text-forest/75">{s.d}</p>
+                  <p className="max-w-2xl text-left leading-snug text-forest/75">{s.d}</p>
                   <div className="mt-5 flex flex-wrap gap-2">
                     {s.tags.map((t) => (
                       <span key={t} className="rounded-full border border-forest/25 px-3.5 py-1.5 text-xs">
@@ -356,14 +353,14 @@ const creators = [
 export function Creators() {
   return (
     <section id="creators" className="mx-auto max-w-[1680px] px-5 py-20 md:px-12 md:py-32">
-      <div className="flex flex-col items-center justify-center gap-8 text-center">
+      <div className="flex flex-col items-start justify-start gap-8 text-left">
         <Reveal className="w-full max-w-3xl">
           <SectionHead eyebrow="">
             The people behind <em className="text-rose">the creative.</em>
           </SectionHead>
         </Reveal>
         <Reveal delay={100} className="mx-auto max-w-2xl">
-          <p className="text-center leading-snug text-forest/75">
+          <p className="text-left leading-snug text-forest/75">
             A curated network of beauty and lifestyle creators bringing
             products, routines and brand stories to life. Selection is shaped
             by creative strengths, audience relevance and campaign fit.
@@ -420,10 +417,10 @@ export function Campaign() {
         <div className="mx-auto grid max-w-[1680px] overflow-hidden rounded-[32px] bg-blush md:grid-cols-2 md:rounded-[44px]">
           <div className="flex flex-col justify-between p-7 py-12 md:p-16">
             <div className="mt-14">
-              <h2 className="display text-center text-[2.6rem] sm:text-6xl lg:text-7xl">
+              <h2 className="display text-left text-[2.6rem] sm:text-6xl lg:text-7xl">
                 Creative captures attention. <em className="text-rose">Strategy gives it direction.</em>
               </h2>
-              <p className="mx-auto mt-8 max-w-lg text-center leading-snug text-forest/75 md:text-lg">
+              <p className="mt-8 max-w-lg text-left leading-snug text-forest/75 md:text-lg">
                 We explore how product positioning, audience insights,
                 creator-led storytelling and paid distribution come together
                 to form a coherent advertising direction — through creative
@@ -473,12 +470,12 @@ export function GlobalReach() {
         <h2 className="display mx-auto max-w-5xl text-center text-[3rem] sm:text-7xl lg:text-[8rem]">
           One creative approach. <em className="text-rose">Global reach.</em>
         </h2>
-        <p className="mx-auto mt-9 max-w-xl text-center text-lg leading-snug text-forest/75">
+        <p className="mt-9 max-w-xl text-left text-lg leading-snug text-forest/75">
           We work across the social platforms and markets where beauty brands
           build relevance, using creator-led content and paid advertising to
           connect products with the audiences that matter.
         </p>
-        <div className="mx-auto mt-9 flex max-w-2xl flex-wrap justify-center gap-2.5">
+        <div className="mt-9 flex max-w-2xl flex-wrap justify-start gap-2.5">
           {chips.map((c) => (
             <span key={c} className="rounded-full border border-forest/25 bg-cream/70 px-4 py-2 text-sm backdrop-blur">
               {c}
@@ -565,10 +562,10 @@ export function Contact() {
       <div className="mx-auto max-w-[1680px] overflow-hidden rounded-[32px] bg-forest text-cream md:rounded-[44px]">
         <div className="grid gap-14 p-7 py-14 md:p-16 lg:grid-cols-2">
           <div className="flex flex-col justify-between">
-            <h2 className="display mt-12 text-center text-[3rem] sm:text-7xl lg:text-[6.2rem]">
+            <h2 className="display mt-12 text-left text-[3rem] sm:text-7xl lg:text-[6.2rem]">
               Let's make your next campaign <em className="text-blush">work harder.</em>
             </h2>
-            <p className="mx-auto mt-8 max-w-md text-center leading-snug text-cream/70">
+            <p className="mt-8 max-w-md text-left leading-snug text-cream/70">
               Whether you need creator-led content production, paid social
               advertising or a connected approach to both, let's start with
               what your brand needs.
