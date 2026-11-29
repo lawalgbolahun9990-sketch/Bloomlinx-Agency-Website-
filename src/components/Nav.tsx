@@ -61,7 +61,7 @@ function Dropdown({
         />
       </button>
       <div className="invisible absolute left-1/2 top-full z-50 w-56 -translate-x-1/2 translate-y-2 pt-3 opacity-0 transition-all duration-200 group-hover:visible group-hover:translate-y-0 group-hover:opacity-100">
-        <div className="rounded-2xl border border-forest/10 bg-paper p-2 shadow-[0_20px_50px_-20px_rgba(19,36,27,0.35)]">
+        <div className="rounded-2xl border border-white/15 bg-[#777a75] p-2 shadow-[0_20px_50px_-20px_rgba(19,36,27,0.25)]">
           {items.map((i) => (
             <a
               key={i.label}
