@@ -139,7 +139,7 @@ export default function Nav() {
           <div className="flex items-center gap-3">
             <a
               href="#contact"
-              className="group hidden items-center gap-3 rounded-full bg-gold px-6 py-3 text-[0.92rem] font-medium text-forest transition-colors hover:bg-[#c6a574] sm:inline-flex"
+              className="group hidden items-center gap-3 rounded-full bg-rose px-6 py-3 text-[0.92rem] font-medium text-cream transition-colors hover:bg-[#a83f56] sm:inline-flex"
             >
               Book a Discovery Call
               <ArrowRight size={17} className="transition-transform group-hover:translate-x-1" />
@@ -183,7 +183,7 @@ export default function Nav() {
           <a
             href="#contact"
             onClick={() => setOpen(false)}
-            className="flex items-center justify-between rounded-full bg-gold px-7 py-4 font-medium text-forest transition-colors hover:bg-[#c6a574]"
+            className="flex items-center justify-between rounded-full bg-rose px-7 py-4 font-medium text-cream transition-colors hover:bg-[#a83f56]"
           >
             Book a Discovery Call <ArrowRight size={18} />
           </a>
