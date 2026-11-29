@@ -16,7 +16,7 @@ export default function Hero() {
     >
       {/* Photography */}
       <img
-        src="/images/hero.jpg"
+        src="/images/hero.png"
         alt="Model holding a Bloomlinx radiance serum"
         className="absolute bottom-0 right-0 h-[560px] w-full object-cover object-[78%_30%] md:inset-0 md:h-full md:object-[75%_center]"
         fetchPriority="high"
