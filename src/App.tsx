@@ -8,7 +8,6 @@ import {
   Creators,
   FAQ,
   GlobalReach,
-  Marquee,
   Services,
   Showcase,
 } from "./components/Sections";
@@ -18,7 +17,6 @@ export default function App() {
     <div className="min-h-screen bg-cream">
       <Nav />
       <Hero />
-      <Marquee />
       <About />
       <Approach />
       <Showcase />
