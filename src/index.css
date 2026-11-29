@@ -1,3 +1,4 @@
+@import url("https://fonts.googleapis.com/css2?family=Montserrat:wght@700;800;900&display=swap");
 @import "tailwindcss";
 
 @theme {
@@ -12,6 +13,7 @@
   --color-gold: #b8925a;
   --font-serif: "Newsreader", Georgia, serif;
   --font-sans: "Hanken Grotesk", system-ui, sans-serif;
+  --font-brand: "Montserrat", "Hanken Grotesk", sans-serif;
 }
 
 html {
