@@ -436,7 +436,6 @@ export function Campaign() {
               src="/images/campaign.jpg"
               alt="Editorial flat lay of beauty products on blush silk"
               className="absolute inset-0 h-full w-full object-cover"
-              style={{ maskImage: "linear-gradient(to right, transparent 0%, black 12%)", WebkitMaskImage: "linear-gradient(to right, transparent 0%, black 12%)" }}
             />
           </div>
         </div>
