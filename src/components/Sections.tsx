@@ -15,7 +15,7 @@ import { Logo } from "./Nav";
 /* ------------------------------------------------------------------ */
 export function About() {
   return (
-    <section id="about" className="mx-auto max-w-[1680px] px-5 py-20 md:px-12 md:py-32">
+    <section id="about" className="mx-auto max-w-[1680px] px-5 py-14 md:px-12 md:py-32">
       <div className="grid gap-10 lg:grid-cols-12 lg:gap-16">
         <Reveal className="lg:col-span-7">
           <SectionHead eyebrow="">
@@ -37,9 +37,9 @@ export function About() {
       </div>
 
       {/* Bento */}
-      <div className="mt-14 grid gap-4 md:mt-20 md:grid-cols-12 md:gap-5">
+      <div className="mt-10 grid gap-3 md:mt-20 md:grid-cols-12 md:gap-5">
         <Reveal className="md:col-span-7 md:row-span-2">
-          <div className="relative h-full min-h-[380px] overflow-hidden rounded-[28px] md:min-h-[640px]">
+          <div className="relative h-full min-h-[280px] overflow-hidden rounded-[24px] md:min-h-[640px] md:rounded-[28px]">
             <img
               src="/images/group.jpg"
               alt="Beauty creators laughing together with cosmetics"
@@ -55,9 +55,9 @@ export function About() {
         </Reveal>
 
         <Reveal delay={100} className="md:col-span-5">
-          <div className="flex h-full flex-col justify-between rounded-[28px] bg-blush p-7 md:p-9">
+          <div className="flex h-full flex-col justify-between rounded-[24px] bg-blush p-5 md:rounded-[28px] md:p-9">
                         <div>
-              <p className="display mt-10 text-3xl md:text-[2.6rem]">
+              <p className="display mt-4 text-2xl leading-tight md:mt-10 md:text-[2.6rem]">
                 An independent beauty creative &amp; performance advertising agency.
               </p>
               <a
@@ -75,15 +75,15 @@ export function About() {
         </Reveal>
 
         <Reveal delay={200} className="md:col-span-5">
-          <div className="rounded-[28px] bg-forest p-7 text-cream md:p-9">
-                        <div className="grid grid-cols-3 gap-4">
+          <div className="rounded-[24px] bg-forest p-5 text-cream md:rounded-[28px] md:p-9">
+                        <div className="grid grid-cols-3 gap-2 md:gap-4">
               {[
                 ["6", "stages, brand to optimisation"],
                 ["2", "ad formats: Spark & Partnership"],
                 ["1", "connected team"],
               ].map(([n, l]) => (
                 <div key={n}>
-                  <p className="display text-5xl text-blush md:text-6xl">{n}</p>
+                  <p className="display text-4xl text-blush md:text-6xl">{n}</p>
                   <p className="mt-3 text-[0.72rem] leading-snug opacity-70 md:text-xs">{l}</p>
                 </div>
               ))}
@@ -98,15 +98,6 @@ export function About() {
 /* ------------------------------------------------------------------ */
 /* Approach — the Bloomlinx seed                                       */
 /* ------------------------------------------------------------------ */
-const steps = [
-  ["Brand", "The foundation", "Every campaign starts with the brand and its objectives."],
-  ["Audience", "The insight", "Who matters, what they respond to, where they spend time."],
-  ["Creative", "The direction", "Concepts and content direction rooted in beauty culture."],
-  ["Production", "The expression", "Creator-led content that feels native to social."],
-  ["Activation", "The distribution", "TikTok Spark Ads and Meta Partnership Ads."],
-  ["Optimisation", "The improvement", "Ongoing monitoring that makes the creative work harder."],
-];
-
 export function Approach() {
   const expertise = [
     {
@@ -136,8 +127,8 @@ export function Approach() {
   ];
 
   return (
-    <section id="approach" className="bg-cream px-4 py-6 md:px-6">
-      <div className="mx-auto max-w-[1680px] rounded-[28px] bg-[#181917] px-6 py-16 text-[#F7F3EE] md:rounded-[36px] md:px-16 md:py-[88px]">
+    <section id="approach" className="bg-cream px-3 py-4 md:px-6 md:py-6">
+      <div className="mx-auto max-w-[1680px] rounded-[24px] bg-[#181917] px-5 py-10 text-[#F7F3EE] md:rounded-[36px] md:px-16 md:py-[88px]">
         <div className="grid gap-8 lg:grid-cols-2 lg:items-end lg:gap-16">
           <div>
             <p className="mb-5 text-[11px] font-semibold uppercase tracking-[0.24em] text-[#A8A69F]">
@@ -153,10 +144,10 @@ export function Approach() {
           </p>
         </div>
 
-        <div className="mt-14 grid gap-10 sm:grid-cols-2 lg:mt-20 lg:grid-cols-3 lg:gap-7">
+        <div className="mt-9 grid grid-cols-2 gap-x-3 gap-y-7 sm:gap-5 lg:mt-20 lg:grid-cols-3 lg:gap-7">
           {expertise.map((service) => (
             <article key={service.category} className="group">
-              <div className="relative aspect-[4/4.5] overflow-hidden rounded-[20px] bg-[#292A27]">
+              <div className="relative aspect-square overflow-hidden rounded-[14px] bg-[#292A27] sm:aspect-[4/4.5] sm:rounded-[20px]">
                 <img
                   src={service.image}
                   alt={service.alt}
@@ -165,16 +156,16 @@ export function Approach() {
                 <a
                   href="#services"
                   aria-label={`Explore ${service.category.toLowerCase()} services`}
-                  className="absolute inset-x-4 bottom-4 flex items-center justify-between rounded-full border border-white/35 bg-white/15 px-5 py-4 text-[11px] font-semibold tracking-[0.18em] text-white shadow-lg backdrop-blur-[14px] transition duration-300 hover:scale-[1.02] hover:bg-white/25"
+                  className="absolute inset-x-2 bottom-2 flex items-center justify-between rounded-full border border-white/35 bg-white/15 px-3 py-2.5 text-[9px] font-semibold tracking-[0.12em] text-white shadow-lg backdrop-blur-[14px] transition duration-300 hover:scale-[1.02] hover:bg-white/25 sm:inset-x-4 sm:bottom-4 sm:px-5 sm:py-4 sm:text-[11px] sm:tracking-[0.18em]"
                 >
                   <span>{service.category}</span>
                   <ArrowUpRight size={18} strokeWidth={1.8} />
                 </a>
               </div>
-              <h3 className="display mt-6 text-[22px] leading-tight text-[#F7F3EE]">
+              <h3 className="display mt-4 text-[17px] leading-tight text-[#F7F3EE] sm:mt-6 sm:text-[22px]">
                 {service.title}
               </h3>
-              <p className="mt-3 max-w-md text-sm leading-[1.7] text-[#B8B4AC]">
+              <p className="mt-2 max-w-md text-xs leading-[1.55] text-[#B8B4AC] sm:mt-3 sm:text-sm sm:leading-[1.7]">
                 {service.description}
               </p>
             </article>
@@ -225,8 +216,8 @@ function PhoneCard({
 
 export function Showcase() {
   return (
-    <section id="showcase" className="mx-auto max-w-[1680px] overflow-hidden px-5 py-20 md:px-12 md:py-32">
-      <div className="grid items-center gap-14 lg:grid-cols-12">
+    <section id="showcase" className="mx-auto max-w-[1680px] overflow-hidden px-5 py-14 md:px-12 md:py-32">
+      <div className="grid items-center gap-8 lg:grid-cols-12 lg:gap-14">
         <Reveal className="lg:col-span-5">
           <SectionHead eyebrow="">
             Creative made <em className="text-rose">to move.</em>
@@ -243,7 +234,7 @@ export function Showcase() {
         </Reveal>
 
         <Reveal delay={150} className="lg:col-span-7">
-          <div className="grid grid-cols-3 items-center gap-3 sm:gap-6">
+          <div className="grid grid-cols-3 items-center gap-2 sm:gap-6">
             <PhoneCard src="/images/creator-2.jpg" tag="Spark Ad" likes="UGC" rotate="-3deg" className="mt-10" />
             <PhoneCard src="/images/creator-film.jpg" tag="Creator-led" likes="Routine" />
             <PhoneCard src="/images/texture.jpg" tag="Partnership Ad" likes="Texture" rotate="3deg" className="mt-14" />
@@ -282,7 +273,7 @@ const services = [
 
 export function Services() {
   return (
-    <section id="services" className="bg-paper py-20 md:py-32">
+    <section id="services" className="bg-paper py-14 md:py-32">
       <div className="mx-auto max-w-[1680px] px-5 md:px-12">
         <Reveal>
           <SectionHead eyebrow="" className="max-w-4xl">
@@ -294,12 +285,12 @@ export function Services() {
           </p>
         </Reveal>
 
-        <div className="mt-14 border-t border-forest/20 md:mt-20">
+        <div className="mt-9 border-t border-forest/20 md:mt-20">
           {services.map((s, i) => (
             <Reveal key={s.t} delay={i * 60}>
-              <div className="group grid gap-5 border-b border-forest/20 py-8 transition-colors duration-500 hover:bg-cream md:grid-cols-12 md:gap-8 md:px-4 md:py-12">
+              <div className="group grid gap-3 border-b border-forest/20 py-6 transition-colors duration-500 hover:bg-cream md:grid-cols-12 md:gap-8 md:px-4 md:py-12">
                 <span className="eyebrow pt-3 opacity-50 md:col-span-1">0{i + 1}</span>
-                <h3 className="display text-4xl transition-transform duration-500 group-hover:translate-x-2 md:col-span-5 md:text-6xl">
+                <h3 className="display text-3xl transition-transform duration-500 group-hover:translate-x-2 md:col-span-5 md:text-6xl">
                   {s.t}
                 </h3>
                 <div className="md:col-span-5">
@@ -337,7 +328,7 @@ const creators = [
 
 export function Creators() {
   return (
-    <section id="creators" className="mx-auto max-w-[1680px] px-5 py-20 md:px-12 md:py-32">
+    <section id="creators" className="mx-auto max-w-[1680px] px-5 py-14 md:px-12 md:py-32">
       <div className="flex flex-col items-start justify-start gap-8 text-left">
         <Reveal className="w-full max-w-3xl">
           <SectionHead eyebrow="">
@@ -353,24 +344,24 @@ export function Creators() {
         </Reveal>
       </div>
 
-      <div className="mt-14 grid gap-5 md:mt-20 md:grid-cols-3">
+      <div className="mt-9 grid grid-cols-2 gap-3 md:mt-20 md:grid-cols-3 md:gap-5">
         {creators.map((c, i) => (
           <Reveal key={c.n} delay={i * 120}>
-            <article className={`group rounded-[28px] ${c.bg} p-3`}>
-              <div className="aspect-[4/5] overflow-hidden rounded-[20px]">
+            <article className={`group rounded-[20px] ${c.bg} p-2.5 md:rounded-[28px] md:p-3`}>
+              <div className="aspect-[4/4.5] overflow-hidden rounded-[15px] md:aspect-[4/5] md:rounded-[20px]">
                 <img
                   src={c.img}
                   alt={`Portrait for ${c.n}`}
                   className="h-full w-full object-cover transition-transform duration-[1400ms] group-hover:scale-105"
                 />
               </div>
-              <div className="px-3 pb-3 pt-6">
-                <h3 className="display text-3xl md:text-4xl">{c.n}</h3>
+              <div className="px-1.5 pb-2 pt-4 md:px-3 md:pb-3 md:pt-6">
+                <h3 className="display text-xl md:text-4xl">{c.n}</h3>
                 <p className="mt-1 text-sm text-forest/65">{c.h}</p>
-                <div className="mt-6 grid grid-cols-2 gap-3 border-t border-forest/15 pt-5">
+                <div className="mt-4 grid grid-cols-2 gap-2 border-t border-forest/15 pt-4 md:mt-6 md:gap-3 md:pt-5">
                   {[c.a, c.b].map(([v, l]) => (
                     <div key={l}>
-                      <p className="display text-3xl">{v}</p>
+                      <p className="display text-xl md:text-3xl">{v}</p>
                       <p className="mt-1 text-xs text-forest/60">{l}</p>
                     </div>
                   ))}
@@ -435,7 +426,7 @@ export function Campaign() {
 export function GlobalReach() {
   const chips = ["TikTok", "Instagram", "Meta", "Spark Ads", "Partnership Ads", "UGC", "Paid social"];
   return (
-    <section className="relative mx-auto max-w-[1680px] overflow-hidden px-5 py-24 md:px-12 md:py-36">
+    <section className="relative mx-auto max-w-[1680px] overflow-hidden px-5 py-16 md:px-12 md:py-36">
       <svg
         viewBox="0 0 600 600"
         className="pointer-events-none absolute -right-40 top-1/2 h-[560px] w-[560px] -translate-y-1/2 text-forest/10 md:-right-20 md:h-[760px] md:w-[760px]"
@@ -452,7 +443,7 @@ export function GlobalReach() {
         <line x1="300" y1="10" x2="300" y2="590" />
       </svg>
       <Reveal className="relative">
-        <h2 className="display mx-auto max-w-5xl text-center text-[3rem] sm:text-7xl lg:text-[8rem]">
+        <h2 className="display mx-auto max-w-5xl text-center text-[2.65rem] leading-[1.02] sm:text-7xl lg:text-[8rem]">
           One creative approach. <em className="text-rose">Global reach.</em>
         </h2>
         <p className="mt-9 max-w-xl text-left text-lg leading-snug text-forest/75">
@@ -486,8 +477,8 @@ const faqs = [
 export function FAQ() {
   const [open, setOpen] = useState<number | null>(0);
   return (
-    <section id="faq" className="mx-auto max-w-[1680px] px-5 py-20 md:px-12 md:py-32">
-      <div className="grid gap-12 lg:grid-cols-12">
+    <section id="faq" className="mx-auto max-w-[1680px] px-5 py-14 md:px-12 md:py-32">
+      <div className="grid gap-8 lg:grid-cols-12 lg:gap-12">
         <Reveal className="lg:col-span-5">
           <SectionHead eyebrow="">
             Questions, <em className="text-rose">answered.</em>
@@ -501,7 +492,7 @@ export function FAQ() {
                 <div className="border-t border-forest/20 last:border-b">
                   <button
                     onClick={() => setOpen(isOpen ? null : i)}
-                    className="flex w-full items-center justify-between gap-6 py-6 text-left"
+                    className="flex w-full items-center justify-between gap-4 py-4 text-left md:gap-6 md:py-6"
                     aria-expanded={isOpen}
                   >
                     <span className="display text-2xl md:text-3xl">{q}</span>
@@ -543,11 +534,11 @@ export function Contact() {
     "w-full border-b border-cream/30 bg-transparent py-3.5 text-cream placeholder:text-cream/45 focus:border-blush focus:outline-none";
 
   return (
-    <section id="contact" className="px-3 pb-3 md:px-6 md:pb-6">
-      <div className="mx-auto max-w-[1680px] overflow-hidden rounded-[32px] bg-forest text-cream md:rounded-[44px]">
-        <div className="grid gap-14 p-7 py-14 md:p-16 lg:grid-cols-2">
+    <section id="contact" className="px-2 pb-2 md:px-6 md:pb-6">
+      <div className="mx-auto max-w-[1680px] overflow-hidden rounded-[26px] bg-forest text-cream md:rounded-[44px]">
+        <div className="grid gap-8 p-5 py-9 md:gap-14 md:p-16 lg:grid-cols-2">
           <div className="flex flex-col justify-between">
-            <h2 className="display mt-12 text-left text-[3rem] sm:text-7xl lg:text-[6.2rem]">
+            <h2 className="display mt-3 text-left text-[2.55rem] leading-[1.02] sm:mt-12 sm:text-7xl lg:text-[6.2rem]">
               Let's make your next campaign <em className="text-blush">work harder.</em>
             </h2>
             <p className="mt-8 max-w-md text-left leading-snug text-cream/70">
@@ -584,7 +575,7 @@ export function Contact() {
           </form>
         </div>
 
-        <footer className="border-t border-cream/15 px-7 py-8 md:px-16">
+        <footer className="border-t border-cream/15 px-5 py-6 md:px-16 md:py-8">
           <div className="flex flex-col justify-between gap-6 md:flex-row md:items-center">
             <Logo />
             <nav className="flex flex-wrap gap-x-8 gap-y-2 text-sm text-cream/70">
