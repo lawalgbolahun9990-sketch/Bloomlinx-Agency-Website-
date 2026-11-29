@@ -117,15 +117,15 @@ export default function Nav() {
         <div className="mx-auto flex h-[76px] max-w-[1680px] items-center justify-between px-5 md:h-[92px] md:px-12">
           <Logo />
           <div className={`hero-nav hidden items-center gap-9 font-semibold lg:flex ${scrolled || open ? "text-forest" : "text-cream"}`}>
-            <Dropdown label="Our Approach" items={approach} className="text-[#1B241E]" heroOverlay={!scrolled && !open} />
-            <Dropdown label="Services" items={services} className="text-[#1B241E]" heroOverlay={!scrolled && !open} />
-            <a href="#showcase" className="relative z-20 text-[0.95rem] font-semibold text-[#1B241E] transition-opacity hover:opacity-60">
+            <Dropdown label="Our Approach" items={approach} className="text-forest" heroOverlay={!scrolled && !open} />
+            <Dropdown label="Services" items={services} className="text-forest" heroOverlay={!scrolled && !open} />
+            <a href="#showcase" className={`text-[0.95rem] font-semibold transition-opacity hover:opacity-60 ${scrolled || open ? "text-forest" : "text-cream"}`}>
               Creative Showcase
             </a>
-            <a href="#about" className="relative z-20 text-[0.95rem] text-[#1B241E] transition-opacity hover:opacity-60">
+            <a href="#about" className={`text-[0.95rem] transition-opacity hover:opacity-60 ${scrolled || open ? "text-forest" : "text-cream"}`}>
               About
             </a>
-            <a href="#faq" className="relative z-20 text-[0.95rem] text-[#1B241E] transition-opacity hover:opacity-60">
+            <a href="#faq" className={`text-[0.95rem] transition-opacity hover:opacity-60 ${scrolled || open ? "text-forest" : "text-cream"}`}>
               FAQ
             </a>
           </div>
