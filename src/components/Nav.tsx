@@ -108,7 +108,10 @@ export default function Nav() {
       >
         <div className="mx-auto flex h-[76px] max-w-[1680px] items-center justify-between px-5 md:h-[92px] md:px-12">
           <Logo />
-          <div className={`hidden items-center gap-9 lg:flex ${scrolled || open ? "text-forest" : "text-paper"}`}>
+          <div
+            className={`hidden items-center gap-9 lg:flex ${scrolled || open ? "text-forest" : "text-paper"}`}
+            style={{ textShadow: scrolled || open ? "none" : "0 1px 5px rgba(0, 0, 0, 0.38)" }}
+          >
             <Dropdown label="Our Approach" items={approach} className={scrolled || open ? "text-forest" : "text-[#b9cbb9]"} />
             <Dropdown label="Services" items={services} className={scrolled || open ? "text-forest" : "text-[#dce3d5]"} />
             <a href="#showcase" className={`text-[0.95rem] transition-opacity hover:opacity-60 ${scrolled || open ? "text-forest" : "text-cream"}`}>
