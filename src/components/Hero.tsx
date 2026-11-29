@@ -27,19 +27,19 @@ export default function Hero() {
       <div className="absolute inset-0 hidden bg-[linear-gradient(to_right,rgba(244,234,216,0.95)_0%,rgba(244,234,216,0.8)_30%,rgba(244,234,216,0)_58%)] md:block" />
 
       <div className="relative z-10 mx-auto flex w-full max-w-[1680px] flex-1 flex-col justify-center px-5 pb-10 pt-[120px] md:px-12 md:pt-[150px]">
-        <h1 className="display text-center text-[3.1rem] leading-[0.93] sm:text-[4.5rem] md:text-[min(6.6vw,7.6rem)]">
+        <h1 className="display text-left text-[3.1rem] leading-[0.93] sm:text-[4.5rem] md:text-[min(6.6vw,7.6rem)]">
           Creative that
           <br />
           connects culture
           <br />
           with commerce.
         </h1>
-        <p className="mt-6 max-w-[28rem] self-center text-center text-[1.05rem] leading-snug text-forest/75 md:mt-9 md:text-[1.22rem]">
+        <p className="mt-6 max-w-[28rem] self-start text-left text-[1.05rem] leading-snug text-forest/75 md:mt-9 md:text-[1.22rem]">
           Bloomlinx helps international beauty brands turn creator-led content
           into performance advertising — with strategy, authentic creative and
           measurable results.
         </p>
-        <div className="mt-8 flex flex-wrap items-center justify-center gap-x-8 gap-y-4 md:mt-10">
+        <div className="mt-8 flex flex-wrap items-center justify-start gap-x-8 gap-y-4 md:mt-10">
           <PillButton>Book a Discovery Call</PillButton>
           <TextLink href="#approach">Explore Our Approach</TextLink>
         </div>
