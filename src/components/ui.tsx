@@ -57,9 +57,9 @@ export function PillButton({
 }) {
   const tones =
     tone === "rose"
-      ? "bg-rose text-cream shadow-[0_0_0_1px_rgba(185,75,99,0.8),0_0_14px_rgba(185,75,99,0.5)] hover:bg-[#a83f56] hover:shadow-[0_0_0_1px_rgba(185,75,99,0.95),0_0_20px_rgba(185,75,99,0.7)]
+      ? "bg-rose text-cream hover:bg-[#a83f56]"
       : tone === "dark"
-        ? "bg-forest text-cream hover:bg-moss"
+        ? "bg-forest text-cream shadow-[0_0_0_1px_rgba(19,36,27,0.85),0_0_14px_rgba(19,36,27,0.45)] hover:bg-moss hover:shadow-[0_0_0_1px_rgba(19,36,27,0.95),0_0_20px_rgba(19,36,27,0.65)]"
         : "bg-cream text-forest hover:bg-white";
   return (
     <a
