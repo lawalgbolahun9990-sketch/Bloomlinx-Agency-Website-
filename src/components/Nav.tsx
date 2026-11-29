@@ -128,7 +128,7 @@ export default function Nav() {
             <a href="#about" className="text-[0.95rem] text-[#1B241E] transition-opacity hover:opacity-60">
               About
             </a>
-            <a href="#faq" className="text-[0.95rem] transition-opacity hover:opacity-60">
+            <a href="#faq" className="text-[0.95rem] text-[#1B241E] transition-opacity hover:opacity-60">
               FAQ
             </a>
           </div>
