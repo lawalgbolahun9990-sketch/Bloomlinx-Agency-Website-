@@ -27,10 +27,22 @@ export default function Hero() {
       <div className="absolute inset-0 hidden bg-[linear-gradient(to_right,rgba(244,234,216,0.95)_0%,rgba(244,234,216,0.8)_30%,rgba(244,234,216,0)_58%)] md:block" />
 
       <div className="relative z-10 mx-auto flex w-full max-w-[1680px] flex-1 flex-col justify-center px-5 pb-10 pt-[120px] md:px-12 md:pt-[150px]">
-        <h1 className="hero-headline text-left text-[3.1rem] leading-[0.98] sm:text-[4.5rem] md:text-[min(6.6vw,7.6rem)]">
-          Converting creator influence
-          <br />
-          into measurable brand growth.
+        <h1 className="display flex max-w-[min(100%,48rem)] flex-col items-start text-left leading-[0.88]">
+          <span className="mb-1 pl-1 font-sans text-[0.9rem] font-medium uppercase tracking-[0.2em] sm:text-[1rem]">
+            Converting
+          </span>
+          <span className="text-[clamp(3.1rem,6.2vw,6.1rem)]">
+            Creator influence
+          </span>
+          <span className="mb-1 mt-2 pl-1 text-[clamp(1.35rem,2.2vw,2rem)] italic leading-none">
+            into
+          </span>
+          <span className="text-[clamp(3.2rem,6.5vw,6.35rem)]">
+            Measurable
+          </span>
+          <span className="mt-1 text-[clamp(2.25rem,4.2vw,4rem)] leading-[0.95]">
+            brand growth.
+          </span>
         </h1>
         <p className="mt-6 max-w-[28rem] self-start text-left text-[1.05rem] leading-snug text-forest/75 md:mt-9 md:text-[1.22rem]">
           Bloomlinx helps international beauty brands turn creator-led content
