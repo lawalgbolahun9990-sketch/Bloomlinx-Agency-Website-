@@ -28,16 +28,16 @@ export default function Hero() {
 
       <div className="relative z-10 mx-auto flex w-full max-w-[1680px] flex-1 flex-col justify-center px-5 pb-10 pt-[120px] md:px-12 md:pt-[150px]">
         <h1 className="display flex max-w-[min(100%,43rem)] flex-col items-start text-left leading-[0.86]">
-          <span className="mb-5 pl-1 font-sans text-[0.78rem] font-semibold uppercase tracking-[0.19em] text-forest/75 sm:text-[0.9rem]">
-            Creator influence, made to deliver
+          <span className="mb-5 pl-1 font-sans text-[clamp(1.15rem,2vw,1.65rem)] font-medium tracking-[-0.02em] text-forest/80">
+            Creator influence
           </span>
-          <span className="pl-1 text-[clamp(2.25rem,4.1vw,3.8rem)] leading-[0.95]">
+          <span className="pl-1 text-[clamp(2.5rem,4.6vw,4.1rem)] leading-[0.95]">
             Measurable
           </span>
-          <span className="mt-1 text-[clamp(3.5rem,6.6vw,5.9rem)] leading-[0.9]">
+          <span className="mt-1 text-[clamp(3.1rem,5.6vw,5rem)] leading-[0.9]">
             Brand
           </span>
-          <span className="mt-1 text-[clamp(4.5rem,9vw,8rem)] leading-[0.82] tracking-[-0.055em]">
+          <span className="mt-1 text-[clamp(4.7rem,9.2vw,8.2rem)] leading-[0.82] tracking-[-0.055em]">
             Growth.
           </span>
         </h1>
