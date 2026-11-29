@@ -42,14 +42,19 @@ function Dropdown({
   label,
   items,
   className = "",
+  heroOverlay = false,
 }: {
   label: string;
   items: { label: string; href: string }[];
   className?: string;
+  heroOverlay?: boolean;
 }) {
   return (
     <div className={`group relative ${className}`}>
-      <button className="flex items-center gap-1.5 py-2 text-[0.95rem] font-semibold text-inherit transition-opacity hover:opacity-60">
+      <button
+        className="flex items-center gap-1.5 py-2 text-[0.95rem] font-semibold text-inherit transition-opacity hover:opacity-60"
+        style={heroOverlay ? { textShadow: "0 2px 3px rgba(0,0,0,0.95), 0 3px 9px rgba(0,0,0,0.75)" } : undefined}
+      >
         {label}
         <ChevronDown
           size={15}
@@ -112,8 +117,8 @@ export default function Nav() {
             className={`hidden items-center gap-9 font-semibold lg:flex ${scrolled || open ? "text-forest" : "text-cream"}`}
             style={{ textShadow: scrolled || open ? "none" : "0 1px 5px rgba(0, 0, 0, 0.38)" }}
           >
-            <Dropdown label="Our Approach" items={approach} className={scrolled || open ? "text-forest" : "text-cream"} />
-            <Dropdown label="Services" items={services} className={scrolled || open ? "text-forest" : "text-cream"} />
+            <Dropdown label="Our Approach" items={approach} className={scrolled || open ? "text-forest" : "text-cream"} heroOverlay={!scrolled && !open} />
+            <Dropdown label="Services" items={services} className={scrolled || open ? "text-forest" : "text-cream"} heroOverlay={!scrolled && !open} />
             <a href="#showcase" className={`text-[0.95rem] font-semibold transition-opacity hover:opacity-60 ${scrolled || open ? "text-forest" : "text-cream"}`}>
               Creative Showcase
             </a>
