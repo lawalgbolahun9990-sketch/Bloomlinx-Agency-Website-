@@ -139,7 +139,7 @@ export default function Nav() {
           <div className="flex items-center gap-3">
             <a
               href="#contact"
-              className="group hidden items-center gap-3 rounded-full bg-gold px-6 py-3 text-[0.92rem] font-medium text-forest shadow-[0_0_0_1px_rgba(184,146,90,0.75),0_0_14px_rgba(184,146,90,0.5)] transition-all hover:bg-[#c6a574] hover:shadow-[0_0_0_1px_rgba(184,146,90,0.95),0_0_20px_rgba(184,146,90,0.7)] sm:inline-flex"
+              className="group hidden items-center gap-3 rounded-full bg-rose px-6 py-3 text-[0.92rem] font-medium text-cream shadow-[0_0_0_1px_rgba(185,75,99,0.8),0_0_14px_rgba(185,75,99,0.5)] transition-all hover:bg-[#a83f56] hover:shadow-[0_0_0_1px_rgba(185,75,99,0.95),0_0_20px_rgba(185,75,99,0.7)] sm:inline-flex"
             >
               Book a Discovery Call
               <ArrowRight size={17} className="transition-transform group-hover:translate-x-1" />
@@ -183,7 +183,7 @@ export default function Nav() {
           <a
             href="#contact"
             onClick={() => setOpen(false)}
-            className="flex items-center justify-between rounded-full bg-gold px-7 py-4 font-medium text-forest shadow-[0_0_0_1px_rgba(184,146,90,0.75),0_0_14px_rgba(184,146,90,0.5)] transition-all hover:bg-[#c6a574] hover:shadow-[0_0_0_1px_rgba(184,146,90,0.95),0_0_20px_rgba(184,146,90,0.7)]"
+            className="flex items-center justify-between rounded-full bg-rose px-7 py-4 font-medium text-cream shadow-[0_0_0_1px_rgba(185,75,99,0.8),0_0_14px_rgba(185,75,99,0.5)] transition-all hover:bg-[#a83f56] hover:shadow-[0_0_0_1px_rgba(185,75,99,0.95),0_0_20px_rgba(185,75,99,0.7)]"
           >
             Book a Discovery Call <ArrowRight size={18} />
           </a>
