@@ -14,8 +14,13 @@ export function Logo({ className = "" }: { className?: string }) {
         aria-hidden="true"
         className="h-8 w-8 shrink-0 object-contain md:h-9 md:w-9"
       />
-      <span className="font-brand text-[1.55rem] font-extrabold leading-none tracking-[-0.055em] md:text-[1.8rem]">
-        Bloomlinx
+      <span className="flex flex-col items-start gap-[3px] font-brand text-forest">
+        <span className="text-[1.42rem] font-extrabold leading-[0.9] tracking-[-0.055em] md:text-[1.62rem]">
+          Bloomlinx
+        </span>
+        <span className="pl-[1px] text-[0.58rem] font-bold uppercase leading-none tracking-[0.29em] md:text-[0.64rem]">
+          Agency
+        </span>
       </span>
     </a>
   );
