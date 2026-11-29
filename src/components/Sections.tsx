@@ -108,55 +108,76 @@ const steps = [
 ];
 
 export function Approach() {
-  const [active, setActive] = useState(0);
+  const expertise = [
+    {
+      category: "STRATEGY",
+      title: "Brand & Content Strategy",
+      description:
+        "We define your brand's unique voice and map out a content roadmap that resonates with the modern beauty consumer.",
+      image: "/images/group.jpg",
+      alt: "Beauty creators collaborating on brand and content ideas",
+    },
+    {
+      category: "CREATIVE",
+      title: "Creator-Led Production",
+      description:
+        "Authentic, high-converting content produced at scale with our network of top-tier beauty creators and influencers.",
+      image: "/images/creator-film.jpg",
+      alt: "Beauty creator producing social-first content",
+    },
+    {
+      category: "PERFORMANCE",
+      title: "Paid Media Management",
+      description:
+        "Full-funnel advertising across Meta, TikTok, and Google, optimized daily for maximum ROI and brand growth.",
+      image: "/images/campaign.jpg",
+      alt: "Beauty campaign creative prepared for paid media",
+    },
+  ];
+
   return (
-    <section id="approach" className="bg-forest py-20 text-cream md:py-32">
-      <div className="mx-auto max-w-[1680px] px-5 md:px-12">
-        <div className="grid gap-10 lg:grid-cols-12 lg:gap-16">
-          <Reveal className="lg:col-span-8">
-            <SectionHead eyebrow="">
-              Creative is the seed. <em className="text-blush">Distribution helps it grow.</em>
-            </SectionHead>
-            <p className="mt-8 max-w-2xl text-left text-lg leading-snug text-cream/70 md:text-xl">
-              We connect audience insight with creative direction, bring the
-              idea to life through creators and activate it through paid
-              social advertising.
+    <section id="approach" className="bg-cream px-4 py-6 md:px-6">
+      <div className="mx-auto max-w-[1680px] rounded-[28px] bg-[#181917] px-6 py-16 text-[#F7F3EE] md:rounded-[36px] md:px-16 md:py-[88px]">
+        <div className="grid gap-8 lg:grid-cols-2 lg:items-end lg:gap-16">
+          <div>
+            <p className="mb-5 text-[11px] font-semibold uppercase tracking-[0.24em] text-[#A8A69F]">
+              Our Expertise
             </p>
-          </Reveal>
-          <Reveal delay={150} className="hidden lg:col-span-4 lg:block">
-            <div className="ml-auto h-72 w-56 overflow-hidden rounded-t-[999px] rounded-b-[24px]">
-              <img src="/images/texture.jpg" alt="Serum droplet" className="h-full w-full object-cover" />
-            </div>
-          </Reveal>
+            <h2 className="display max-w-3xl text-4xl leading-[1.06] sm:text-5xl lg:text-[4.25rem]">
+              Powerful services for fast growing <em>brands.</em>
+            </h2>
+          </div>
+          <p className="max-w-xl pb-1 text-base leading-relaxed text-[#B8B4AC] md:text-lg lg:ml-auto">
+            We bridge the gap between creative storytelling and data-driven
+            performance to deliver results that matter.
+          </p>
         </div>
 
-        <div className="mt-14 grid gap-px overflow-hidden rounded-[28px] border border-cream/15 bg-cream/15 md:mt-20 md:grid-cols-3">
-          {steps.map(([t, s, d], i) => (
-            <button
-              key={t}
-              onMouseEnter={() => setActive(i)}
-              onFocus={() => setActive(i)}
-              onClick={() => setActive(i)}
-              className={`group relative p-7 text-left transition-colors duration-500 md:min-h-[260px] md:p-9 ${
-                active === i ? "bg-blush text-forest" : "bg-forest text-cream"
-              }`}
-            >
-              <div className="flex items-start justify-between">
-                <span className="eyebrow opacity-60">0{i + 1}</span>
-                <ArrowUpRight
-                  size={20}
-                  className={`transition-all duration-500 ${active === i ? "opacity-100" : "opacity-0"}`}
+        <div className="mt-14 grid gap-10 sm:grid-cols-2 lg:mt-20 lg:grid-cols-3 lg:gap-7">
+          {expertise.map((service) => (
+            <article key={service.category} className="group">
+              <div className="relative aspect-[4/4.5] overflow-hidden rounded-[20px] bg-[#292A27]">
+                <img
+                  src={service.image}
+                  alt={service.alt}
+                  className="h-full w-full object-cover transition duration-700 ease-out group-hover:scale-[1.035] group-hover:brightness-110"
                 />
+                <a
+                  href="#services"
+                  aria-label={`Explore ${service.category.toLowerCase()} services`}
+                  className="absolute inset-x-4 bottom-4 flex items-center justify-between rounded-full border border-white/35 bg-white/15 px-5 py-4 text-[11px] font-semibold tracking-[0.18em] text-white shadow-lg backdrop-blur-[14px] transition duration-300 hover:scale-[1.02] hover:bg-white/25"
+                >
+                  <span>{service.category}</span>
+                  <ArrowUpRight size={18} strokeWidth={1.8} />
+                </a>
               </div>
-              <p className="display mt-10 text-4xl md:mt-16 md:text-5xl">{t}</p>
-              <p
-                className={`mt-4 max-w-xs text-sm leading-snug transition-all duration-500 ${
-                  active === i ? "opacity-80" : "opacity-45"
-                }`}
-              >
-                {d}
+              <h3 className="display mt-6 text-[22px] leading-tight text-[#F7F3EE]">
+                {service.title}
+              </h3>
+              <p className="mt-3 max-w-md text-sm leading-[1.7] text-[#B8B4AC]">
+                {service.description}
               </p>
-            </button>
+            </article>
           ))}
         </div>
       </div>
