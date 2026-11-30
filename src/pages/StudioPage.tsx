@@ -4,8 +4,7 @@ import { Reveal } from "../components/ui";
 import { trackEvent } from "../utils/analytics";
 const goals=["Build brand awareness","Launch a product","Educate audiences","Drive product consideration","Create reusable creator content","Explore a new market"];
 const categories=["Skincare","Makeup","Haircare","Fragrance","Wellness","Other"];
-const markets=["Nigeria","Africa","United Kingdom","United States","Europe","Africa and international markets","Open to recommendations"];
-const budgets=["Under US$1,000","US$1,000–US$5,000","US$5,000–US$15,000","US$15,000+","Still being scoped","Budget in another currency"];
+const markets=["Africa","International markets","Africa and international markets","To be discussed"];
 const timings=["Within the next month","1–3 months","3+ months","Flexible / exploring"];
 const platforms=["TikTok Spark Ads","Meta Partnership Ads","Open to recommendations"];
 export default function StudioPage(){
