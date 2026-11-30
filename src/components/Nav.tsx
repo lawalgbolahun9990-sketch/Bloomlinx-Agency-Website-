@@ -117,12 +117,9 @@ export default function Nav() {
       >
         <div className="mx-auto flex h-[76px] max-w-[1680px] items-center justify-between px-5 md:h-[92px] md:px-12">
           <Logo />
-          <div className={`hero-nav hidden items-center gap-9 font-semibold lg:flex ${scrolled || open ? "text-forest" : "text-cream"}`}>
+          <div className={`hero-nav hidden items-center gap-5 font-semibold lg:flex ${scrolled || open ? "text-forest" : "text-cream"}`}>
             <Dropdown label="Our Approach" items={approach} className="text-forest" heroOverlay={!scrolled && !open} />
             <Dropdown label="Services" items={services} className="text-forest" heroOverlay={!scrolled && !open} />
-            <a href="/how-we-work" className={`text-[0.95rem] font-semibold transition-opacity hover:opacity-60 ${scrolled || open ? "text-forest" : "text-cream"}`}>
-              How We Work
-            </a>
             <a href="/studio" className={`text-[0.95rem] font-semibold transition-opacity hover:opacity-60 ${scrolled || open ? "text-forest" : "text-cream"}`}>
               Studio
             </a>
@@ -139,7 +136,7 @@ export default function Nav() {
           <div className="flex items-center gap-3">
             <a
               href="/#contact"
-              className="group hidden items-center gap-3 rounded-full bg-forest px-6 py-3 text-[0.92rem] font-medium text-cream shadow-[0_0_0_1px_rgba(19,36,27,0.85),0_0_14px_rgba(19,36,27,0.45)] transition-all hover:bg-moss hover:shadow-[0_0_0_1px_rgba(19,36,27,0.95),0_0_20px_rgba(19,36,27,0.65)] sm:inline-flex"
+              className="group hidden xl:inline-flex items-center gap-3 rounded-full bg-forest px-6 py-3 text-[0.92rem] font-medium text-cream shadow-[0_0_0_1px_rgba(19,36,27,0.85),0_0_14px_rgba(19,36,27,0.45)] transition-all hover:bg-moss hover:shadow-[0_0_0_1px_rgba(19,36,27,0.95),0_0_20px_rgba(19,36,27,0.65)] sm:inline-flex"
             >
               Book a Discovery Call
               <ArrowRight size={17} className="transition-transform group-hover:translate-x-1" />
