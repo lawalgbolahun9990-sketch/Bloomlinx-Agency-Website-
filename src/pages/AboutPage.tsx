@@ -28,7 +28,7 @@ const founders = [
     role: "Founder & Chief Executive Officer",
     image: "",
     initials: "DA",
-    bio: "David is building Bloomlinx from Nigeria as a beauty creator marketing company focused on connecting brands with relevant creators across Africa and international markets. His ambition is to build more than a matching service: a strategic and operational layer between beauty brands, creators, audiences and campaigns.",
+    bio: "David is building Bloomlinx from Nigeria as an independent beauty creative and performance advertising agency. His ambition is to build more than a matching service: a strategic and operational layer connecting beauty brands, creators, audiences and campaign execution.",
   },
   {
     name: "Gbolahan Lawal",
@@ -55,7 +55,7 @@ export default function AboutPage() {
               </p>
               <div className="max-w-xl md:ml-auto">
                 <p className="text-base leading-relaxed text-forest/70 md:text-lg">
-                  We are an early-stage beauty creator marketing company being built from Nigeria for African and international markets. Our work connects beauty brands with relevant creators through clearer thinking, considered partnerships and practical campaign coordination.
+                  We are an independent beauty creative and performance advertising agency built from Africa for African and international markets. We connect creative strategy, creator-led UGC production and paid social through one brand-first approach.
                 </p>
                 <div className="mt-7 flex flex-wrap items-center gap-x-7 gap-y-3">
                   <a href="#the-story" className="inline-flex items-center gap-3 text-sm font-semibold">
@@ -81,13 +81,13 @@ export default function AboutPage() {
           </Reveal>
           <Reveal delay={100} className="lg:col-span-6 lg:col-start-7">
             <p className="text-lg leading-relaxed text-forest/75">
-              Creator marketing can be reduced to finding someone with an audience and placing a product in their hands. We believe the work deserves more thought than that. The creator should make sense for the brand, the audience and the reason the campaign exists.
+              Creator-led advertising can be reduced to finding someone with an audience and placing a product in their hands. We believe the work deserves more thought than that. The creator, creative direction and paid activation should make sense for the brand, the audience and the reason the campaign exists.
             </p>
             <p className="mt-6 text-lg leading-relaxed text-forest/75">
               That is why Bloomlinx is being built around the work behind the partnership: understanding the brand and its market, identifying the challenge, shaping a campaign direction, finding relevant creator voices and coordinating the steps that bring the idea to life.
             </p>
             <p className="mt-6 text-lg leading-relaxed text-forest/75">
-              We are starting in Nigeria with a wider outlook. The ambition is to grow into a global beauty network supported by deeper creator intelligence, stronger campaign infrastructure and technology that makes good partnerships easier to build.
+              Bloomlinx is built from Africa with an international outlook. We bring brand-first thinking to creator discovery, creative production and paid social, considering the people, culture and audience context relevant to each campaign.
             </p>
             <div className="mt-10 border-l border-rose pl-6">
               <p className="display text-3xl leading-tight md:text-4xl">Brand. Problem. Audience. Creative. Creator.</p>
@@ -132,7 +132,7 @@ export default function AboutPage() {
             </div>
           </Reveal>
           <Reveal delay={100}>
-            <p className="eyebrow mb-6 text-forest/50">BUILT FROM NIGERIA · OPEN TO THE WORLD</p>
+            <p className="eyebrow mb-6 text-forest/50">BUILT FROM AFRICA · OPEN TO THE WORLD</p>
             <h2 className="display text-5xl leading-[.98] md:text-7xl">
               A young company. <em className="text-rose">A wider ambition.</em>
             </h2>
