@@ -1,156 +1,47 @@
-import { useState } from "react";
-import { ArrowRight, Check, Clipboard, LockKeyhole, Sparkles } from "lucide-react";
+import { useState, type FormEvent } from "react";
+import { ArrowRight, CheckCircle2, ChevronLeft, ChevronRight, Clipboard, LockKeyhole, Sparkles } from "lucide-react";
 import { Reveal } from "../components/ui";
+import { trackEvent } from "../utils/analytics";
 
-const objectives = [
-  "Build brand awareness",
-  "Introduce a new product",
-  "Educate audiences about a product",
-  "Drive product consideration",
-  "Create reusable creator content",
-  "Explore a new market",
-];
-const markets = ["Africa", "International markets", "Africa and international markets", "Open to recommendations"];
-const categories = ["Skincare", "Makeup", "Haircare", "Body care and fragrance", "Beauty and lifestyle", "Multiple categories"];
-const budgets = ["Still being scoped", "Under US$1,000", "US$1,000–US$5,000", "US$5,000–US$15,000", "US$15,000+", "Budget in another currency"];
-const timings = ["Within the next month", "1–3 months", "3+ months", "Flexible / exploring"];
-const platforms = ["TikTok", "Instagram", "TikTok and Instagram", "Open to recommendations"];
+const objectives=["Build brand awareness","Launch a product","Educate audiences","Drive product consideration","Create reusable creator content","Explore a new market"];
+const categories=["Skincare","Makeup","Haircare","Fragrance","Wellness","Other"];
+const markets=["Nigeria","Africa","United Kingdom","United States","Europe","Africa and international markets","Open to recommendations"];
+const budgets=["Under US$1,000","US$1,000–US$5,000","US$5,000–US$15,000","US$15,000+","Still being scoped","Budget in another currency"];
+const timings=["Within the next month","1–3 months","3+ months","Flexible / exploring"];
+const platforms=["TikTok Spark Ads","Meta Partnership Ads","Open to recommendations"];
 
-export default function StudioPage() {
-  const [objective, setObjective] = useState("");
-  const [market, setMarket] = useState("");
-  const [category, setCategory] = useState("");
-  const [budget, setBudget] = useState("");
-  const [timing, setTiming] = useState("");
-  const [platform, setPlatform] = useState("");
-  const [notes, setNotes] = useState("");
-  const [brief, setBrief] = useState("");
-  const [copied, setCopied] = useState(false);
-
-  const buildBrief = () => {
-    const result = [
-      "BLOOMLINX CAMPAIGN STARTING BRIEF",
-      "",
-      ["Primary objective", objective],
-      ["Target market", market],
-      ["Beauty category", category],
-      ["Indicative creator budget", budget],
-      ["Target timing", timing],
-      ["Preferred platform", platform],
-      ["Additional context", notes.trim() || "Not provided"],
-    ].map((item) => Array.isArray(item) ? item.join(": ") : item).join("\n");
-    setBrief(result);
-    setCopied(false);
+export default function StudioPage(){
+  const [step,setStep]=useState(0);
+  const [category,setCategory]=useState("");
+  const [goal,setGoal]=useState("");
+  const [market,setMarket]=useState("");
+  const [budget,setBudget]=useState("");
+  const [timeline,setTimeline]=useState("");
+  const [selectedPlatforms,setSelectedPlatforms]=useState<string[]>([]);
+  const [name,setName]=useState("");const [email,setEmail]=useState("");const [company,setCompany]=useState("");const [website,setWebsite]=useState("");const [notes,setNotes]=useState("");const [companyFax,setCompanyFax]=useState("");
+  const [status,setStatus]=useState<"idle"|"sending"|"sent"|"error">("idle");const [error,setError]=useState("");
+  const toggle=(value:string)=>setSelectedPlatforms(current=>current.includes(value)?current.filter(item=>item!==value):[...current,value]);
+  const readyOne=Boolean(category&&goal);const readyTwo=Boolean(selectedPlatforms.length&&budget&&timeline&&market);
+  const brief=["BLOOMLINX CAMPAIGN STARTING BRIEF","", "Brand / company: "+(company||"To be confirmed"),"Category: "+category,"Goal: "+goal,"Platforms: "+selectedPlatforms.join(", "),"Monthly budget: "+budget,"Timeline: "+timeline,"Target market: "+market,"Additional context: "+(notes||"Not provided")].join("\n");
+  const submit=async(event:FormEvent<HTMLFormElement>)=>{
+    event.preventDefault();setError("");setStatus("sending");
+    try{
+      const response=await fetch("/api/contact",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({name,email,company,website,category,goal,platforms:selectedPlatforms,budget,timeline,market,message:brief,source:"campaign-fit",companyFax})});
+      const result=await response.json();if(!response.ok)throw new Error(result.error||"Your brief could not be sent. Please try again.");
+      setStatus("sent");trackEvent("campaign_fit_complete");
+    }catch(err){setStatus("error");setError(err instanceof Error?err.message:"Something went wrong. Please try again.");}
   };
-
-  const copyBrief = async () => {
-    if (!brief) return;
-    try {
-      await navigator.clipboard.writeText(brief);
-      setCopied(true);
-    } catch {
-      setCopied(false);
-    }
-  };
-
-  const fields = [
-    { label: "Primary objective", value: objective, set: setObjective, options: objectives, placeholder: "Choose an objective" },
-    { label: "Target market", value: market, set: setMarket, options: markets, placeholder: "Choose a market" },
-    { label: "Beauty category", value: category, set: setCategory, options: categories, placeholder: "Choose a category" },
-    { label: "Indicative creator budget", value: budget, set: setBudget, options: budgets, placeholder: "Choose a range" },
-    { label: "Target timing", value: timing, set: setTiming, options: timings, placeholder: "Choose timing" },
-    { label: "Preferred platform", value: platform, set: setPlatform, options: platforms, placeholder: "Choose a platform" },
-  ];
-
-  return (
-    <main className="pt-[76px] md:pt-[92px]">
-      <section className="relative overflow-hidden bg-[#EDE5D9] px-5 py-20 md:px-12 md:py-28">
-        <div className="mx-auto grid max-w-[1440px] gap-10 lg:grid-cols-[1.15fr_.85fr] lg:items-end">
-          <Reveal>
-            <p className="eyebrow mb-7 text-forest/55">THE BLOOMLINX CAMPAIGN FIT STUDIO</p>
-            <h1 className="display max-w-5xl text-[clamp(3.5rem,8vw,7.5rem)] leading-[.91]">
-              You have the product.<br /><em className="text-rose">Let's find the campaign.</em>
-            </h1>
-          </Reveal>
-          <Reveal delay={100}>
-            <p className="max-w-xl text-lg leading-relaxed text-forest/75 md:text-xl">
-              A useful campaign starts with a clear brief. Shape your objective, market, category, budget and timing into a first outline before deciding which creators belong in the conversation.
-            </p>
-            <div className="mt-7 flex flex-wrap gap-2 text-xs font-medium text-forest/65">
-              <span className="rounded-full border border-forest/20 px-3 py-2">No account required</span>
-              <span className="rounded-full border border-forest/20 px-3 py-2">No automatic submission</span>
-              <span className="rounded-full border border-forest/20 px-3 py-2">Private in this browser</span>
-            </div>
-          </Reveal>
-        </div>
-      </section>
-
-      <section className="px-5 py-16 md:px-12 md:py-24">
-        <div className="mx-auto grid max-w-[1440px] gap-10 lg:grid-cols-[.7fr_1.3fr] lg:gap-16">
-          <Reveal>
-            <p className="eyebrow mb-5 text-forest/50">01 / START WITH THE BRIEF</p>
-            <h2 className="display text-5xl leading-[.98] md:text-6xl">Strategy before <em className="text-rose">selection.</em></h2>
-            <p className="mt-6 max-w-md leading-relaxed text-forest/65">
-              The first question is not which creator to use. It is what the brand needs to achieve. Give the idea some shape, then use the outline to start a more focused conversation.
-            </p>
-            <div className="mt-10 space-y-5 border-t border-forest/15 pt-7">
-              <div className="flex gap-4"><Sparkles className="mt-1 shrink-0 text-rose" size={20}/><p className="text-sm leading-relaxed text-forest/70"><strong className="text-forest">A clearer direction.</strong> Define the outcome before exploring creators or formats.</p></div>
-              <div className="flex gap-4"><Clipboard className="mt-1 shrink-0 text-rose" size={20}/><p className="text-sm leading-relaxed text-forest/70"><strong className="text-forest">One view of the essentials.</strong> Bring market, budget, timing and platform preferences together.</p></div>
-              <div className="flex gap-4"><LockKeyhole className="mt-1 shrink-0 text-rose" size={20}/><p className="text-sm leading-relaxed text-forest/70"><strong className="text-forest">Private by design.</strong> Your answers stay in this page until you choose to copy your brief.</p></div>
-            </div>
-          </Reveal>
-
-          <Reveal delay={100}>
-            <div className="rounded-[24px] bg-[#18251E] p-5 text-[#F7F3EE] sm:p-8 md:p-10">
-              <div className="flex items-center justify-between border-b border-white/15 pb-6">
-                <div><p className="eyebrow text-white/45">BLOOMLINX · PLANNING WORKSPACE</p><h2 className="display mt-2 text-3xl md:text-4xl">Campaign fit brief</h2></div>
-                <span className="text-xs tracking-[.18em] text-white/45">01 / 01</span>
-              </div>
-              <div className="mt-7 grid gap-6 sm:grid-cols-2">
-                {fields.map((field) => (
-                  <label key={field.label} className="block">
-                    <span className="mb-2 block text-xs font-medium text-white/65">{field.label}</span>
-                    <select value={field.value} onChange={(event) => field.set(event.target.value)} className="w-full appearance-none rounded-xl border border-white/20 bg-[#24352B] px-4 py-3.5 text-sm text-white outline-none transition focus:border-[#F3C7D2]">
-                      <option value="">{field.placeholder}</option>
-                      {field.options.map((option) => <option key={option} value={option}>{option}</option>)}
-                    </select>
-                  </label>
-                ))}
-              </div>
-              <label className="mt-6 block">
-                <span className="mb-2 block text-xs font-medium text-white/65">Anything else we should know? <span className="text-white/40">(optional)</span></span>
-                <textarea value={notes} onChange={(event) => setNotes(event.target.value)} rows={4} placeholder="Product, audience, challenge or context..." className="w-full resize-y rounded-xl border border-white/20 bg-[#24352B] px-4 py-3.5 text-sm text-white outline-none placeholder:text-white/35 focus:border-[#F3C7D2]" />
-              </label>
-              <p className="mt-4 text-xs leading-relaxed text-white/45">Do not include confidential information in this initial brief. Your answers are not sent to Bloomlinx.</p>
-              <button onClick={buildBrief} disabled={!objective || !market || !category || !budget || !timing || !platform} className="mt-7 inline-flex w-full items-center justify-center gap-3 rounded-full bg-[#F3C7D2] px-6 py-4 text-sm font-semibold text-forest transition hover:bg-white disabled:cursor-not-allowed disabled:opacity-40">
-                Build my brief <ArrowRight size={17}/>
-              </button>
-            </div>
-          </Reveal>
-        </div>
-      </section>
-
-      {brief && (
-        <section className="bg-[#F1EAE0] px-5 py-16 md:px-12 md:py-20">
-          <div className="mx-auto max-w-[1000px]">
-            <Reveal>
-              <p className="eyebrow mb-5 text-forest/50">YOUR STARTING POINT</p>
-              <div className="flex flex-col justify-between gap-5 sm:flex-row sm:items-end">
-                <div><h2 className="display text-4xl md:text-5xl">Campaign brief <em className="text-rose">outline.</em></h2><p className="mt-3 text-sm text-forest/60">A planning aid, not a prediction of campaign performance.</p></div>
-                <button onClick={copyBrief} className="inline-flex items-center justify-center gap-2 rounded-full bg-forest px-6 py-3 text-sm font-semibold text-cream transition hover:bg-moss"><Check size={16}/>{copied ? "Copied" : "Copy brief"}</button>
-              </div>
-              <pre className="mt-8 whitespace-pre-wrap rounded-2xl border border-forest/15 bg-white p-6 font-sans text-sm leading-relaxed text-forest">{brief}</pre>
-            </Reveal>
-          </div>
-        </section>
-      )}
-
-      <section className="bg-[#18251E] px-5 py-16 text-[#F7F3EE] md:px-12 md:py-24">
-        <div className="mx-auto flex max-w-[1440px] flex-col justify-between gap-8 md:flex-row md:items-end">
-          <div><p className="eyebrow mb-5 text-white/45">THE BLOOMLINX PRINCIPLE</p><h2 className="display max-w-3xl text-5xl leading-[.98] md:text-7xl">A stronger brief creates a <em className="text-[#F3C7D2]">better starting point.</em></h2></div>
-          <a href="/#contact" className="inline-flex shrink-0 items-center gap-3 rounded-full bg-[#F3C7D2] px-7 py-4 text-sm font-semibold text-forest">Talk to Bloomlinx <ArrowRight size={17}/></a>
-        </div>
-      </section>
-    </main>
-  );
+  const selectClass="w-full rounded-xl border border-white/20 bg-[#24352B] px-4 py-3.5 text-sm text-white outline-none focus:border-[#A9B9AE]";
+  return <main id="main-content" className="pt-[76px] md:pt-[92px]">
+    <section className="bg-[#EDE5D9] px-5 py-20 md:px-12 md:py-28"><div className="mx-auto grid max-w-[1440px] gap-10 lg:grid-cols-[1.15fr_.85fr] lg:items-end"><Reveal><p className="eyebrow mb-7 text-forest/55">THE BLOOMLINX CAMPAIGN FIT STUDIO</p><h1 className="display max-w-5xl text-[clamp(3.5rem,8vw,7.5rem)] leading-[.91]">You have the product. <em className="text-rose">Let's find the campaign.</em></h1></Reveal><Reveal delay={100}><p className="text-lg leading-relaxed text-forest/75 md:text-xl">Shape the essentials of your campaign into a starting brief. We will use it to understand the brand, audience, platform, timing and market you have in mind.</p></Reveal></div></section>
+    <section className="px-5 py-16 md:px-12 md:py-24"><div className="mx-auto grid max-w-[1440px] gap-10 lg:grid-cols-[.7fr_1.3fr] lg:gap-16">
+      <Reveal><p className="eyebrow mb-5 text-forest/50">CAMPAIGN FIT · {String(step+1).padStart(2,"0")} / 03</p><h2 className="display text-5xl leading-[.98] md:text-6xl">Strategy before <em className="text-rose">selection.</em></h2><p className="mt-6 max-w-md leading-relaxed text-forest/65">The first question is not which creator to use. It is what the brand needs to achieve. Build the brief first, then start a more focused conversation.</p><div className="mt-10 space-y-5 border-t border-forest/15 pt-7"><div className="flex gap-4"><Sparkles size={20} className="mt-1 shrink-0 text-rose"/><p className="text-sm leading-relaxed text-forest/70"><strong className="text-forest">A clearer direction.</strong> Define the outcome before exploring creators or formats.</p></div><div className="flex gap-4"><Clipboard size={20} className="mt-1 shrink-0 text-rose"/><p className="text-sm leading-relaxed text-forest/70"><strong className="text-forest">One connected brief.</strong> Bring campaign goal, market, budget and platform preferences together.</p></div><div className="flex gap-4"><LockKeyhole size={20} className="mt-1 shrink-0 text-rose"/><p className="text-sm leading-relaxed text-forest/70"><strong className="text-forest">No automatic submission.</strong> Nothing is sent until you choose to submit the completed brief.</p></div></div></Reveal>
+      <Reveal delay={100}><div className="rounded-[24px] bg-[#18251E] p-5 text-[#F7F3EE] sm:p-8 md:p-10"><div className="flex items-center justify-between border-b border-white/15 pb-6"><div><p className="eyebrow text-white/45">BLOOMLINX · PLANNING WORKSPACE</p><h2 className="display mt-2 text-3xl md:text-4xl">Campaign fit brief</h2></div><span className="text-xs tracking-[.18em] text-white/45">{String(step+1).padStart(2,"0")} / 03</span></div>
+        {step===0&&<div className="mt-7 grid gap-6 sm:grid-cols-2"><label><span className="mb-2 block text-xs text-white/65">Beauty category *</span><select className={selectClass} value={category} onChange={e=>setCategory(e.target.value)}><option value="">Choose a category</option>{categories.map(x=><option key={x}>{x}</option>)}</select></label><label><span className="mb-2 block text-xs text-white/65">Campaign goal *</span><select className={selectClass} value={goal} onChange={e=>setGoal(e.target.value)}><option value="">Choose an objective</option>{objectives.map(x=><option key={x}>{x}</option>)}</select></label></div>}
+        {step===1&&<div className="mt-7 space-y-6"><fieldset><legend className="mb-3 text-xs text-white/65">Preferred platforms *</legend><div className="flex flex-wrap gap-3">{platforms.map(x=><label key={x} className="flex items-center gap-2 rounded-full border border-white/20 px-4 py-2.5 text-sm"><input type="checkbox" checked={selectedPlatforms.includes(x)} onChange={()=>toggle(x)} className="accent-[#A9B9AE]"/>{x}</label>)}</div></fieldset><div className="grid gap-6 sm:grid-cols-2"><label><span className="mb-2 block text-xs text-white/65">Monthly budget range *</span><select className={selectClass} value={budget} onChange={e=>setBudget(e.target.value)}><option value="">Choose a range</option>{budgets.map(x=><option key={x}>{x}</option>)}</select></label><label><span className="mb-2 block text-xs text-white/65">Timeline *</span><select className={selectClass} value={timeline} onChange={e=>setTimeline(e.target.value)}><option value="">Choose timing</option>{timings.map(x=><option key={x}>{x}</option>)}</select></label><label className="sm:col-span-2"><span className="mb-2 block text-xs text-white/65">Target market *</span><select className={selectClass} value={market} onChange={e=>setMarket(e.target.value)}><option value="">Choose a market</option>{markets.map(x=><option key={x}>{x}</option>)}</select></label></div></div>}
+        {step===2&&(status==="sent"?<div className="mt-8 rounded-2xl border border-white/15 bg-white/5 p-7" role="status" aria-live="polite"><CheckCircle2 size={30} className="text-[#A9B9AE]"/><h3 className="display mt-5 text-3xl">Your brief is with us.</h3><p className="mt-3 leading-relaxed text-white/70">The Bloomlinx team will review your campaign outline and reply by email if the opportunity is a fit.</p></div>:<form onSubmit={submit} className="mt-7 space-y-5"><p className="text-sm leading-relaxed text-white/65">Your starting brief is ready. Add your contact details so we can follow up.</p><pre className="whitespace-pre-wrap rounded-xl bg-[#24352B] p-4 text-xs leading-relaxed text-white/75">{brief}</pre><div className="grid gap-5 sm:grid-cols-2"><label><span className="mb-2 block text-xs text-white/65">Name *</span><input required value={name} onChange={e=>setName(e.target.value)} className={selectClass}/></label><label><span className="mb-2 block text-xs text-white/65">Work email *</span><input required type="email" value={email} onChange={e=>setEmail(e.target.value)} className={selectClass}/></label><label><span className="mb-2 block text-xs text-white/65">Brand or company *</span><input required value={company} onChange={e=>setCompany(e.target.value)} className={selectClass}/></label><label><span className="mb-2 block text-xs text-white/65">Website (optional)</span><input type="url" placeholder="https://" value={website} onChange={e=>setWebsite(e.target.value)} className={selectClass}/></label></div><label className="block"><span className="mb-2 block text-xs text-white/65">Additional context (optional)</span><textarea rows={3} value={notes} onChange={e=>setNotes(e.target.value)} className={selectClass}/></label><div className="absolute -left-[10000px] top-auto h-px w-px overflow-hidden" aria-hidden="true"><label>Leave empty<input tabIndex={-1} autoComplete="off" value={companyFax} onChange={e=>setCompanyFax(e.target.value)}/></label></div>{error&&<p role="alert" aria-live="assertive" className="text-sm text-red-200">{error}</p>}<button type="submit" disabled={status==="sending"} className="w-full rounded-full bg-[#A9B9AE] px-6 py-4 text-sm font-semibold text-[#242A25] disabled:opacity-60">{status==="sending"?"Sending brief…":"Submit campaign brief"}</button></form>)}
+        <div className="mt-8 flex items-center justify-between border-t border-white/15 pt-6"><button type="button" disabled={step===0||status==="sent"} onClick={()=>setStep(value=>value-1)} className="inline-flex items-center gap-2 text-sm text-white/60 disabled:opacity-30"><ChevronLeft size={16}/>Back</button>{step<2&&<button type="button" disabled={step===0?!readyOne:!readyTwo} onClick={()=>setStep(value=>value+1)} className="inline-flex items-center gap-2 rounded-full bg-[#A9B9AE] px-6 py-3 text-sm font-semibold text-[#242A25] disabled:opacity-35">Continue<ChevronRight size={16}/></button>}</div>
+      </div></Reveal>
+    </div></section>
+  </main>;
 }
