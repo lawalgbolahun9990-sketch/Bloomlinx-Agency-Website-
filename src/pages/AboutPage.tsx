@@ -128,7 +128,7 @@ export default function AboutPage() {
         <div className="mx-auto grid max-w-[1440px] items-center gap-10 lg:grid-cols-2 lg:gap-20">
           <Reveal>
             <div className="relative aspect-[4/5] overflow-hidden rounded-[24px] bg-[#D7C9BA]">
-              <img src="/images/group.jpg" alt="The Bloomlinx approach to thoughtful creator partnerships" loading="lazy" className="h-full w-full object-cover" />
+              <img src="/images/group.jpg" alt="The Bloomlinx approach to thoughtful creator partnerships" width={1200} height={900} loading="lazy" decoding="async" className="h-full w-full object-cover" />
             </div>
           </Reveal>
           <Reveal delay={100}>
