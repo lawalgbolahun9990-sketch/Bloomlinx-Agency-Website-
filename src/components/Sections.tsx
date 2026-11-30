@@ -410,43 +410,6 @@ export function Creators() {
 }
 
 /* ------------------------------------------------------------------ */
-/* Campaign thinking                                                   */
-/* ------------------------------------------------------------------ */
-export function Campaign() {
-  return (
-    <section id="campaign" className="px-3 md:px-6">
-      <Reveal>
-        <div className="mx-auto grid max-w-[1680px] overflow-hidden rounded-[32px] bg-blush md:grid-cols-2 md:rounded-[44px]">
-          <div className="flex flex-col justify-between p-7 py-12 md:p-16">
-            <div className="mt-14">
-              <h2 className="display text-left text-[2.6rem] sm:text-6xl lg:text-7xl">
-                Creative captures attention. <em className="text-rose">Strategy gives it direction.</em>
-              </h2>
-              <p className="mt-8 max-w-lg text-left leading-snug text-forest/75 md:text-lg">
-                We explore how product positioning, audience insights,
-                creator-led storytelling and paid distribution come together
-                to form a coherent advertising direction — through creative
-                concepts, content direction and campaign thinking.
-              </p>
-              <PillButton href="#contact" className="mt-9">
-                Build a campaign brief
-              </PillButton>
-            </div>
-          </div>
-          <div className="relative min-h-[360px] md:min-h-[640px]">
-            <img
-              src="/images/campaign.jpg"
-              alt="Editorial flat lay of beauty products on blush silk"
-              className="absolute inset-0 h-full w-full object-cover"
-            />
-          </div>
-        </div>
-      </Reveal>
-    </section>
-  );
-}
-
-/* ------------------------------------------------------------------ */
 /* Global                                                              */
 /* ------------------------------------------------------------------ */
 export function GlobalReach() {
