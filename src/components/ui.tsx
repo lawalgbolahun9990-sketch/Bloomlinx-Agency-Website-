@@ -105,7 +105,7 @@ export function SectionHead({
 }) {
   return (
     <div className={className}>
-      <p className="eyebrow mb-5 text-forest/50">{eyebrow}</p>
+      {eyebrow && <p className="eyebrow mb-5 text-forest/50">{eyebrow}</p>}
       <h2 className="display text-left text-[2.7rem] sm:text-6xl lg:text-[4.6rem]">
         {children}
       </h2>
