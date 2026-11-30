@@ -1,60 +1,14 @@
-import { ArrowRight, Compass, Users, Handshake, ClipboardCheck } from "lucide-react";
-import { Reveal, PillButton } from "../components/ui";
-
-const offerings = [
-  { n: "01", title: "Campaign Strategy", tag: "THE DIRECTION", icon: Compass, copy: "We define the campaign objective, audience, message, market context and creative opportunity before creator selection begins. The goal is a brief that has a reason behind it, not just a list of deliverables.", output: "A clear campaign brief, grounded in the brand and the change it wants to create." },
-  { n: "02", title: "Creator Intelligence", tag: "THE MATCH", icon: Users, copy: "We identify creators according to campaign objective, audience relevance, market, category and content requirements. Reach matters, but relevance gives the partnership its reason to exist.", output: "A considered shortlist shaped by audience, geography, category and creative fit." },
-  { n: "03", title: "Creator Partnerships", tag: "THE CONNECTION", icon: Handshake, copy: "We help connect the right campaign opportunity with the right creator voices and coordinate the partnership conversation around a clear brief.", output: "A partnership conversation with expectations, deliverables and responsibilities made clear." },
-  { n: "04", title: "Campaign Operations", tag: "THE EXECUTION", icon: ClipboardCheck, copy: "From campaign requirements and creator communication to coordination and follow-through, Bloomlinx provides the operating layer that keeps the idea moving.", output: "An organised campaign process with practical coordination from agreed brief to delivery." },
+import { ArrowRight,Compass,Film,Radio,BarChart3 } from "lucide-react";
+import { Reveal } from "../components/ui";
+const offers=[
+ {n:"01",title:"Creative strategy",icon:Compass,tag:"THE DIRECTION",copy:"We clarify the brand objective, audience, market, message and creative opportunity before production begins.",included:["Campaign objective and audience definition","Creative direction and message development","Campaign brief and content angles"],get:"A focused campaign direction and brief that gives the creative a clear job.",for:"Brands that need a sharper idea, clearer positioning or a campaign plan before they invest in production."},
+ {n:"02",title:"UGC production",icon:Film,tag:"THE CREATIVE",copy:"We coordinate creator-led content shaped around the product, audience and intended use across social and paid placements.",included:["Creator and content fit","Briefing and production coordination","Agreed creator-led content deliverables"],get:"A set of creator-led assets aligned to the campaign brief and agreed usage.",for:"Beauty brands that need social-first product storytelling and creator-made content."},
+ {n:"03",title:"Paid social",icon:Radio,tag:"THE ACTIVATION",copy:"We connect selected creator content with paid distribution through TikTok Spark Ads and Meta Partnership Ads, subject to the required account permissions and usage rights.",included:["Paid social campaign planning","TikTok Spark Ads and Meta Partnership Ads","Activation and campaign monitoring"],get:"A paid social activation plan with campaign activity managed against agreed objectives.",for:"Brands ready to put creator-led creative into paid social and reach audiences beyond organic distribution."},
+ {n:"04",title:"Performance focus",icon:BarChart3,tag:"THE LEARNING",copy:"We review available campaign signals, assess creative and media performance, and use the learning to inform the next optimisation decisions.",included:["Performance review against agreed goals","Creative and media observations","Optimisation recommendations and reporting"],get:"A clear view of what the available data says and what to consider next.",for:"Brands that want creative and media decisions connected to campaign learning."}
 ];
-
-export default function ServicesPage() {
-  return (
-    <main className="pt-[76px] md:pt-[92px]">
-      <section className="bg-[#EDE5D9] px-5 py-20 md:px-12 md:py-32">
-        <div className="mx-auto max-w-[1440px]">
-          <Reveal>
-            <p className="eyebrow mb-7 text-forest/55">WHAT WE DO · BLOOMLINX SERVICES</p>
-            <h1 className="display max-w-6xl text-[clamp(3.5rem,8vw,8rem)] leading-[.91]">What we build <em className="text-rose">around the problem.</em></h1>
-            <div className="mt-12 grid gap-8 border-t border-forest/20 pt-7 md:grid-cols-[1fr_.7fr] md:gap-16">
-              <p className="display max-w-3xl text-2xl leading-snug md:text-4xl">Strategy comes first. Creator selection follows. Execution connects the two.</p>
-              <p className="max-w-xl text-base leading-relaxed text-forest/70 md:ml-auto md:text-lg">Bloomlinx combines campaign strategy, creator intelligence, partnerships and operations into one connected approach to beauty creator marketing.</p>
-            </div>
-          </Reveal>
-        </div>
-      </section>
-
-      <section className="px-5 py-20 md:px-12 md:py-28">
-        <div className="mx-auto max-w-[1440px]">
-          <Reveal><p className="eyebrow mb-5 text-forest/50">THE FOUR PARTS OF THE WORK</p><h2 className="display max-w-4xl text-5xl leading-[.98] md:text-7xl">One connected process. <em className="text-rose">Four clear roles.</em></h2></Reveal>
-          <div className="mt-14 border-t border-forest/15">
-            {offerings.map((item) => {
-              const Icon = item.icon;
-              return <Reveal key={item.n}>
-                <article className="grid gap-6 border-b border-forest/15 py-9 md:grid-cols-[.2fr_.8fr_1.1fr] md:gap-10 md:py-12">
-                  <div className="flex items-start justify-between md:block"><span className="text-xs tracking-[.2em] text-forest/45">{item.n}</span><Icon className="text-rose md:mt-8" size={26} strokeWidth={1.4}/></div>
-                  <div><p className="eyebrow text-forest/45">{item.tag}</p><h3 className="display mt-3 text-3xl md:text-5xl">{item.title}</h3></div>
-                  <div><p className="max-w-2xl leading-relaxed text-forest/70">{item.copy}</p><p className="mt-5 max-w-2xl border-l border-rose pl-4 text-sm leading-relaxed text-forest/60"><strong className="text-forest">What this creates:</strong> {item.output}</p></div>
-                </article>
-              </Reveal>;
-            })}
-          </div>
-        </div>
-      </section>
-
-      <section className="bg-[#18251E] px-5 py-20 text-[#F7F3EE] md:px-12 md:py-28">
-        <div className="mx-auto grid max-w-[1440px] gap-10 lg:grid-cols-[.8fr_1.2fr] lg:gap-20">
-          <Reveal><p className="eyebrow mb-6 text-white/45">WHY THE STRUCTURE MATTERS</p><h2 className="display text-5xl leading-[.98] md:text-7xl">A creator list is not <em className="text-[#F3C7D2]">a strategy.</em></h2></Reveal>
-          <Reveal delay={100}><p className="text-lg leading-relaxed text-white/70 md:text-xl">The same creator can be a strong fit for one campaign and completely wrong for another. Our job is to understand the difference before a partnership is proposed.</p><div className="mt-10 grid gap-5 border-t border-white/20 pt-7 sm:grid-cols-2">{["Why this product?", "Why this audience?", "Why this market?", "Why this idea?", "Why this creator?"].map((q,i)=><div key={q} className="flex gap-4"><span className="text-xs text-white/40">0{i+1}</span><p className="display text-2xl">{q}</p></div>)}</div></Reveal>
-        </div>
-      </section>
-
-      <section className="bg-[#F3CBD5] px-5 py-16 md:px-12 md:py-24">
-        <div className="mx-auto flex max-w-[1440px] flex-col items-start justify-between gap-8 md:flex-row md:items-end">
-          <div><p className="eyebrow mb-5 text-forest/55">START WITH THE OPPORTUNITY</p><h2 className="display max-w-3xl text-5xl leading-[.98] md:text-7xl">Let's find the right <em>starting point.</em></h2><p className="mt-5 max-w-xl text-forest/70">Tell us what your brand needs to achieve. We can work through the campaign direction from there.</p></div>
-          <PillButton href="/#contact">Talk to Bloomlinx <ArrowRight size={17}/></PillButton>
-        </div>
-      </section>
-    </main>
-  );
-}
+export default function ServicesPage(){return <main id="main-content" className="pt-[76px] md:pt-[92px]">
+<section className="bg-[#EDE5D9] px-5 py-20 md:px-12 md:py-32"><div className="mx-auto max-w-[1440px]"><Reveal><p className="eyebrow mb-7 text-forest/55">WHAT WE DO · BLOOMLINX SERVICES</p><h1 className="display max-w-6xl text-[clamp(3.5rem,8vw,8rem)] leading-[.91]">Creative that moves <em className="text-rose">with purpose.</em></h1><div className="mt-12 grid gap-8 border-t border-forest/20 pt-7 md:grid-cols-[1fr_.7fr] md:gap-16"><p className="display max-w-3xl text-2xl leading-snug md:text-4xl">Creator-led production and paid social, run as one connected approach.</p><p className="max-w-xl text-base leading-relaxed text-forest/70 md:ml-auto md:text-lg">From the first campaign question to creative delivery, paid activation and optimisation, each part of the work is shaped around the brand's objective.</p></div></Reveal></div></section>
+<section className="px-5 py-20 md:px-12 md:py-28"><div className="mx-auto max-w-[1440px]"><Reveal><p className="eyebrow mb-5 text-forest/50">FOUR CONNECTED SERVICE AREAS</p><h2 className="display max-w-4xl text-5xl leading-[.98] md:text-7xl">One connected approach. <em className="text-rose">Four clear roles.</em></h2></Reveal><div className="mt-12 border-t border-forest/15">{offers.map(item=>{const Icon=item.icon;return <Reveal key={item.n}><article className="grid gap-6 border-b border-forest/15 py-10 md:grid-cols-[.18fr_.7fr_1.12fr] md:gap-10 md:py-14"><div><span className="text-xs tracking-[.2em] text-forest/45">{item.n}</span><Icon className="mt-8 text-rose" size={27} strokeWidth={1.4}/></div><div><p className="eyebrow text-forest/45">{item.tag}</p><h3 className="display mt-3 text-3xl md:text-5xl">{item.title}</h3><p className="mt-5 leading-relaxed text-forest/65">{item.copy}</p></div><div className="grid gap-6 sm:grid-cols-2"><div><p className="eyebrow text-forest/45">WHAT'S INCLUDED</p><ul className="mt-4 space-y-2 text-sm leading-relaxed text-forest/70">{item.included.map(x=><li key={x}>— {x}</li>)}</ul></div><div><p className="eyebrow text-forest/45">WHAT YOU GET</p><p className="mt-4 text-sm leading-relaxed text-forest/70">{item.get}</p><p className="eyebrow mt-6 text-forest/45">WHO IT'S FOR</p><p className="mt-4 text-sm leading-relaxed text-forest/70">{item.for}</p></div></div></article></Reveal>;})}</div></div></section>
+<section className="bg-[#18251E] px-5 py-20 text-[#F7F3EE] md:px-12 md:py-28"><div className="mx-auto grid max-w-[1440px] gap-10 lg:grid-cols-[.8fr_1.2fr] lg:gap-20"><Reveal><p className="eyebrow mb-6 text-white/45">THE BLOOMLINX PRINCIPLE</p><h2 className="display text-5xl leading-[.98] md:text-7xl">The creator is not <em className="text-[#A9B9AE]">the strategy.</em></h2></Reveal><Reveal delay={100}><p className="text-lg leading-relaxed text-white/70 md:text-xl">We begin with the brand and the problem. Then we shape the audience, creative direction, production and activation around what the campaign needs to do.</p><a href="/how-we-work" className="mt-8 inline-flex items-center gap-3 text-sm font-semibold text-[#A9B9AE]">See how we work <ArrowRight size={17}/></a></Reveal></div></section>
+<section className="bg-[#F1EAE0] px-5 py-16 md:px-12 md:py-24"><div className="mx-auto flex max-w-[1440px] flex-col justify-between gap-8 md:flex-row md:items-end"><div><p className="eyebrow mb-5 text-forest/55">START WITH THE OPPORTUNITY</p><h2 className="display max-w-3xl text-5xl leading-[.98] md:text-7xl">Let's find the right <em>starting point.</em></h2></div><a href="/contact#enquiry" className="inline-flex items-center gap-3 rounded-full bg-forest px-7 py-4 text-sm font-semibold text-cream">Book a Discovery Call <ArrowRight size={17}/></a></div></section>
+</main>;}

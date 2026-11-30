@@ -1,16 +1,15 @@
-@import url("https://fonts.googleapis.com/css2?family=Montserrat:wght@700;800;900&family=Newsreader:opsz,wght@6..72,400;6..72,500&display=swap");
 @import "tailwindcss";
 
 @theme {
-  --color-cream: #f4ead8;
-  --color-paper: #f9f3e7;
-  --color-sand: #e8dbc4;
-  --color-forest: #13241b;
-  --color-moss: #4a5e50;
-  --color-blush: #f3cdd2;
+  --color-cream: #FAF9F5;
+  --color-paper: #FAF9F5;
+  --color-sand: #ECE4DE;
+  --color-forest: #242A25;
+  --color-moss: #344D40;
+  --color-blush: #A9B9AE;
   --color-rose: #b94b63;
   --color-lilac: #dcd4f3;
-  --color-gold: #b8925a;
+  --color-gold: #808881;
   --font-serif: "Newsreader", Georgia, serif;
   --font-sans: "Hanken Grotesk", system-ui, sans-serif;
   --font-brand: "Montserrat", "Hanken Grotesk", sans-serif;
@@ -153,3 +152,4 @@ body {
   .marquee-track, .floaty, .global-earth, .global-earth-surface { animation: none; }
   html { scroll-behavior: auto; }
 }
+\n.skip-link{position:fixed;left:1rem;top:-5rem;z-index:100;border-radius:999px;background:#242A25;color:#FAF9F5;padding:.85rem 1.2rem;font-size:.9rem;font-weight:600}.skip-link:focus{top:1rem}:focus-visible{outline:2px solid #344D40;outline-offset:3px}\n
