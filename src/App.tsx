@@ -22,7 +22,7 @@ const pageMeta:Record<string,{title:string;description:string}>={
  "/studio":{title:"Studio | Bloomlinx Campaign Fit",description:"Shape a clearer beauty campaign brief with the Bloomlinx Campaign Fit Studio."},
  "/campaign-fit":{title:"Campaign Fit Studio | Bloomlinx Agency",description:"Build a starting brief for your beauty campaign with Bloomlinx."},
  "/services":{title:"Beauty Creative & Paid Social Services | Bloomlinx",description:"Creative strategy, creator-led UGC production, paid social and performance optimisation for beauty brands."},
- "/how-we-work":{title:"How We Work | The Bloomlinx Campaign Process",description:"Explore the six-stage Bloomlinx process: research, identify, design, match, approach and activate."},
+ "/how-we-work":{title:"How We Work | The Bloomlinx Campaign Process",description:"A four-step process from campaign brief and creator selection to content production, paid social and optimisation."},
  "/creators":{title:"Creator Network for Beauty Brands | Bloomlinx",description:"Discover how Bloomlinx connects beauty brands with relevant creator voices and creator-led production."},
  "/contact":{title:"Contact Bloomlinx | Book a Discovery Call",description:"Tell Bloomlinx about your beauty brand, campaign goals and creator-led advertising needs."},
  "/privacy":{title:"Privacy Policy | Bloomlinx Agency",description:"Read how Bloomlinx handles information submitted through its website and campaign enquiry forms."},
