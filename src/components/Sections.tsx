@@ -415,32 +415,53 @@ export function Creators() {
 export function GlobalReach() {
   const chips = ["TikTok", "Instagram", "Meta", "Spark Ads", "Partnership Ads", "UGC", "Paid social"];
   return (
-    <section className="relative mx-auto max-w-[1680px] overflow-hidden px-5 py-16 md:px-12 md:py-36">
-      <svg
-        viewBox="0 0 600 600"
-        className="pointer-events-none absolute -right-40 top-1/2 h-[560px] w-[560px] -translate-y-1/2 text-forest/10 md:-right-20 md:h-[760px] md:w-[760px]"
-        fill="none"
-        stroke="currentColor"
-        strokeWidth="1"
-      >
-        {[290, 230, 170, 110, 50].map((r) => (
-          <circle key={r} cx="300" cy="300" r={r} />
-        ))}
-        <ellipse cx="300" cy="300" rx="120" ry="290" />
-        <ellipse cx="300" cy="300" rx="220" ry="290" />
-        <line x1="10" y1="300" x2="590" y2="300" />
-        <line x1="300" y1="10" x2="300" y2="590" />
-      </svg>
-      <Reveal className="relative">
+    <section className="relative mx-auto max-w-[1680px] overflow-hidden px-5 py-16 text-center md:px-12 md:py-28">
+      <Reveal className="relative z-10 flex flex-col items-center">
+        <p className="mb-6 text-[10px] font-semibold uppercase tracking-[0.24em] text-forest/50">Across platforms. Across markets.</p>
         <h2 className="display mx-auto max-w-5xl text-center text-[2.65rem] leading-[1.02] sm:text-7xl lg:text-[8rem]">
           One creative approach. <em className="text-rose">Global reach.</em>
         </h2>
-        <p className="mt-9 max-w-xl text-left text-lg leading-snug text-forest/75">
+
+        <div className="relative my-8 flex h-[250px] w-full max-w-[340px] items-center justify-center sm:my-10 sm:h-[330px] sm:max-w-[420px]" aria-hidden="true">
+          <div className="absolute h-[210px] w-[210px] rounded-full border border-[#4B9BCB]/20 sm:h-[280px] sm:w-[280px]" />
+          <div className="absolute h-[245px] w-[245px] rotate-[-18deg] rounded-[50%] border border-[#4B9BCB]/30 sm:h-[315px] sm:w-[315px]" />
+          <div className="global-globe relative h-[190px] w-[190px] overflow-hidden rounded-full sm:h-[250px] sm:w-[250px]">
+            <svg viewBox="0 0 300 300" className="h-full w-full" fill="none">
+              <defs>
+                <radialGradient id="globeOcean" cx="34%" cy="28%" r="75%">
+                  <stop offset="0%" stopColor="#9EDCF4" />
+                  <stop offset="48%" stopColor="#398FC3" />
+                  <stop offset="100%" stopColor="#123D70" />
+                </radialGradient>
+                <clipPath id="globeClip"><circle cx="150" cy="150" r="148" /></clipPath>
+                <radialGradient id="globeShade" cx="32%" cy="26%" r="78%">
+                  <stop offset="45%" stopColor="#FFFFFF" stopOpacity="0" />
+                  <stop offset="100%" stopColor="#071D3A" stopOpacity=".62" />
+                </radialGradient>
+              </defs>
+              <circle cx="150" cy="150" r="148" fill="url(#globeOcean)" />
+              <g clipPath="url(#globeClip)" stroke="#DDF5FF" strokeOpacity=".58" strokeWidth="1.5">
+                <ellipse cx="150" cy="150" rx="48" ry="148" />
+                <ellipse cx="150" cy="150" rx="100" ry="148" />
+                <ellipse cx="150" cy="150" rx="145" ry="148" />
+                <ellipse cx="150" cy="150" rx="148" ry="48" />
+                <ellipse cx="150" cy="150" rx="148" ry="98" />
+                <path d="M2 150h296M150 2v296" />
+                <path d="M18 82c72 28 192 28 264 0M18 218c72-28 192-28 264 0" strokeOpacity=".35" />
+              </g>
+              <circle cx="150" cy="150" r="148" fill="url(#globeShade)" />
+              <circle cx="150" cy="150" r="147" stroke="#DDF5FF" strokeOpacity=".7" strokeWidth="2" />
+            </svg>
+          </div>
+          <div className="absolute h-[220px] w-[220px] rounded-full border border-[#4B9BCB]/35 sm:h-[290px] sm:w-[290px]" />
+        </div>
+
+        <p className="mx-auto max-w-2xl text-center text-base leading-relaxed text-forest/75 sm:text-lg">
           We work across the social platforms and markets where beauty brands
           build relevance, using creator-led content and paid advertising to
           connect products with the audiences that matter.
         </p>
-        <div className="mt-9 flex max-w-2xl flex-wrap justify-start gap-2.5">
+        <div className="mt-8 flex max-w-3xl flex-wrap justify-center gap-2.5">
           {chips.map((c) => (
             <span key={c} className="rounded-full border border-forest/25 bg-cream/70 px-4 py-2 text-sm backdrop-blur">
               {c}
