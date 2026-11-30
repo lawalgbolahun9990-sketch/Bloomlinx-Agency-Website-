@@ -15,81 +15,60 @@ import { Logo } from "./Nav";
 /* ------------------------------------------------------------------ */
 export function About() {
   return (
-    <section id="about" className="mx-auto max-w-[1680px] px-5 py-14 md:px-12 md:py-32">
-      <div className="grid gap-10 lg:grid-cols-12 lg:gap-16">
-        <Reveal className="lg:col-span-7">
-          <SectionHead eyebrow="">
-            Beauty brands need <em className="text-rose">creative that performs.</em>
-          </SectionHead>
-        </Reveal>
-        <Reveal delay={120} className="flex flex-col justify-end gap-6 lg:col-span-5">
-          <p className="max-w-2xl text-left text-lg leading-snug text-forest/75 md:text-xl">
-            They need creative that connects with people and advertising that
-            puts it in front of the audiences who matter. Bloomlinx brings
-            creator-led content production and paid media management together —
-            one connected approach to creative development, distribution and
-            campaign optimisation.
-          </p>
-          <div>
-            <TextLink href="#services">Explore our services</TextLink>
+    <section id="about" className="bg-[#F5F0E6] px-5 py-14 text-[#1A1A1A] md:px-12 md:py-24">
+      <div className="mx-auto max-w-[1200px]">
+        <Reveal>
+          <div className="mb-8 max-w-3xl md:mb-12">
+            <p className="mb-4 text-[11px] font-medium uppercase tracking-[0.22em]">Our Approach</p>
+            <h2 className="display text-[2.7rem] leading-[1.04] sm:text-5xl md:text-[3.25rem]">
+              Beauty brands need <em className="text-rose">creative that performs.</em>
+            </h2>
           </div>
         </Reveal>
-      </div>
 
-      {/* Bento */}
-      <div className="mt-10 grid gap-3 md:mt-20 md:grid-cols-12 md:gap-5">
-        <Reveal className="md:col-span-7 md:row-span-2">
-          <div className="relative h-full min-h-[280px] overflow-hidden rounded-[24px] md:min-h-[640px] md:rounded-[28px]">
-            <img
-              src="/images/group.jpg"
-              alt="Beauty creators laughing together with cosmetics"
-              className="absolute inset-0 h-full w-full object-cover transition-transform duration-[1500ms] hover:scale-105"
-            />
-            <div className="absolute inset-0 bg-gradient-to-t from-forest/70 via-transparent to-transparent" />
-            <div className="absolute inset-x-0 bottom-0 p-6 text-cream md:p-9">
-                            <p className="display max-w-md text-3xl md:text-5xl">
+        <div className="grid gap-5 md:grid-cols-[1.8fr_1fr]">
+          <Reveal className="min-w-0">
+            <div className="relative aspect-[16/10] overflow-hidden rounded-2xl bg-[#d8c5b5]">
+              <img src="/images/group.jpg" alt="Beauty creators together with cosmetics" loading="lazy" decoding="async" className="absolute inset-0 h-full w-full object-cover" />
+              <div className="absolute inset-0 bg-gradient-to-t from-black/65 via-transparent to-transparent" />
+              <p className="display absolute bottom-5 left-5 max-w-xl text-2xl leading-tight text-white sm:bottom-7 sm:left-7 sm:text-3xl">
                 Beauty is visual. <em>Make every impression count.</em>
               </p>
             </div>
-          </div>
-        </Reveal>
+          </Reveal>
 
-        <Reveal delay={100} className="md:col-span-5">
-          <div className="flex h-full flex-col justify-between rounded-[24px] bg-blush p-5 md:rounded-[28px] md:p-9">
-                        <div>
-              <p className="display mt-4 text-2xl leading-tight md:mt-10 md:text-[2.6rem]">
+          <Reveal delay={80} className="min-w-0">
+            <div className="flex h-full min-h-[260px] flex-col justify-between rounded-2xl bg-[#F4CBD7] p-6 sm:p-8 md:p-9">
+              <p className="display text-2xl leading-tight sm:text-3xl">
                 An independent beauty creative &amp; performance advertising agency.
               </p>
-              <a
-                href="#approach"
-                className="group mt-8 flex items-center gap-2 border-t border-forest/20 pt-4 text-sm font-medium"
-              >
+              <a href="#approach" className="group mt-9 flex items-center justify-between gap-3 border-t border-[#1A1A1A]/15 pt-4 text-sm font-medium">
                 Learn about our approach
-                <ArrowUpRight
-                  size={16}
-                  className="transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
-                />
+                <ArrowUpRight size={17} className="transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
               </a>
             </div>
-          </div>
-        </Reveal>
+          </Reveal>
+        </div>
 
-        <Reveal delay={200} className="md:col-span-5">
-          <div className="rounded-[24px] bg-forest p-5 text-cream md:rounded-[28px] md:p-9">
-                        <div className="grid grid-cols-3 gap-2 md:gap-4">
-              {[
-                ["6", "stages, brand to optimisation"],
-                ["2", "ad formats: Spark & Partnership"],
-                ["1", "connected team"],
-              ].map(([n, l]) => (
-                <div key={n}>
-                  <p className="display text-4xl text-blush md:text-6xl">{n}</p>
-                  <p className="mt-3 text-[0.72rem] leading-snug opacity-70 md:text-xs">{l}</p>
+        <div className="mt-5 grid gap-4 sm:grid-cols-2 md:grid-cols-3">
+          {[
+            { title: "Strategy", icon: "target", description: "We define your brand's unique voice and map out a content roadmap that resonates with the modern beauty consumer." },
+            { title: "Creative", icon: "play", description: "Authentic, high-converting content produced at scale with our network of top-tier beauty creators and influencers." },
+            { title: "Performance", icon: "globe", description: "Full-funnel advertising across Meta, TikTok, and Google, optimized daily for maximum ROI and brand growth." },
+          ].map((card,index) => (
+            <Reveal key={card.title} delay={index*70}>
+              <article className="h-full rounded-2xl border border-[#1A1A1A]/10 bg-white p-6 sm:p-7">
+                <div className="mb-6 flex h-8 w-8 items-center justify-center text-[#1A1A1A]">
+                  {card.icon === "target" && <svg viewBox="0 0 28 28" fill="none" stroke="currentColor" strokeWidth="1.2" className="h-7 w-7"><circle cx="14" cy="14" r="12"/><circle cx="14" cy="14" r="7"/><circle cx="14" cy="14" r="2"/></svg>}
+                  {card.icon === "play" && <svg viewBox="0 0 28 28" fill="none" stroke="currentColor" strokeWidth="1.2" className="h-7 w-7"><circle cx="14" cy="14" r="12"/><path d="M11 9.5 19 14l-8 4.5z" strokeLinejoin="round"/></svg>}
+                  {card.icon === "globe" && <svg viewBox="0 0 28 28" fill="none" stroke="currentColor" strokeWidth="1.2" className="h-7 w-7"><circle cx="14" cy="14" r="12"/><ellipse cx="14" cy="14" rx="5.5" ry="12"/><path d="M2 14h24M4.5 7.5h19M4.5 20.5h19"/></svg>}
                 </div>
-              ))}
-            </div>
-          </div>
-        </Reveal>
+                <h3 className="display text-2xl">{card.title}</h3>
+                <p className="mt-3 text-sm leading-relaxed text-[#1A1A1A]/65">{card.description}</p>
+              </article>
+            </Reveal>
+          ))}
+        </div>
       </div>
     </section>
   );
