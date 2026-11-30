@@ -1,14 +1,12 @@
-import { useState, type FormEvent } from "react";
+import { useState } from "react";
 import {
   ArrowUpRight,
-  Check,
   Heart,
   MessageCircle,
   Play,
   Plus,
 } from "lucide-react";
 import { PillButton, Reveal, SectionHead, TextLink } from "./ui";
-import { Logo } from "./Nav";
 
 /* ------------------------------------------------------------------ */
 /* About / Opportunity — bento                                         */
@@ -508,82 +506,3 @@ export function FAQ() {
   );
 }
 
-/* ------------------------------------------------------------------ */
-/* Contact + footer                                                    */
-/* ------------------------------------------------------------------ */
-export function Contact() {
-  const [sent, setSent] = useState(false);
-  const submit = (e: FormEvent) => {
-    e.preventDefault();
-    setSent(true);
-  };
-  const field =
-    "w-full border-b border-cream/30 bg-transparent py-3.5 text-cream placeholder:text-cream/45 focus:border-blush focus:outline-none";
-
-  return (
-    <section id="contact" className="px-2 pb-2 md:px-6 md:pb-6">
-      <div className="mx-auto max-w-[1680px] overflow-hidden rounded-[26px] bg-forest text-cream md:rounded-[44px]">
-        <div className="grid gap-8 p-5 py-9 md:gap-14 md:p-16 lg:grid-cols-2">
-          <div className="flex flex-col justify-between">
-            <h2 className="display mt-3 text-left text-[2.55rem] leading-[1.02] sm:mt-12 sm:text-7xl lg:text-[6.2rem]">
-              Let's make your next campaign <em className="text-blush">work harder.</em>
-            </h2>
-            <p className="mt-8 max-w-md text-left leading-snug text-cream/70">
-              Whether you need creator-led content production, paid social
-              advertising or a connected approach to both, let's start with
-              what your brand needs.
-            </p>
-          </div>
-
-          <form onSubmit={submit} className="self-end">
-            {sent ? (
-              <div className="rounded-3xl border border-cream/20 p-10 text-center">
-                <span className="mx-auto grid h-14 w-14 place-items-center rounded-full bg-blush text-forest">
-                  <Check />
-                </span>
-                <p className="display mt-6 text-4xl">Thank you.</p>
-                <p className="mt-3 text-cream/70">We've noted your brief and will be in touch soon.</p>
-              </div>
-            ) : (
-              <div className="space-y-4">
-                <input required className={field} placeholder="Your name" />
-                <input required className={field} placeholder="Brand name" />
-                <input required type="email" className={field} placeholder="Email address" />
-                <textarea rows={3} className={field + " resize-none"} placeholder="What does your brand need?" />
-                <button
-                  type="submit"
-                  className="group mt-4 inline-flex items-center gap-3 rounded-full bg-blush px-7 py-4 font-medium text-forest transition-colors hover:bg-cream"
-                >
-                  Book a Discovery Call
-                  <ArrowUpRight size={18} className="transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
-                </button>
-              </div>
-            )}
-          </form>
-        </div>
-
-        <footer className="border-t border-cream/15 px-5 py-6 md:px-16 md:py-8">
-          <div className="flex flex-col justify-between gap-6 md:flex-row md:items-center">
-            <Logo />
-            <nav className="flex flex-wrap gap-x-8 gap-y-2 text-sm text-cream/70">
-              {[
-                ["Approach", "#approach"],
-                ["Services", "#services"],
-                ["Showcase", "#showcase"],
-                ["Creators", "#creators"],
-                ["FAQ", "#faq"],
-              ].map(([l, h]) => (
-                <a key={l} href={h} className="transition-colors hover:text-cream">
-                  {l}
-                </a>
-              ))}
-            </nav>
-            <p className="text-xs text-cream/50">
-              © {new Date().getFullYear()} Bloomlinx Agency. Creative with direction.
-            </p>
-          </div>
-        </footer>
-      </div>
-    </section>
-  );
-}
