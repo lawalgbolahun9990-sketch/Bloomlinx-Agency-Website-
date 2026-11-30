@@ -54,7 +54,7 @@ export default function App(){
   const canonical=new URL(path==="/404"||!known?"/":canonicalPath,site).toString();
   setMeta("description",meta.description);
   // TODO: When Bloomlinx confirms launch, remove the noindex, nofollow setting and enable index, follow for production pages.
-  setMeta("robots",production&&known&&path!=="/404"?"index, follow":"noindex, nofollow");
+  setMeta("robots","noindex, nofollow");
   setMeta("og:type","website","property");setMeta("og:site_name","Bloomlinx Agency","property");setMeta("og:title",meta.title,"property");setMeta("og:description",meta.description,"property");setMeta("og:url",canonical,"property");setMeta("og:image",new URL("/og-image.svg",site).toString(),"property");
   setMeta("twitter:card","summary_large_image");setMeta("twitter:title",meta.title);setMeta("twitter:description",meta.description);setMeta("twitter:image",new URL("/og-image.svg",site).toString());
   let canonicalLink=document.head.querySelector<HTMLLinkElement>('link[rel="canonical"]');if(!canonicalLink){canonicalLink=document.createElement("link");canonicalLink.rel="canonical";document.head.appendChild(canonicalLink);}canonicalLink.href=canonical;
