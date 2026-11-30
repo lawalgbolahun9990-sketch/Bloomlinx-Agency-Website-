@@ -36,7 +36,7 @@ export default function HowWeWorkPage() {
         </div>
       </section>
 
-      <section className="bg-[#F3CBD5] px-5 py-16 md:px-12 md:py-24"><div className="mx-auto flex max-w-[1440px] flex-col items-start justify-between gap-8 md:flex-row md:items-end"><div><p className="eyebrow mb-5 text-forest/55">READY TO START?</p><h2 className="display max-w-3xl text-5xl leading-[.98] md:text-7xl">Bring us the <em>brand problem.</em></h2></div><PillButton href="/#contact">Start a conversation <ArrowRight size={17}/></PillButton></div></section>
+      <section className="bg-[#F3CBD5] px-5 py-16 md:px-12 md:py-24"><div className="mx-auto flex max-w-[1440px] flex-col items-start justify-between gap-8 md:flex-row md:items-end"><div><p className="eyebrow mb-5 text-forest/55">READY TO START?</p><h2 className="display max-w-3xl text-5xl leading-[.98] md:text-7xl">Bring us the <em>brand problem.</em></h2></div><PillButton href="/contact#enquiry">Book a Discovery Call <ArrowRight size={17}/></PillButton></div></section>
     </main>
   );
 }

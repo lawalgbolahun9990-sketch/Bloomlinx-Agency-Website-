@@ -26,14 +26,14 @@ const founders = [
   {
     name: "David Adeyileka",
     role: "Founder & Chief Executive Officer",
-    image: "https://www.bloomlinxagency.com/images/founder/david-adeyileka.jpg",
+    image: "",
     initials: "DA",
     bio: "David is building Bloomlinx from Nigeria as a beauty creator marketing company focused on connecting brands with relevant creators across Africa and international markets. His ambition is to build more than a matching service: a strategic and operational layer between beauty brands, creators, audiences and campaigns.",
   },
   {
     name: "Gbolahan Lawal",
     role: "Co-Founder & Chief Operating Officer",
-    image: "https://www.bloomlinxagency.com/images/founder/gbolahan-lawal.jpeg",
+    image: "",
     initials: "GL",
     bio: "Gbolahan works alongside the founder to build Bloomlinx's commercial and operational foundations. His work centres on business development, client acquisition, creator onboarding, partnership coordination and the systems that keep campaigns moving.",
   },
@@ -128,7 +128,7 @@ export default function AboutPage() {
         <div className="mx-auto grid max-w-[1440px] items-center gap-10 lg:grid-cols-2 lg:gap-20">
           <Reveal>
             <div className="relative aspect-[4/5] overflow-hidden rounded-[24px] bg-[#D7C9BA]">
-              <img src="https://www.bloomlinxagency.com/images/about/about-approach.jpg" alt="The Bloomlinx approach to thoughtful creator partnerships" loading="lazy" className="h-full w-full object-cover" />
+              <img src="/images/group.jpg" alt="The Bloomlinx approach to thoughtful creator partnerships" loading="lazy" className="h-full w-full object-cover" />
             </div>
           </Reveal>
           <Reveal delay={100}>
@@ -164,7 +164,7 @@ export default function AboutPage() {
               <Reveal key={person.name} delay={index * 100}>
                 <article className="grid gap-6 sm:grid-cols-[.85fr_1.15fr] sm:items-center">
                   <div className="aspect-[4/5] overflow-hidden rounded-[20px] bg-[#D7C9BA]">
-                    <img src={person.image} alt={person.name} loading="lazy" className="h-full w-full object-cover" />
+                    <div className="flex h-full min-h-[240px] flex-col items-center justify-center bg-[#D7C9BA] text-forest/65"><span className="display text-6xl">{person.initials}</span><span className="mt-3 text-[10px] font-semibold uppercase tracking-[.18em]">Founder portrait to be added</span></div>
                   </div>
                   <div className="py-2">
                     <p className="eyebrow text-forest/45">{person.role}</p>
@@ -184,7 +184,7 @@ export default function AboutPage() {
             <p className="eyebrow mb-5 text-forest/55">LET'S BUILD SOMETHING THAT MATTERS</p>
             <h2 className="display max-w-3xl text-5xl leading-[.98] md:text-7xl">Have a brand challenge <em>in mind?</em></h2>
           </div>
-          <PillButton href="/#contact">Talk to Bloomlinx <ArrowUpRight size={17} /></PillButton>
+          <PillButton href="/contact#enquiry">Book a Discovery Call <ArrowUpRight size={17} /></PillButton>
         </div>
       </section>
     </main>

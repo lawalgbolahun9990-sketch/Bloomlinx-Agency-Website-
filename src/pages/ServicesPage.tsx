@@ -52,7 +52,7 @@ export default function ServicesPage() {
       <section className="bg-[#F3CBD5] px-5 py-16 md:px-12 md:py-24">
         <div className="mx-auto flex max-w-[1440px] flex-col items-start justify-between gap-8 md:flex-row md:items-end">
           <div><p className="eyebrow mb-5 text-forest/55">START WITH THE OPPORTUNITY</p><h2 className="display max-w-3xl text-5xl leading-[.98] md:text-7xl">Let's find the right <em>starting point.</em></h2><p className="mt-5 max-w-xl text-forest/70">Tell us what your brand needs to achieve. We can work through the campaign direction from there.</p></div>
-          <PillButton href="/#contact">Talk to Bloomlinx <ArrowRight size={17}/></PillButton>
+          <PillButton href="/contact#enquiry">Book a Discovery Call <ArrowRight size={17}/></PillButton>
         </div>
       </section>
     </main>
