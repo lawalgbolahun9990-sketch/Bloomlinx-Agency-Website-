@@ -15,9 +15,9 @@ export const sampleCampaignData = {
     { name: "Nia B.", niche: "Glow routines", platforms: ["TikTok", "Instagram"], market: "UK" },
   ],
   videos: [
-    { hook: "Morning routine", detail: "A simple first step to a brighter-looking routine", tone: "from-[#D9B68E] to-[#8B634B]" },
-    { hook: "Texture close-up", detail: "A closer look at the serum's lightweight texture", tone: "from-[#B8C7A8] to-[#6D8060]" },
-    { hook: "Before and after glow", detail: "A routine-led progress story, with no guaranteed outcome", tone: "from-[#E8C9B9] to-[#A36D62]" },
+    { hook: "Morning routine", detail: "A simple first step to a brighter-looking routine", tone: "from-[#D9B98C] to-[#8A6B43]" },
+    { hook: "Texture close-up", detail: "A closer look at the serum's lightweight texture", tone: "from-[#A9B9AE] to-[#344D40]" },
+    { hook: "Before and after glow", detail: "A routine-led progress story, with no guaranteed outcome", tone: "from-[#C9B18A] to-[#5A4635]" },
   ],
   metrics: [
     { label: "Reach", value: "184K", note: "illustrative accounts reached" },
