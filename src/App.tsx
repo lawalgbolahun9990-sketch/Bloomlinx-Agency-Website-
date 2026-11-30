@@ -29,7 +29,7 @@ function HomePage() {
 }
 
 export default function App() {
-  const path = window.location.pathname.replace(/\\/+$/, "") || "/";
+  const path = window.location.pathname.replace(/\/+$/, "") || "/";
   const isAbout = path === "/about";
   const isStudio = path === "/studio";
 
