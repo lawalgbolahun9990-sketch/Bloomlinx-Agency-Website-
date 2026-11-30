@@ -12,6 +12,9 @@ import {
 } from "./components/Sections";
 import AboutPage from "./pages/AboutPage";
 import StudioPage from "./pages/StudioPage";
+import ServicesPage from "./pages/ServicesPage";
+import HowWeWorkPage from "./pages/HowWeWorkPage";
+import CreatorsPage from "./pages/CreatorsPage";
 
 function HomePage() {
   return (
@@ -29,14 +32,20 @@ function HomePage() {
 }
 
 export default function App() {
-  const path = window.location.pathname.replace(/\/+$/, "") || "/";
-  const isAbout = path === "/about";
-  const isStudio = path === "/studio";
+  const path = window.location.pathname.replace(/\\/+$/, "") || "/";
+  const pages: Record<string, React.ComponentType> = {
+    "/about": AboutPage,
+    "/studio": StudioPage,
+    "/services": ServicesPage,
+    "/how-we-work": HowWeWorkPage,
+    "/creators": CreatorsPage,
+  };
+  const Page = pages[path];
 
   return (
     <div className="min-h-screen bg-cream">
       <Nav />
-      {isAbout ? <AboutPage /> : isStudio ? <StudioPage /> : <HomePage />}
+      {Page ? <Page /> : <HomePage />}
       <Contact />
     </div>
   );
