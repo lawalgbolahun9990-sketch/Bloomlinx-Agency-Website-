@@ -296,8 +296,6 @@ const services = [
 ];
 
 export function Services() {
-  const [expanded, setExpanded] = useState<number | null>(0);
-
   return (
     <section id="services" className="bg-paper py-14 md:py-32">
       <div className="mx-auto max-w-[1680px] px-5 md:px-12">
@@ -316,98 +314,44 @@ export function Services() {
           </div>
         </Reveal>
 
-        <div className="relative mt-10 pb-8 md:mt-16">
-          {services.map((service, index) => {
-            const isExpanded = expanded === index;
-            return (
-              <article
-                key={service.stage}
-                className={`sticky mb-[24vh] last:mb-0`}
-                style={{
-                  top: `calc(5rem + ${index * 4.6}rem)`,
-                  zIndex: index + 1,
-                }}
-              >
-                <div
-                  className={`overflow-hidden rounded-[22px] border shadow-[0_18px_55px_-32px_rgba(19,36,27,0.45)] transition-colors duration-500 md:rounded-[30px] ${
-                    isExpanded
-                      ? "border-forest bg-forest text-cream"
-                      : "border-forest/15 bg-[#F7F3EE] text-forest hover:border-forest/45"
-                  }`}
-                >
-                  <button
-                    type="button"
-                    onClick={() => setExpanded(isExpanded ? null : index)}
-                    aria-expanded={isExpanded}
-                    aria-controls={`service-panel-${service.stage}`}
-                    className="flex w-full items-center gap-4 px-4 py-5 text-left sm:px-7 md:px-10 md:py-7"
-                  >
-                    <span className={`display text-2xl sm:text-3xl md:text-4xl ${isExpanded ? "text-blush" : "text-rose"}`}>
-                      {service.stage}
-                    </span>
-                    <span className="h-px w-7 shrink-0 bg-current opacity-30 md:w-12" />
-                    <span className="min-w-0 flex-1">
-                      <span className={`block text-[9px] font-semibold tracking-[0.2em] ${isExpanded ? "text-cream/55" : "text-forest/45"}`}>
-                        {service.note}
-                      </span>
-                      <span className="display mt-1 block text-2xl leading-tight sm:text-3xl md:text-4xl">
-                        {service.name}
-                      </span>
-                    </span>
-                    <span className={`grid h-10 w-10 shrink-0 place-items-center rounded-full border transition-transform duration-300 md:h-12 md:w-12 ${isExpanded ? "rotate-45 border-cream/35 bg-blush text-forest" : "border-forest/20"}`}>
-                      <Plus size={19} />
-                    </span>
-                  </button>
-
-                  <div
-                    id={`service-panel-${service.stage}`}
-                    className={`grid transition-[grid-template-rows,opacity] duration-500 ease-out ${isExpanded ? "grid-rows-[1fr] opacity-100" : "grid-rows-[0fr] opacity-0"}`}
-                    aria-hidden={!isExpanded}
-                  >
-                    <div className="min-h-0 overflow-hidden">
-                      <div className="grid border-t border-cream/15 lg:grid-cols-[0.92fr_1.08fr]">
-                        <div className="flex flex-col justify-between p-5 sm:p-7 md:p-10">
-                          <div>
-                            <p className="display max-w-xl text-3xl leading-[1.08] sm:text-4xl md:text-5xl">
-                              {service.title}
-                            </p>
-                            <p className="mt-4 max-w-xl text-sm leading-relaxed text-cream/70 md:mt-6 md:text-base">
-                              {service.description}
-                            </p>
-                            <div className="mt-6 flex flex-wrap gap-2">
-                              {service.tags.map((tag) => (
-                                <span key={tag} className="rounded-full border border-cream/25 px-3 py-1.5 text-[10px] text-cream/80 md:text-xs">
-                                  {tag}
-                                </span>
-                              ))}
-                            </div>
-                          </div>
-                          <p className="mt-8 text-[10px] font-semibold tracking-[0.2em] text-blush">
-                            BLOOMLINX / {service.stage} — 04
-                          </p>
-                        </div>
-                        <div className="relative min-h-[210px] overflow-hidden bg-[#292A27] sm:min-h-[280px] lg:min-h-[340px]">
-                          <img
-                            src={service.image}
-                            alt={service.alt}
-                            className="absolute inset-0 h-full w-full object-cover"
-                          />
-                          <div className="absolute inset-0 bg-gradient-to-t from-forest/45 to-transparent" />
-                          <span className="absolute bottom-5 left-5 rounded-full border border-white/35 bg-forest/25 px-4 py-2 text-[10px] font-semibold tracking-[0.18em] text-white backdrop-blur-md md:bottom-7 md:left-7">
-                            {service.name.toUpperCase()}
-                          </span>
-                        </div>
+        <div className="relative mt-10 md:mt-16">
+          {services.map((service, index) => (
+            <article
+              key={service.stage}
+              className="sticky mb-[18vh] last:mb-0"
+              style={{ top: `calc(5rem + ${index * 1.15}rem)`, zIndex: index + 1 }}
+            >
+              <div className="overflow-hidden rounded-[22px] border border-forest/20 bg-forest text-cream shadow-[0_10px_24px_-16px_rgba(19,36,27,0.35)] md:rounded-[30px]">
+                <div className="grid lg:grid-cols-[0.92fr_1.08fr]">
+                  <div className="flex flex-col justify-between p-5 sm:p-7 md:p-10">
+                    <div>
+                      <div className="flex items-center gap-3">
+                        <span className="display text-2xl text-blush sm:text-3xl md:text-4xl">{service.stage}</span>
+                        <span className="h-px w-7 bg-cream/30 md:w-12" />
+                        <span className="text-[9px] font-semibold tracking-[0.2em] text-cream/55">{service.note}</span>
+                      </div>
+                      <p className="mt-7 text-xs font-semibold uppercase tracking-[0.22em] text-blush md:mt-10">{service.name}</p>
+                      <h3 className="display mt-3 max-w-xl text-3xl leading-[1.04] sm:text-4xl md:text-5xl">{service.title}</h3>
+                      <p className="mt-4 max-w-lg text-sm leading-relaxed text-cream/70 md:mt-6 md:text-base">{service.description}</p>
+                      <div className="mt-5 flex flex-wrap gap-2">
+                        {service.tags.map((tag) => (
+                          <span key={tag} className="rounded-full border border-cream/25 px-3 py-1.5 text-[10px] text-cream/80 md:text-xs">{tag}</span>
+                        ))}
                       </div>
                     </div>
+                    <p className="mt-7 text-[10px] font-semibold tracking-[0.2em] text-blush">BLOOMLINX / {service.stage} — 04</p>
+                  </div>
+                  <div className="relative min-h-[190px] overflow-hidden bg-[#292A27] sm:min-h-[260px] lg:min-h-[340px]">
+                    <img src={service.image} alt={service.alt} loading="lazy" decoding="async" className="absolute inset-0 h-full w-full object-cover" />
+                    <div className="absolute inset-0 bg-gradient-to-t from-forest/45 to-transparent" />
+                    <span className="absolute bottom-4 left-4 rounded-full border border-white/35 bg-forest/25 px-4 py-2 text-[10px] font-semibold tracking-[0.18em] text-white backdrop-blur-md md:bottom-7 md:left-7">{service.name.toUpperCase()}</span>
                   </div>
                 </div>
-              </article>
-            );
-          })}
+              </div>
+            </article>
+          ))}
         </div>
-        <p className="mt-5 text-center text-[10px] tracking-[0.12em] text-forest/45 md:text-right">
-          SCROLL TO FOLLOW THE PROCESS · SELECT ANY STAGE TO OPEN
-        </p>
+        <p className="mt-5 text-center text-[10px] tracking-[0.12em] text-forest/45 md:text-right">SCROLL TO FOLLOW THE PROCESS</p>
       </div>
     </section>
   );
