@@ -2,17 +2,24 @@ import { createHash } from "node:crypto";
 type Request={method?:string;headers?:Record<string,string|string[]|undefined>;body?:unknown};
 type Response={setHeader(name:string,value:string):void;status(code:number):Response;json(body:unknown):void};
 type Payload={name?:unknown;email?:unknown;company?:unknown;website?:unknown;category?:unknown;goal?:unknown;platforms?:unknown;budget?:unknown;monthlyBudget?:unknown;timeline?:unknown;market?:unknown;message?:unknown;source?:unknown;companyFax?:unknown};
-const recent=new Map<string,{count:number;expires:number}>();
 const categories=["Skincare","Makeup","Haircare","Fragrance","Wellness","Other"];
+const allowedPlatforms=["TikTok Spark Ads","Meta Partnership Ads","Open to recommendations"];
+const allowedGoals=["Build brand awareness","Launch a product","Educate audiences","Drive product consideration","Create reusable UGC","Create reusable creator content","Explore a new market","Other"];
+const allowedBudgets=["Under US$1,000","US$1,000–US$5,000","US$5,000–US$15,000","US$15,000+","Still being scoped","Budget in another currency"];
 const emailPattern=/^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 const clean=(v:unknown,max=3000)=>typeof v==="string"?v.trim().slice(0,max):"";
 const escapeHtml=(value:string)=>{const entities:Record<string,string>={"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"};return value.replace(/[&<>"']/g,char=>entities[char]||char);};
 async function allowRequest(ip:string){
  const max=Number(process.env.RATE_LIMIT_MAX||5);const seconds=Number(process.env.RATE_LIMIT_WINDOW_SECONDS||600);
- const key="bloomlinx:contact:"+createHash("sha256").update(ip).digest("hex");
  const url=process.env.UPSTASH_REDIS_REST_URL;const token=process.env.UPSTASH_REDIS_REST_TOKEN;
- if(url&&token){const base=url.replace(/\/$/,"");const headers={Authorization:"Bearer "+token};const r=await fetch(base+"/incr/"+encodeURIComponent(key),{headers});if(!r.ok)throw new Error("Rate limiter unavailable");const data=await r.json() as {result:number};if(data.result===1)await fetch(base+"/expire/"+encodeURIComponent(key)+"/"+seconds,{headers});return data.result<=max;}
- const now=Date.now();const current=recent.get(key);if(!current||current.expires<now){recent.set(key,{count:1,expires:now+seconds*1000});return true;}current.count+=1;return current.count<=max;
+ if(!url||!token)throw new Error("Shared rate limiter is not configured");
+ const key="bloomlinx:contact:"+createHash("sha256").update(ip).digest("hex");
+ const base=url.replace(/\/$/,"");const headers={Authorization:"Bearer "+token};
+ const increment=await fetch(base+"/incr/"+encodeURIComponent(key),{headers});
+ if(!increment.ok)throw new Error("Rate limiter unavailable");
+ const data=await increment.json() as {result:number};
+ if(data.result===1){const expiry=await fetch(base+"/expire/"+encodeURIComponent(key)+"/"+seconds,{headers});if(!expiry.ok)throw new Error("Rate limiter expiry failed");}
+ return data.result<=max;
 }
 export default async function handler(req:Request,res:Response){
  res.setHeader("Cache-Control","no-store");if(req.method!=="POST"){res.setHeader("Allow","POST");res.status(405).json({error:"Method not allowed"});return;}
@@ -24,6 +31,10 @@ export default async function handler(req:Request,res:Response){
  if(!name||!email||!company||!category||!goal||!budget||!message||!platforms.length){res.status(400).json({error:"Please complete all required fields and choose at least one platform."});return;}
  if(!emailPattern.test(email)){res.status(400).json({error:"Enter a valid work email address."});return;}
  if(!categories.includes(category)){res.status(400).json({error:"Choose a valid brand category."});return;}
+ if(!allowedGoals.includes(goal)){res.status(400).json({error:"Choose a valid campaign goal."});return;}
+ if(!allowedBudgets.includes(budget)){res.status(400).json({error:"Choose a valid budget range."});return;}
+ if(platforms.some(item=>!allowedPlatforms.includes(item))){res.status(400).json({error:"Choose valid advertising platforms."});return;}
+ if(source==="campaign-fit"&&(!timeline||!market)){res.status(400).json({error:"Add the campaign timeline and target market."});return;}
  if(website){try{const parsed=new URL(website);if(!["http:","https:"].includes(parsed.protocol))throw new Error();}catch{res.status(400).json({error:"Enter a valid website URL, including https://."});return;}}
  const forwarded=req.headers?.["x-forwarded-for"];const ip=typeof forwarded==="string"?forwarded.split(",")[0].trim():typeof req.headers?.["x-real-ip"]==="string"?req.headers["x-real-ip"] as string:"unknown";
  try{if(!await allowRequest(ip)){res.status(429).json({error:"Too many enquiries from this connection. Please wait before trying again."});return;}}catch{res.status(503).json({error:"The enquiry service is temporarily unavailable. Please email partnerships@bloomlinxagency.com."});return;}
