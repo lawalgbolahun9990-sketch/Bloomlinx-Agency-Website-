@@ -1,0 +1,6 @@
+import { ArrowRight } from "lucide-react";
+import { Reveal } from "../components/ui";
+
+export default function NotFoundPage(){
+  return <main id="main-content" className="flex min-h-[78vh] items-center bg-[#EDE5D9] px-5 pb-20 pt-36 md:px-12"><div className="mx-auto w-full max-w-[1200px]"><Reveal><p className="eyebrow mb-6 text-forest/50">404 · PAGE NOT FOUND</p><h1 className="display max-w-5xl text-[clamp(4rem,10vw,9rem)] leading-[.9]">This page isn't <em className="text-rose">in the picture.</em></h1><p className="mt-8 max-w-xl text-lg leading-relaxed text-forest/70">The address may have changed, or the page may no longer be available. You can continue exploring Bloomlinx from here.</p><div className="mt-10 flex flex-wrap gap-3"><a href="/" className="inline-flex items-center gap-3 rounded-full bg-forest px-6 py-4 text-sm font-semibold text-cream">Back to home <ArrowRight size={17}/></a><a href="/services" className="inline-flex items-center gap-3 rounded-full border border-forest/30 px-6 py-4 text-sm font-semibold text-forest">Explore services</a><a href="/contact" className="inline-flex items-center gap-3 rounded-full border border-forest/30 px-6 py-4 text-sm font-semibold text-forest">Book a Discovery Call</a></div></Reveal></div></main>;
+}
