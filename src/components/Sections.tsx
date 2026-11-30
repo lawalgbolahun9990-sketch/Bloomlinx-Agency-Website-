@@ -415,7 +415,7 @@ export function Creators() {
 export function GlobalReach() {
   const chips = ["TikTok Spark Ads", "Meta Partnership Ads", "Creator-led UGC", "Paid social", "Beauty", "International markets"];
   return (
-    <section className="global-reach relative isolate w-full overflow-hidden bg-[#050D19] px-5 py-20 text-center text-white md:py-32">
+    <section className="global-reach relative isolate w-full overflow-hidden bg-[#242A25] px-5 py-20 text-center text-white md:py-32">
       <div className="global-earth-scene pointer-events-none absolute inset-0" aria-hidden="true">
         <div className="global-earth-halo" />
         <div className="global-earth">
@@ -428,7 +428,7 @@ export function GlobalReach() {
       <Reveal className="relative z-10 mx-auto flex max-w-[1680px] flex-col items-center">
         <p className="mb-6 text-[10px] font-semibold uppercase tracking-[0.24em] text-white/65">Across platforms. Across markets.</p>
         <h2 className="display mx-auto max-w-5xl text-center text-[2.65rem] leading-[1.02] text-white sm:text-7xl lg:text-[8rem]">
-          One creative approach. <em className="text-[#F3C7D1]">Global reach.</em>
+          One creative approach. <em className="text-[#A9B9AE]">Global reach.</em>
         </h2>
         <p className="mx-auto mt-8 max-w-2xl text-center text-base leading-relaxed text-white/80 sm:text-lg">
           We work across the social platforms and markets where beauty brands
@@ -437,7 +437,7 @@ export function GlobalReach() {
         </p>
         <div className="mt-8 flex max-w-3xl flex-wrap justify-center gap-2.5">
           {chips.map((c) => (
-            <span key={c} className="rounded-full border border-white/30 bg-[#071727]/55 px-4 py-2 text-sm text-white/90 backdrop-blur-md">
+            <span key={c} className="rounded-full border border-white/25 bg-[#344D40]/55 px-4 py-2 text-sm text-white/90 backdrop-blur-md">
               {c}
             </span>
           ))}
