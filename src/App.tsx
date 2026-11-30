@@ -33,7 +33,7 @@ function HomePage() {
 }
 
 export default function App() {
-  const path = window.location.pathname.replace(/\\/+$/, "") || "/";
+  const path = window.location.pathname.replace(/\/+$/, "") || "/";
   const pages: Record<string, ComponentType> = {
     "/about": AboutPage,
     "/studio": StudioPage,
