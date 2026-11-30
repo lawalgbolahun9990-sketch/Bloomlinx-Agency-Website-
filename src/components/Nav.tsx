@@ -28,14 +28,14 @@ export function Logo({ className = "" }: { className?: string }) {
 
 const approach = [
   { label: "The Bloomlinx lens", href: "/#approach" },
+  { label: "How we work", href: "/how-we-work" },
   { label: "Beauty in motion", href: "/studio" },
-  { label: "Campaign thinking", href: "/#services" },
 ];
 const services = [
-  { label: "Creative strategy", href: "#services" },
-  { label: "UGC production", href: "#services" },
-  { label: "Paid social", href: "#services" },
-  { label: "Performance focus", href: "#services" },
+  { label: "Campaign strategy", href: "/services" },
+  { label: "Creator intelligence", href: "/services" },
+  { label: "Creator partnerships", href: "/services" },
+  { label: "Campaign operations", href: "/services" },
 ];
 
 function Dropdown({
@@ -98,9 +98,10 @@ export default function Nav() {
 
   const mobileLinks = [
     ["Our Approach", "/#approach"],
-    ["Services", "/#services"],
+    ["Services", "/services"],
+    ["How We Work", "/how-we-work"],
     ["Studio", "/studio"],
-    ["Creators", "/#creators"],
+    ["Creators", "/creators"],
     ["About", "/about"],
     ["FAQ", "/#faq"],
   ];
@@ -119,13 +120,19 @@ export default function Nav() {
           <div className={`hero-nav hidden items-center gap-9 font-semibold lg:flex ${scrolled || open ? "text-forest" : "text-cream"}`}>
             <Dropdown label="Our Approach" items={approach} className="text-forest" heroOverlay={!scrolled && !open} />
             <Dropdown label="Services" items={services} className="text-forest" heroOverlay={!scrolled && !open} />
+            <a href="/how-we-work" className={`text-[0.95rem] font-semibold transition-opacity hover:opacity-60 ${scrolled || open ? "text-forest" : "text-cream"}`}>
+              How We Work
+            </a>
             <a href="/studio" className={`text-[0.95rem] font-semibold transition-opacity hover:opacity-60 ${scrolled || open ? "text-forest" : "text-cream"}`}>
               Studio
+            </a>
+            <a href="/creators" className={`text-[0.95rem] font-semibold transition-opacity hover:opacity-60 ${scrolled || open ? "text-forest" : "text-cream"}`}>
+              Creators
             </a>
             <a href="/about" className={`text-[0.95rem] transition-opacity hover:opacity-60 ${scrolled || open ? "text-forest" : "text-cream"}`}>
               About
             </a>
-            <a href="#faq" className={`text-[0.95rem] transition-opacity hover:opacity-60 ${scrolled || open ? "text-forest" : "text-cream"}`}>
+            <a href="/#faq" className={`text-[0.95rem] transition-opacity hover:opacity-60 ${scrolled || open ? "text-forest" : "text-cream"}`}>
               FAQ
             </a>
           </div>
@@ -174,7 +181,7 @@ export default function Nav() {
             ))}
           </ul>
           <a
-            href="#contact"
+            href="/#contact"
             onClick={() => setOpen(false)}
             className="flex items-center justify-between rounded-full bg-forest px-7 py-4 font-medium text-cream shadow-[0_0_0_1px_rgba(19,36,27,0.85),0_0_14px_rgba(19,36,27,0.45)] transition-all hover:bg-moss hover:shadow-[0_0_0_1px_rgba(19,36,27,0.95),0_0_20px_rgba(19,36,27,0.65)]"
           >
