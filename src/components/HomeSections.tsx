@@ -13,7 +13,7 @@ const steps=[
  ["Paid and optimise","We run selected content as ads, review performance and improve."]
 ];
 export function ProofStrip(){
- const figures=[["[NUMBER 1]","[LABEL 1]"],["[NUMBER 2]","[LABEL 2]"],["[NUMBER 3]","[LABEL 3]"]];
+ const figures=[["[NUMBER 1 + label]","[LABEL 1]"],["[NUMBER 2 + label]","[LABEL 2]"],["[NUMBER 3 + label]","[LABEL 3]"]];
  return <section aria-label="Bloomlinx at a glance" className="bg-[#F1EAE0] px-5 py-10 md:px-12 md:py-14"><div className="mx-auto grid max-w-[1440px] grid-cols-1 gap-7 sm:grid-cols-3 sm:gap-5">{figures.map(([value,label])=><div key={value} className="border-l border-forest/20 pl-5"><p className="display text-4xl leading-none text-forest md:text-5xl">{value}</p><p className="mt-3 text-sm text-forest/65">{label}</p></div>)}</div></section>;
 }
 export function HomeServices(){
