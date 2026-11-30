@@ -3,7 +3,6 @@ import Hero from "./components/Hero";
 import {
   About,
   Approach,
-
   Contact,
   Creators,
   FAQ,
@@ -11,20 +10,33 @@ import {
   Services,
   Showcase,
 } from "./components/Sections";
+import AboutPage from "./pages/AboutPage";
+import StudioPage from "./pages/StudioPage";
 
-export default function App() {
+function HomePage() {
   return (
-    <div className="min-h-screen bg-cream">
-      <Nav />
+    <>
       <Hero />
       <About />
       <Approach />
       <Showcase />
       <Services />
       <Creators />
-
       <GlobalReach />
       <FAQ />
+    </>
+  );
+}
+
+export default function App() {
+  const path = window.location.pathname.replace(/\\/+$/, "") || "/";
+  const isAbout = path === "/about";
+  const isStudio = path === "/studio";
+
+  return (
+    <div className="min-h-screen bg-cream">
+      <Nav />
+      {isAbout ? <AboutPage /> : isStudio ? <StudioPage /> : <HomePage />}
       <Contact />
     </div>
   );
