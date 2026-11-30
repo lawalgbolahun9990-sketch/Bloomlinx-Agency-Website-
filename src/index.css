@@ -70,8 +70,19 @@ body {
   animation: floaty 7s ease-in-out infinite;
 }
 
+@keyframes global-globe-turn {
+  from { transform: rotateY(0deg) rotateZ(-8deg); }
+  to { transform: rotateY(360deg) rotateZ(-8deg); }
+}
+.global-globe {
+  perspective: 900px;
+  transform-style: preserve-3d;
+  animation: global-globe-turn 22s linear infinite;
+  filter: drop-shadow(0 18px 28px rgba(18, 61, 112, 0.22));
+}
+
 @media (prefers-reduced-motion: reduce) {
   .reveal { opacity: 1; transform: none; transition: none; }
-  .marquee-track, .floaty { animation: none; }
+  .marquee-track, .floaty, .global-globe { animation: none; }
   html { scroll-behavior: auto; }
 }
