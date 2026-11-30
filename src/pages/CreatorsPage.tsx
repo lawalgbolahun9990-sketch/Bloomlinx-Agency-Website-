@@ -1,4 +1,4 @@
-import { ArrowRight, ArrowUpRight, Instagram, Video } from "lucide-react";
+import { ArrowRight, ArrowUpRight } from "lucide-react";
 import { Reveal, PillButton } from "../components/ui";
 
 const talent = [
