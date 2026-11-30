@@ -57,9 +57,14 @@ export default function AboutPage() {
                 <p className="text-base leading-relaxed text-forest/70 md:text-lg">
                   We are an early-stage beauty creator marketing company being built from Nigeria for African and international markets. Our work connects beauty brands with relevant creators through clearer thinking, considered partnerships and practical campaign coordination.
                 </p>
-                <a href="#the-story" className="mt-7 inline-flex items-center gap-3 text-sm font-semibold">
-                  Read our story <ArrowDown size={17} />
-                </a>
+                <div className="mt-7 flex flex-wrap items-center gap-x-7 gap-y-3">
+                  <a href="#the-story" className="inline-flex items-center gap-3 text-sm font-semibold">
+                    Read our story <ArrowDown size={17} />
+                  </a>
+                  <a href="#founders" className="inline-flex items-center gap-2 text-sm font-semibold text-forest/65 transition hover:text-forest">
+                    Meet the founders <ArrowUpRight size={16} />
+                  </a>
+                </div>
               </div>
             </div>
           </Reveal>
