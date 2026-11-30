@@ -85,8 +85,8 @@ body {
 .global-earth-scene {
   overflow: hidden;
   background:
-    radial-gradient(ellipse at 50% 58%, rgba(22, 92, 143, .28), transparent 54%),
-    linear-gradient(180deg, #050D19 0%, #07182A 58%, #050D19 100%);
+    radial-gradient(ellipse at 50% 58%, rgba(169, 185, 174, .22), transparent 54%),
+    linear-gradient(180deg, #242A25 0%, #344D40 58%, #242A25 100%);
 }
 .global-earth-halo {
   position: absolute;
@@ -96,7 +96,7 @@ body {
   aspect-ratio: 1;
   transform: translate(-50%, -50%);
   border-radius: 50%;
-  background: radial-gradient(circle, rgba(45, 150, 220, .2) 0%, rgba(25, 100, 160, .1) 42%, transparent 70%);
+  background: radial-gradient(circle, rgba(169, 185, 174, .24) 0%, rgba(52, 77, 64, .15) 42%, transparent 70%);
   filter: blur(34px);
 }
 .global-earth {
@@ -108,12 +108,12 @@ body {
   transform: translate(-50%, -48%);
   border-radius: 50%;
   overflow: hidden;
-  background: #082C4D;
+  background: #344D40;
   box-shadow:
-    0 0 0 1px rgba(148, 213, 255, .5),
-    0 0 34px 8px rgba(48, 151, 218, .34),
-    0 0 110px 24px rgba(29, 113, 177, .24),
-    inset -50px -12px 95px rgba(0, 5, 18, .9);
+    0 0 0 1px rgba(169, 185, 174, .42),
+    0 0 34px 8px rgba(169, 185, 174, .22),
+    0 0 110px 24px rgba(52, 77, 64, .32),
+    inset -50px -12px 95px rgba(20, 28, 22, .9);
   animation: global-earth-drift 14s ease-in-out infinite;
 }
 .global-earth-surface {
@@ -125,22 +125,22 @@ body {
   background-size: auto 100%;
   background-position: 0% center;
   animation: global-earth-rotate 75s linear infinite;
-  filter: saturate(.88) contrast(1.08);
+  filter: saturate(.58) sepia(.24) hue-rotate(55deg) contrast(1.08);
 }
 .global-earth-shade {
   position: absolute;
   inset: 0;
   border-radius: 50%;
   background:
-    radial-gradient(ellipse at 34% 28%, rgba(255,255,255,.2), transparent 38%),
-    radial-gradient(ellipse at 76% 54%, transparent 30%, rgba(0,8,24,.38) 72%, rgba(0,5,18,.9) 100%),
-    linear-gradient(90deg, rgba(2,12,27,.12), transparent 34%, rgba(1,8,20,.42));
-  box-shadow: inset 0 0 34px 12px rgba(104, 193, 255, .18);
+    radial-gradient(ellipse at 34% 28%, rgba(250,249,245,.16), transparent 38%),
+    radial-gradient(ellipse at 76% 54%, transparent 30%, rgba(20,28,22,.42) 72%, rgba(18,24,19,.9) 100%),
+    linear-gradient(90deg, rgba(20,28,22,.12), transparent 34%, rgba(18,24,19,.42));
+  box-shadow: inset 0 0 34px 12px rgba(169, 185, 174, .14);
 }
 .global-earth-vignette {
   position: absolute;
   inset: 0;
-  background: linear-gradient(180deg, rgba(5,13,25,.25), rgba(5,13,25,.1) 45%, rgba(5,13,25,.65));
+  background: linear-gradient(180deg, rgba(36,42,37,.25), rgba(36,42,37,.1) 45%, rgba(36,42,37,.65));
 }
 @media (max-width: 640px) {
   .global-reach { min-height: 620px; }
