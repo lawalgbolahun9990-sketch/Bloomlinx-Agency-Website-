@@ -215,7 +215,7 @@ export function Showcase() {
             for organic storytelling and paid advertising.
           </p>
           <div className="mt-8 flex flex-wrap items-center justify-start gap-6">
-            <PillButton href="#services">See how we work</PillButton>
+            <PillButton href="/#services">See how we work</PillButton>
           </div>
         </Reveal>
 
