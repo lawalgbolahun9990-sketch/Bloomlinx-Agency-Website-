@@ -59,9 +59,9 @@ export function About() {
 
         <div className="mt-5 grid gap-4 sm:grid-cols-2 md:grid-cols-3">
           {[
-            { title: "Strategy", icon: "target", description: "We define your brand's unique voice and map out a content roadmap that resonates with the modern beauty consumer." },
-            { title: "Creative", icon: "play", description: "Authentic, high-converting content produced at scale with our network of top-tier beauty creators and influencers." },
-            { title: "Performance", icon: "globe", description: "Full-funnel advertising across Meta, TikTok, and Google, optimized daily for maximum ROI and brand growth." },
+            { title: "Strategy", icon: "target", description: "We start with the product, commercial objective, audience and market before shaping a campaign brief." },
+            { title: "Creative", icon: "play", description: "We shape the message, format and creator role, then coordinate creator-led assets for social-first use." },
+            { title: "Performance", icon: "globe", description: "We connect creator-led production with TikTok Spark Ads and Meta Partnership Ads, then refine the work through campaign learning." },
           ].map((card,index) => (
             <Reveal key={card.title} delay={index*70}>
               <article className="h-full rounded-2xl border border-[#1A1A1A]/10 bg-white p-6 sm:p-7">
@@ -90,7 +90,7 @@ export function Approach() {
       category: "STRATEGY",
       title: "Brand & Content Strategy",
       description:
-        "We define your brand's unique voice and map out a content roadmap that resonates with the modern beauty consumer.",
+        "Creative direction turns the campaign objective into a message, format and brief that creators can bring to life.",
       image: "/images/group.jpg",
       alt: "Beauty creators collaborating on brand and content ideas",
     },
@@ -98,7 +98,7 @@ export function Approach() {
       category: "CREATIVE",
       title: "Creator-Led Production",
       description:
-        "Authentic, high-converting content produced at scale with our network of top-tier beauty creators and influencers.",
+        "Creator-led assets shaped for social-first storytelling and agreed campaign use.",
       image: "/images/creator-film.jpg",
       alt: "Beauty creator producing social-first content",
     },
@@ -106,7 +106,7 @@ export function Approach() {
       category: "PERFORMANCE",
       title: "Paid Media Management",
       description:
-        "Full-funnel advertising across Meta, TikTok, and Google, optimized daily for maximum ROI and brand growth.",
+        "Paid distribution through TikTok Spark Ads and Meta Partnership Ads, with monitoring and optimisation against agreed objectives.",
       image: "/images/campaign.jpg",
       alt: "Beauty campaign creative prepared for paid media",
     },
@@ -398,9 +398,7 @@ export function Creators() {
         ))}
       </div>
       <p className="mt-8 max-w-2xl text-xs leading-relaxed text-forest/55">
-        Figures are approximate, taken from public profiles or analytics shared
-        by the creators, and change over time. Portraits shown here are
-        illustrative.
+        Figures are approximate and should be reconfirmed before publication. Creator profiles are shown with their consent.
       </p>
       <div className="mt-6">
         <TextLink href="https://creators.bloomlinxagency.com">Explore the network</TextLink>
@@ -413,7 +411,7 @@ export function Creators() {
 /* Global                                                              */
 /* ------------------------------------------------------------------ */
 export function GlobalReach() {
-  const chips = ["TikTok", "Instagram", "Meta", "Spark Ads", "Partnership Ads", "UGC", "Paid social"];
+  const chips = ["TikTok Spark Ads", "Meta Partnership Ads", "Creator-led UGC", "Paid social", "Beauty", "International markets"];
   return (
     <section className="global-reach relative isolate w-full overflow-hidden bg-[#050D19] px-5 py-20 text-center text-white md:py-32">
       <div className="global-earth-scene pointer-events-none absolute inset-0" aria-hidden="true">
@@ -451,12 +449,17 @@ export function GlobalReach() {
 /* FAQ                                                                 */
 /* ------------------------------------------------------------------ */
 const faqs = [
-  ["What does Bloomlinx do?", "Bloomlinx is an independent beauty creative and performance advertising agency. We combine creative strategy, creator-led UGC production and paid social advertising so beauty brands get one connected approach from idea to distribution."],
-  ["Which advertising platforms do you work on?", "We focus on TikTok Spark Ads and Meta Partnership Ads, using creator-led content that feels native to each platform and is built for both organic storytelling and paid performance."],
-  ["How do you choose creators?", "Creator selection is shaped by creative strengths, audience relevance and campaign fit. We work with a curated network of beauty and lifestyle creators rather than a one-size-fits-all roster."],
-  ["Do you work with brands internationally?", "Yes. Bloomlinx has a global perspective and works across the platforms and markets where beauty brands build relevance."],
-  ["How do we get started?", "Book a discovery call. We'll start with what your brand needs — creator-led content, paid social, or a connected approach to both — and shape a direction from there."],
-];
+  ["What does Bloomlinx do?", "Bloomlinx is an independent beauty creative and performance advertising agency. We connect creative strategy, creator-led UGC production and paid social into one approach."],
+  ["Which advertising formats do you work with?", "Our paid social work focuses on TikTok Spark Ads and Meta Partnership Ads."],
+  ["How does pricing work?", "The agency fee is agreed separately according to the services and campaign scope. Creator compensation and paid media budgets are discussed separately for each engagement."],
+  ["Is there a minimum engagement?", "We do not publish a fixed minimum on the website. The appropriate scope depends on the brief and is discussed during the discovery process."],
+  ["How long does a campaign take?", "Timing depends on the scope, creator availability, production requirements and approval process. A proposed schedule is discussed after the brief is understood."],
+  ["How are creators selected?", "We consider the campaign objective, audience relevance, market, category, content quality and creative fit. Follower count is only one consideration."],
+  ["Which markets does Bloomlinx work in?", "Bloomlinx is built from Africa with an international outlook. Specific market availability is assessed against each campaign brief."],
+  ["How is performance reported?", "Reporting scope and measures are agreed before activation. Campaign reporting should reflect the objectives, media activity and available platform data."],
+  ["Who owns the content and how can it be used?", "Content usage, licensing, paid amplification permissions and duration must be agreed in writing for each campaign before publication or advertising."],
+  ["How do TikTok Spark Ads and Meta Partnership Ads fit in?", "They allow eligible creator content to be used in paid social placements, subject to creator authorisation, account permissions and the campaign's agreed usage terms."]
+]
 
 export function FAQ() {
   const [open, setOpen] = useState<number | null>(0);
