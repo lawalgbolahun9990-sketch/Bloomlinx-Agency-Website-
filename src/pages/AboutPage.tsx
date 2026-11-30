@@ -1,5 +1,7 @@
 import { ArrowDown, ArrowUpRight, Globe2, Heart, Layers3, Target } from "lucide-react";
 import { Reveal, PillButton } from "../components/ui";
+import { Showcase,GlobalReach } from "../components/Sections";
+import { PositioningSection,BestFitSection } from "../components/HomeExtras";
 
 const principles = [
   {
@@ -187,6 +189,10 @@ export default function AboutPage() {
           <PillButton href="/contact#enquiry">Book a Discovery Call <ArrowUpRight size={17} /></PillButton>
         </div>
       </section>
+      <Showcase/>
+      <PositioningSection/>
+      <GlobalReach/>
+      <BestFitSection/>
     </main>
   );
 }
