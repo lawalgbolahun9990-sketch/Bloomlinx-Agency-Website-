@@ -2,7 +2,6 @@ import { useEffect,type ComponentType } from "react";
 import Nav from "./components/Nav";
 import Hero from "./components/Hero";
 import Footer from "./components/Footer";
-import StickyMobileCTA from "./components/StickyMobileCTA";
 import Analytics from "./components/Analytics";
 import { Creators,FAQ } from "./components/Sections";
 import { ProofStrip,HomeServices,HomeProcess,ClosingCTA } from "./components/HomeSections";
@@ -64,5 +63,5 @@ export default function App(){
   if(path==="/services")structured.push({"@context":"https://schema.org","@type":"Service","name":"Beauty creative and performance advertising","provider":{"@type":"Organization","name":"Bloomlinx Agency","url":site},"serviceType":["Creative strategy","Creator-led UGC production","TikTok Spark Ads","Meta Partnership Ads","Campaign optimisation"],"areaServed":["Africa","International markets"]});
   let schema=document.getElementById("bloomlinx-global-schema") as HTMLScriptElement|null;if(!schema){schema=document.createElement("script");schema.id="bloomlinx-global-schema";schema.type="application/ld+json";document.head.appendChild(schema);}schema.text=JSON.stringify(structured);
  },[path,meta.title,meta.description,known]);
- return <div className="min-h-screen bg-cream"><a href="#main-content" className="skip-link">Skip to content</a><Nav/>{path==="/"?<HomePage/>:Page?<Page/>:<NotFoundPage/>}<Footer/>{path!=="/contact"&&path!=="/campaign-fit"&&path!=="/studio"&&<StickyMobileCTA/>}<Analytics/></div>;
+ return <div className="min-h-screen bg-cream"><a href="#main-content" className="skip-link">Skip to content</a><Nav/>{path==="/"?<HomePage/>:Page?<Page/>:<NotFoundPage/>}<Footer/><Analytics/></div>;
 }
