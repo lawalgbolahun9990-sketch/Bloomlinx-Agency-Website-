@@ -1,4 +1,4 @@
-import { ArrowDown, ArrowRight, Search, ScanSearch, Lightbulb, Users, MessageCircle, Rocket } from "lucide-react";
+import { ArrowRight, Search, ScanSearch, Lightbulb, Users, MessageCircle, Rocket } from "lucide-react";
 import { Reveal, PillButton } from "../components/ui";
 
 const stages = [
