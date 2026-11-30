@@ -144,7 +144,38 @@ body {
 }
 @media (max-width: 640px) {
   .global-reach { min-height: 620px; }
-  .global-earth { width: 118vw; top: 58%; }
+
+  /* Keep the globe visually rich, but remove the continuously repainting
+     effects that can stutter on mid-range Android GPUs. */
+  .global-earth {
+    width: 118vw;
+    top: 58%;
+    animation: none;
+    box-shadow:
+      0 0 0 1px rgba(244, 203, 215, .32),
+      0 0 24px 4px rgba(244, 203, 215, .14),
+      inset -34px -8px 64px rgba(20, 28, 22, .82);
+  }
+
+  .global-earth-surface {
+    animation: none;
+    filter: none;
+  }
+
+  .global-earth-halo {
+    width: 112vw;
+    filter: none;
+    opacity: .72;
+  }
+
+  .global-earth-shade {
+    box-shadow: none;
+    background:
+      radial-gradient(ellipse at 34% 28%, rgba(250,249,245,.13), transparent 38%),
+      radial-gradient(ellipse at 76% 54%, transparent 30%, rgba(20,28,22,.42) 72%, rgba(18,24,19,.9) 100%),
+      linear-gradient(90deg, rgba(20,28,22,.12), transparent 34%, rgba(18,24,19,.42)),
+      linear-gradient(135deg, rgba(244,203,215,.10), transparent 52%);
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
