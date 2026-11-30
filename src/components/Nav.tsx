@@ -4,7 +4,7 @@ import { ArrowRight, ChevronDown, Menu, X } from "lucide-react";
 export function Logo({ className = "" }: { className?: string }) {
   return (
     <a
-      href="#top"
+      href="/"
       className={`inline-flex items-center gap-2.5 text-forest ${className}`}
       aria-label="Bloomlinx home"
     >
@@ -27,9 +27,9 @@ export function Logo({ className = "" }: { className?: string }) {
 }
 
 const approach = [
-  { label: "The Bloomlinx lens", href: "#approach" },
-  { label: "Beauty in motion", href: "#showcase" },
-  { label: "Campaign thinking", href: "#campaign" },
+  { label: "The Bloomlinx lens", href: "/#approach" },
+  { label: "Beauty in motion", href: "/studio" },
+  { label: "Campaign thinking", href: "/#services" },
 ];
 const services = [
   { label: "Creative strategy", href: "#services" },
@@ -97,12 +97,12 @@ export default function Nav() {
   }, [open]);
 
   const mobileLinks = [
-    ["Our Approach", "#approach"],
-    ["Services", "#services"],
-    ["Creative Showcase", "#showcase"],
-    ["Creators", "#creators"],
-    ["About", "#about"],
-    ["FAQ", "#faq"],
+    ["Our Approach", "/#approach"],
+    ["Services", "/#services"],
+    ["Studio", "/studio"],
+    ["Creators", "/#creators"],
+    ["About", "/about"],
+    ["FAQ", "/#faq"],
   ];
 
   return (
@@ -119,10 +119,10 @@ export default function Nav() {
           <div className={`hero-nav hidden items-center gap-9 font-semibold lg:flex ${scrolled || open ? "text-forest" : "text-cream"}`}>
             <Dropdown label="Our Approach" items={approach} className="text-forest" heroOverlay={!scrolled && !open} />
             <Dropdown label="Services" items={services} className="text-forest" heroOverlay={!scrolled && !open} />
-            <a href="#showcase" className={`text-[0.95rem] font-semibold transition-opacity hover:opacity-60 ${scrolled || open ? "text-forest" : "text-cream"}`}>
-              Creative Showcase
+            <a href="/studio" className={`text-[0.95rem] font-semibold transition-opacity hover:opacity-60 ${scrolled || open ? "text-forest" : "text-cream"}`}>
+              Studio
             </a>
-            <a href="#about" className={`text-[0.95rem] transition-opacity hover:opacity-60 ${scrolled || open ? "text-forest" : "text-cream"}`}>
+            <a href="/about" className={`text-[0.95rem] transition-opacity hover:opacity-60 ${scrolled || open ? "text-forest" : "text-cream"}`}>
               About
             </a>
             <a href="#faq" className={`text-[0.95rem] transition-opacity hover:opacity-60 ${scrolled || open ? "text-forest" : "text-cream"}`}>
@@ -131,7 +131,7 @@ export default function Nav() {
           </div>
           <div className="flex items-center gap-3">
             <a
-              href="#contact"
+              href="/#contact"
               className="group hidden items-center gap-3 rounded-full bg-forest px-6 py-3 text-[0.92rem] font-medium text-cream shadow-[0_0_0_1px_rgba(19,36,27,0.85),0_0_14px_rgba(19,36,27,0.45)] transition-all hover:bg-moss hover:shadow-[0_0_0_1px_rgba(19,36,27,0.95),0_0_20px_rgba(19,36,27,0.65)] sm:inline-flex"
             >
               Book a Discovery Call
