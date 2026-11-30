@@ -4,7 +4,7 @@ import Hero from "./components/Hero";
 import Footer from "./components/Footer";
 import Analytics from "./components/Analytics";
 import { Creators,FAQ } from "./components/Sections";
-import { ProofStrip,HomeServices,HomeProcess,ClosingCTA } from "./components/HomeSections";
+import { ProofStrip,HomeServices,HomeProcess,ClosingCTA,SampleCampaignSection } from "./components/HomeSections";
 
 import AboutPage from "./pages/AboutPage";
 import StudioPage from "./pages/StudioPage";
@@ -38,7 +38,7 @@ function HomePage(){
  {question:"How often is performance reported?",answer:"[reporting frequency] Reports cover campaign objectives, platform data, creative performance and next steps."}
  ];
  const faqSchema={"@context":"https://schema.org","@type":"FAQPage","mainEntity":faq.map(item=>({"@type":"Question",name:item.question,acceptedAnswer:{"@type":"Answer",text:item.answer}}))};
- return <main id="main-content"><Hero/><ProofStrip/><HomeServices/><HomeProcess/><Creators/><FAQ/><ClosingCTA/><script type="application/ld+json" dangerouslySetInnerHTML={{__html:JSON.stringify(faqSchema)}}/></main>;
+ return <main id="main-content"><Hero/><ProofStrip/><HomeServices/><SampleCampaignSection/><HomeProcess/><Creators/><FAQ/><ClosingCTA/><script type="application/ld+json" dangerouslySetInnerHTML={{__html:JSON.stringify(faqSchema)}}/></main>;
 }
 export default function App(){
  const path=window.location.pathname.replace(/\/+$/,"")||"/";
