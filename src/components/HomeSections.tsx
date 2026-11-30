@@ -42,72 +42,92 @@ export function ClosingCTA(){
  */
 
 export function SampleCampaignSection() {
-  const stages = ["Brief", "Creators", "Content", "Paid and results"];
+  const stages = [
+    { name: "Brief", icon: "01", hint: "Set the direction" },
+    { name: "Creators", icon: "02", hint: "Find the right voices" },
+    { name: "Content", icon: "03", hint: "Make the creative" },
+    { name: "Paid and results", icon: "04", hint: "Learn and optimise" },
+  ];
   return (
-    <section id="sample-campaign" className="overflow-hidden bg-[#EDE5D9] px-5 py-16 md:px-12 md:py-24">
+    <section id="sample-campaign" className="overflow-hidden bg-cream px-5 py-16 md:px-12 md:py-24">
       <div className="mx-auto max-w-[1440px]">
         <Reveal>
           <div className="flex flex-wrap items-center gap-3">
-            <p className="eyebrow text-forest/55">SAMPLE CAMPAIGN</p>
-            <span className="rounded-full border border-[#A87942]/35 bg-[#D8C4A5]/35 px-3 py-1.5 text-[10px] font-semibold uppercase tracking-[0.16em] text-[#76552F]">Illustrative example</span>
+            <p className="eyebrow text-forest/50">SAMPLE CAMPAIGN</p>
+            <span className="rounded-full border border-rose/25 bg-rose/8 px-3 py-1.5 text-[10px] font-semibold uppercase tracking-[0.16em] text-rose">Illustrative example</span>
           </div>
-          <h2 className="display mt-4 max-w-4xl text-5xl leading-[.98] text-[#39291F] md:text-7xl">How a campaign <em className="text-[#A87942]">runs.</em></h2>
-          <p className="mt-5 max-w-2xl text-sm leading-relaxed text-[#39291F]/65 md:text-base">A fictional launch for {sampleCampaignData.brand}, taking a vitamin C serum to audiences in Nigeria and the UK.</p>
+          <h2 className="display mt-4 max-w-4xl text-5xl leading-[.98] text-forest md:text-7xl">How a campaign <em className="text-rose">runs.</em></h2>
+          <p className="mt-5 max-w-2xl text-sm leading-relaxed text-forest/65 md:text-base">A fictional launch for {sampleCampaignData.brand}, taking a vitamin C serum to audiences in Nigeria and the UK.</p>
         </Reveal>
 
-        <div className="relative mt-10 grid gap-4 md:grid-cols-2 xl:grid-cols-4">
-          <div aria-hidden="true" className="absolute left-[8%] right-[8%] top-6 hidden h-px bg-[#A87942]/35 xl:block" />
+        <div className="relative mt-10 grid gap-4 lg:grid-cols-2 xl:grid-cols-4">
+          <div aria-hidden="true" className="absolute left-[8%] right-[8%] top-7 hidden h-px bg-rose/25 xl:block" />
           {stages.map((stage, index) => (
-            <Reveal key={stage} delay={index * 70}>
-              <article className="relative h-full min-w-0 rounded-2xl border border-[#5A4635]/10 bg-[#F7F3EE] p-5 shadow-[0_12px_35px_-28px_rgba(57,41,31,.45)] md:p-6">
-                <div className="relative z-10 mb-6 flex items-center gap-3">
-                  <span className="grid h-10 w-10 place-items-center rounded-full border border-[#A87942]/45 bg-[#F7F3EE] font-semibold text-[#8A6338]">{String(index + 1).padStart(2, "0")}</span>
-                  <span className="eyebrow text-[#8A6338]/75">STAGE {index + 1}</span>
-                </div>
-                <h3 className="display text-3xl text-[#39291F]">{stage}</h3>
-
-                {index === 0 && <div className="mt-5 space-y-4 text-sm text-[#39291F]/75">
-                  <div><p className="eyebrow text-[#8A6338]/65">BRAND / PRODUCT</p><p className="mt-1 font-semibold">{sampleCampaignData.brand}</p><p>{sampleCampaignData.product}</p></div>
-                  <div><p className="eyebrow text-[#8A6338]/65">CAMPAIGN GOAL</p><p className="mt-1">{sampleCampaignData.goal}</p></div>
-                  <div><p className="eyebrow text-[#8A6338]/65">AUDIENCE</p><p className="mt-1">{sampleCampaignData.audience}</p></div>
-                  <div><p className="eyebrow text-[#8A6338]/65">MARKETS</p><div className="mt-2 flex flex-wrap gap-2">{sampleCampaignData.markets.map(m=><span key={m} className="rounded-full bg-[#EDE5D9] px-3 py-1.5 text-xs">{m}</span>)}</div></div>
-                  <p className="rounded-xl bg-[#EDE5D9] p-3 text-xs font-medium">{sampleCampaignData.budgetBand}</p>
-                </div>}
-
-                {index === 1 && <div className="mt-5 grid grid-cols-2 gap-2">
-                  {sampleCampaignData.creators.map((creator, i)=><div key={creator.name} className="min-w-0 rounded-xl bg-[#EDE5D9] p-3">
-                    <div className={`mb-3 grid h-11 w-11 place-items-center rounded-full border border-white/70 text-sm font-semibold text-[#5A4635] ${["bg-[#D9B68E]","bg-[#B8C7A8]","bg-[#E8C9B9]","bg-[#C5B9A8]","bg-[#D8C4A5]","bg-[#AAB9A0]"][i]}`}>{creator.name.split(" ").map(x=>x[0]).join("")}</div>
-                    <p className="truncate text-sm font-semibold text-[#39291F]">{creator.name}</p>
-                    <p className="mt-1 min-h-8 text-[11px] leading-snug text-[#39291F]/65">{creator.niche}</p>
-                    <p className="mt-2 text-[10px] text-[#8A6338]">{creator.market}</p>
-                    <div className="mt-2 flex flex-wrap gap-1">{creator.platforms.map(platform=><span key={platform} className="rounded-full border border-[#8A6338]/20 px-1.5 py-1 text-[9px] text-[#5A4635]">{platform === "TikTok" ? "♪ TikTok" : "◎ Instagram"}</span>)}</div>
-                  </div>)}
-                </div>}
-
-                {index === 2 && <div className="mt-5 space-y-3">
-                  {sampleCampaignData.videos.map((video, i)=><div key={video.hook} className="flex min-w-0 items-center gap-3 rounded-xl bg-[#EDE5D9] p-2">
-                    <div className={`relative grid h-[94px] w-[66px] shrink-0 place-items-center overflow-hidden rounded-lg bg-gradient-to-br ${video.tone}`}>
-                      <span className="absolute inset-0 bg-[radial-gradient(circle_at_35%_28%,rgba(255,255,255,.45),transparent_42%)]" />
-                      <span className="relative grid h-8 w-8 place-items-center rounded-full bg-white/80 text-[#39291F]">▶</span>
-                      <span className="absolute bottom-1.5 left-1.5 text-[8px] font-semibold tracking-wider text-white">0{i+1}</span>
-                    </div>
-                    <div className="min-w-0"><p className="font-semibold text-sm text-[#39291F]">{video.hook}</p><p className="mt-1 text-xs leading-snug text-[#39291F]/60">{video.detail}</p><p className="mt-2 text-[9px] uppercase tracking-wider text-[#8A6338]">Vertical video · 9:16</p></div>
-                  </div>)}
-                </div>}
-
-                {index === 3 && <div className="mt-5">
-                  <div className="grid grid-cols-2 gap-2">
-                    {sampleCampaignData.metrics.map(metric=><div key={metric.label} className="rounded-xl bg-[#EDE5D9] p-3"><p className="text-[10px] text-[#39291F]/55">{metric.label}</p><p className="display mt-1 text-2xl text-[#39291F]">{metric.value}</p><p className="mt-1 text-[9px] leading-snug text-[#39291F]/50">{metric.note}</p></div>)}
+            <Reveal key={stage.name} delay={index * 70}>
+              <article className="relative flex h-full min-w-0 flex-col overflow-hidden rounded-[1.35rem] border border-forest/10 bg-[#F3F0E9] shadow-[0_16px_38px_-32px_rgba(36,42,37,.55)]">
+                <div className="flex items-center justify-between border-b border-forest/10 px-5 py-4">
+                  <div className="flex items-center gap-3">
+                    <span className="relative z-10 grid h-11 w-11 place-items-center rounded-full border border-rose/30 bg-cream font-semibold text-rose shadow-sm">{stage.icon}</span>
+                    <div><h3 className="display text-2xl text-forest">{stage.name}</h3><p className="mt-0.5 text-[10px] text-forest/50">{stage.hint}</p></div>
                   </div>
-                  <div className="mt-4 rounded-xl border border-[#5A4635]/10 bg-white/70 p-3">
-                    <div className="flex flex-wrap items-center justify-between gap-2"><p className="text-xs font-semibold text-[#39291F]">Illustrative trend</p><div className="flex gap-3 text-[9px] text-[#39291F]/65"><span><i className="mr-1 inline-block h-2 w-2 rounded-full bg-[#8A6338]"/>Organic</span><span><i className="mr-1 inline-block h-2 w-2 rounded-full bg-[#55704C]"/>Boosted</span></div></div>
-                    <svg viewBox="0 0 260 112" role="img" aria-label="Illustrative line chart comparing organic content and content boosted as TikTok Spark Ads and Meta Partnership Ads" className="mt-3 h-auto w-full">
-                      {[22,48,74,100].map(y=><line key={y} x1="24" x2="250" y1={y} y2={y} stroke="#5A4635" strokeOpacity=".12" strokeDasharray="3 4"/>)}
-                      <polyline points={sampleCampaignData.chart.organic.map((v,i)=>`${30+i*70},${98-v*0.75}`).join(" ")} fill="none" stroke="#8A6338" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round"/>
-                      <polyline points={sampleCampaignData.chart.boosted.map((v,i)=>`${30+i*70},${98-v*0.75}`).join(" ")} fill="none" stroke="#55704C" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round"/>
-                      {sampleCampaignData.chart.labels.map((label,i)=><text key={label} x={30+i*70} y="110" textAnchor="middle" fill="#39291F" opacity=".55" fontSize="8">{label}</text>)}
+                  <span className="eyebrow text-[9px] text-forest/30">0{index+1}/04</span>
+                </div>
+
+                {index === 0 && <div className="flex-1 p-5">
+                  <div className="rounded-xl bg-forest p-4 text-cream">
+                    <p className="eyebrow text-[9px] text-white/50">BRAND / PRODUCT</p>
+                    <p className="display mt-2 text-2xl">{sampleCampaignData.brand}</p>
+                    <p className="mt-1 text-xs text-white/65">{sampleCampaignData.product}</p>
+                  </div>
+                  <div className="mt-4"><p className="eyebrow text-[9px] text-forest/45">CAMPAIGN GOAL</p><p className="mt-1 text-sm font-medium text-forest">{sampleCampaignData.goal}</p></div>
+                  <div className="mt-4 grid grid-cols-2 gap-2">
+                    <div className="rounded-xl bg-cream p-3"><p className="eyebrow text-[9px] text-forest/40">MARKETS</p><p className="mt-1 text-xs font-semibold text-forest">{sampleCampaignData.markets.join(" + ")}</p></div>
+                    <div className="rounded-xl bg-cream p-3"><p className="eyebrow text-[9px] text-forest/40">BUDGET BAND</p><p className="mt-1 text-xs font-semibold text-forest">{sampleCampaignData.budgetBand.replace("Illustrative budget: ", "")}</p></div>
+                  </div>
+                  <p className="mt-3 text-xs leading-relaxed text-forest/60"><span className="font-semibold text-forest">Audience:</span> {sampleCampaignData.audience}</p>
+                </div>}
+
+                {index === 1 && <div className="flex-1 p-4">
+                  <div className="mb-3 flex items-center justify-between"><p className="eyebrow text-[9px] text-forest/45">MATCHED CREATOR SHORTLIST</p><span className="rounded-full bg-forest/8 px-2.5 py-1 text-[10px] font-semibold text-forest">06 profiles</span></div>
+                  <div className="grid grid-cols-2 gap-2">
+                    {sampleCampaignData.creators.map((creator, i)=><div key={creator.name} className="flex min-w-0 items-center gap-2 rounded-xl bg-cream p-2.5">
+                      <div className={`grid h-9 w-9 shrink-0 place-items-center rounded-full text-[10px] font-semibold text-forest ${["bg-[#D8C5A9]","bg-[#B8C7A8]","bg-[#E8D4C7]","bg-[#C5C9B8]","bg-[#D7CBB8]","bg-[#A9B9AE]"][i]}`}>{creator.name.split(" ").map(x=>x[0]).join("")}</div>
+                      <div className="min-w-0"><p className="truncate text-[11px] font-semibold text-forest">{creator.name}</p><p className="truncate text-[9px] text-forest/55">{creator.niche}</p><p className="mt-0.5 text-[9px] text-rose">{creator.market} · {creator.platforms.map(p=>p==="TikTok"?"♪":"◎").join(" ")}</p></div>
+                    </div>)}
+                  </div>
+                  <p className="mt-3 text-[10px] leading-relaxed text-forest/50">Creators are matched to the brief, audience and market.</p>
+                </div>}
+
+                {index === 2 && <div className="flex-1 p-4">
+                  <p className="eyebrow mb-3 text-[9px] text-forest/45">CREATIVE DIRECTION · 9:16 VIDEO</p>
+                  <div className="grid grid-cols-3 gap-2">
+                    {sampleCampaignData.videos.map((video, i)=><div key={video.hook} className="min-w-0">
+                      <div className={`relative flex aspect-[3/4] items-center justify-center overflow-hidden rounded-xl bg-gradient-to-br ${video.tone}`}>
+                        <div className="absolute inset-0 bg-[radial-gradient(circle_at_35%_25%,rgba(255,255,255,.5),transparent_38%)]"/>
+                        <div className="absolute inset-x-2 bottom-3 h-10 rounded-lg bg-forest/15 backdrop-blur-[2px]"/>
+                        <span className="relative grid h-8 w-8 place-items-center rounded-full border border-white/70 bg-white/75 text-xs text-forest">▶</span>
+                        <span className="absolute left-2 top-2 text-[9px] font-semibold text-white/90">0{i+1}</span>
+                      </div>
+                      <p className="mt-2 text-[11px] font-semibold leading-tight text-forest">{video.hook}</p>
+                    </div>)}
+                  </div>
+                  <p className="mt-4 text-[10px] leading-relaxed text-forest/55">Three creative angles, filmed and edited for social placements.</p>
+                </div>}
+
+                {index === 3 && <div className="flex-1 p-4">
+                  <p className="eyebrow mb-3 text-[9px] text-forest/45">ILLUSTRATIVE PERFORMANCE SNAPSHOT</p>
+                  <div className="grid grid-cols-2 gap-2">
+                    {sampleCampaignData.metrics.map(metric=><div key={metric.label} className="rounded-xl bg-cream p-3"><p className="text-[9px] text-forest/50">{metric.label}</p><p className="display mt-1 text-2xl text-forest">{metric.value}</p><p className="mt-0.5 text-[8px] text-forest/40">{metric.note}</p></div>)}
+                  </div>
+                  <div className="mt-3 rounded-xl bg-forest p-3">
+                    <div className="flex flex-wrap items-center justify-between gap-2"><p className="text-[10px] font-semibold text-cream">Content trend</p><div className="flex gap-2 text-[8px] text-white/65"><span><i className="mr-1 inline-block h-1.5 w-1.5 rounded-full bg-[#D9B98C]"/>Organic</span><span><i className="mr-1 inline-block h-1.5 w-1.5 rounded-full bg-[#A9B9AE]"/>Boosted</span></div></div>
+                    <svg viewBox="0 0 260 100" role="img" aria-label="Illustrative line chart comparing organic content and content boosted as TikTok Spark Ads and Meta Partnership Ads" className="mt-2 h-auto w-full">
+                      {[20,44,68,90].map(y=><line key={y} x1="24" x2="250" y1={y} y2={y} stroke="#FAF9F5" strokeOpacity=".15" strokeDasharray="3 4"/>)}
+                      <polyline points={sampleCampaignData.chart.organic.map((v,i)=>`${30+i*70},${88-v*0.65}`).join(" ")} fill="none" stroke="#D9B98C" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round"/>
+                      <polyline points={sampleCampaignData.chart.boosted.map((v,i)=>`${30+i*70},${88-v*0.65}`).join(" ")} fill="none" stroke="#A9B9AE" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round"/>
+                      {sampleCampaignData.chart.labels.map((label,i)=><text key={label} x={30+i*70} y="99" textAnchor="middle" fill="#FAF9F5" opacity=".6" fontSize="8">{label}</text>)}
                     </svg>
-                    <p className="mt-1 text-[9px] leading-snug text-[#39291F]/55">Boosted activity represents content distributed through TikTok Spark Ads and Meta Partnership Ads.</p>
+                    <p className="mt-1 text-[8px] leading-snug text-white/50">Boosted through TikTok Spark Ads and Meta Partnership Ads.</p>
                   </div>
                 </div>}
               </article>
@@ -115,10 +135,10 @@ export function SampleCampaignSection() {
           ))}
         </div>
 
-        <p className="mt-5 text-[11px] leading-relaxed text-[#39291F]/55">Illustrative example of our campaign process, not a client result.</p>
-        <div className="mt-10 flex flex-col items-start justify-between gap-5 border-t border-[#5A4635]/15 pt-7 sm:flex-row sm:items-center">
-          <p className="display text-3xl text-[#39291F] md:text-4xl">Want to see this for your brand?</p>
-          <a href="/contact#enquiry" className="inline-flex min-h-12 items-center justify-center rounded-full bg-[#39291F] px-7 py-4 text-sm font-semibold text-[#F7F3EE] transition hover:bg-[#55704C]">Book a call <ArrowRight size={17}/></a>
+        <p className="mt-5 text-[11px] leading-relaxed text-forest/50">Illustrative example of our campaign process, not a client result.</p>
+        <div className="mt-10 flex flex-col items-start justify-between gap-5 border-t border-forest/15 pt-7 sm:flex-row sm:items-center">
+          <p className="display text-3xl text-forest md:text-4xl">Want to see this for your brand?</p>
+          <a href="/contact#enquiry" className="inline-flex min-h-12 items-center justify-center gap-2 rounded-full bg-forest px-7 py-4 text-sm font-semibold text-cream transition hover:bg-moss">Book a call <ArrowRight size={17}/></a>
         </div>
       </div>
     </section>
