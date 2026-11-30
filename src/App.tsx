@@ -1,3 +1,4 @@
+import type { ComponentType } from "react";
 import Nav from "./components/Nav";
 import Hero from "./components/Hero";
 import {
@@ -33,7 +34,7 @@ function HomePage() {
 
 export default function App() {
   const path = window.location.pathname.replace(/\\/+$/, "") || "/";
-  const pages: Record<string, React.ComponentType> = {
+  const pages: Record<string, ComponentType> = {
     "/about": AboutPage,
     "/studio": StudioPage,
     "/services": ServicesPage,
