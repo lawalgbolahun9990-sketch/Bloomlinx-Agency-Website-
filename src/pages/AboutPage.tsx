@@ -157,7 +157,7 @@ export default function AboutPage() {
                 <h2 className="display text-5xl leading-[.98] md:text-7xl">Meet the <em className="text-rose">founders.</em></h2>
               </div>
               <p className="max-w-md text-sm leading-relaxed text-forest/65 md:text-base">
-                Two roles, one shared ambition: build a thoughtful, reliable bridge between beauty brands and the creators who help them connect.
+                Two roles, one shared ambition: build clear working relationships between beauty brands and the creators who help them connect.
               </p>
             </div>
           </Reveal>
@@ -180,6 +180,10 @@ export default function AboutPage() {
         </div>
       </section>
 
+      <Showcase/>
+      <PositioningSection/>
+      <GlobalReach/>
+      <BestFitSection/>
       <section className="bg-[#F3CBD5] px-5 py-16 md:px-12 md:py-24">
         <div className="mx-auto flex max-w-[1440px] flex-col items-start justify-between gap-8 md:flex-row md:items-end">
           <div>
@@ -189,10 +193,6 @@ export default function AboutPage() {
           <PillButton href="/contact#enquiry">Book a Discovery Call <ArrowUpRight size={17} /></PillButton>
         </div>
       </section>
-      <Showcase/>
-      <PositioningSection/>
-      <GlobalReach/>
-      <BestFitSection/>
     </main>
   );
 }
