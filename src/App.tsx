@@ -3,7 +3,7 @@ import Hero from "./components/Hero";
 import {
   About,
   Approach,
-  Campaign,
+
   Contact,
   Creators,
   FAQ,
@@ -22,7 +22,7 @@ export default function App() {
       <Showcase />
       <Services />
       <Creators />
-      <Campaign />
+
       <GlobalReach />
       <FAQ />
       <Contact />
