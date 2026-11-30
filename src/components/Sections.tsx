@@ -59,9 +59,9 @@ export function About() {
 
         <div className="mt-5 grid gap-4 sm:grid-cols-2 md:grid-cols-3">
           {[
-            { title: "Strategy", icon: "target", description: "We start with the product, commercial objective, audience and market before shaping a campaign brief." },
-            { title: "Creative", icon: "play", description: "We shape the message, format and creator role, then coordinate creator-led assets for social-first use." },
-            { title: "Performance", icon: "globe", description: "We connect creator-led production with TikTok Spark Ads and Meta Partnership Ads, then refine the work through campaign learning." },
+            { title: "Brand Context", icon: "target", description: "We start with the product, commercial objective, audience and market before shaping a campaign brief." },
+            { title: "Creative Direction", icon: "play", description: "We shape the message, format and creator role, then coordinate creator-led assets for social-first use." },
+            { title: "Connected Activation", icon: "globe", description: "We connect creator-led production with TikTok Spark Ads and Meta Partnership Ads, then refine the work through campaign learning." },
           ].map((card,index) => (
             <Reveal key={card.title} delay={index*70}>
               <article className="h-full rounded-2xl border border-[#1A1A1A]/10 bg-white p-6 sm:p-7">
