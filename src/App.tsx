@@ -48,7 +48,6 @@ export default function App(){
  useEffect(()=>{
   document.title=meta.title;
   const setMeta=(name:string,content:string,attribute="name")=>{let el=document.head.querySelector<HTMLMetaElement>('meta['+attribute+'="'+name+'"]');if(!el){el=document.createElement("meta");el.setAttribute(attribute,name);document.head.appendChild(el);}el.content=content;};
-  const production=window.location.hostname==="www.bloomlinxagency.com"||window.location.hostname==="bloomlinxagency.com";
   const site=import.meta.env.VITE_SITE_URL||"https://www.bloomlinxagency.com";
   const canonicalPath=path==="/studio"?"/campaign-fit":path;
   const canonical=new URL(path==="/404"||!known?"/":canonicalPath,site).toString();
