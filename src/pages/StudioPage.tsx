@@ -1,5 +1,5 @@
 import { useState,type FormEvent } from "react";
-import { ArrowRight,CheckCircle2,ChevronLeft,ChevronRight,Clipboard,LockKeyhole,Sparkles } from "lucide-react";
+import { CheckCircle2,ChevronLeft,ChevronRight,Clipboard,LockKeyhole,Sparkles } from "lucide-react";
 import { Reveal } from "../components/ui";
 import { trackEvent } from "../utils/analytics";
 const goals=["Build brand awareness","Launch a product","Educate audiences","Drive product consideration","Create reusable creator content","Explore a new market"];
