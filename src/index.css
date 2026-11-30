@@ -153,3 +153,4 @@ body {
   html { scroll-behavior: auto; }
 }
 \n.skip-link{position:fixed;left:1rem;top:-5rem;z-index:100;border-radius:999px;background:#242A25;color:#FAF9F5;padding:.85rem 1.2rem;font-size:.9rem;font-weight:600}.skip-link:focus{top:1rem}:focus-visible{outline:2px solid #344D40;outline-offset:3px}\n
+.skip-link{position:fixed;left:1rem;top:-5rem;z-index:100;border-radius:999px;background:#242A25;color:#FAF9F5;padding:.85rem 1.2rem;font-size:.9rem;font-weight:600}.skip-link:focus{top:1rem}:focus-visible{outline:2px solid #344D40;outline-offset:3px}
