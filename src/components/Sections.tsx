@@ -38,14 +38,21 @@ export function About() {
           </Reveal>
 
           <Reveal delay={80} className="min-w-0">
-            <div className="flex h-full min-h-[260px] flex-col justify-between rounded-2xl bg-[#F4CBD7] p-6 sm:p-8 md:p-9">
-              <p className="display text-2xl leading-tight sm:text-3xl">
-                An independent beauty creative &amp; performance advertising agency.
-              </p>
-              <a href="#approach" className="group mt-9 flex items-center justify-between gap-3 border-t border-[#1A1A1A]/15 pt-4 text-sm font-medium">
+            <div className="relative flex h-full min-h-[260px] flex-col justify-between overflow-hidden rounded-2xl bg-[#F4CBD7] p-6 sm:p-8 md:p-9">
+              <div className="relative z-10">
+                <p className="mb-5 text-[10px] font-semibold uppercase tracking-[0.22em] text-[#1A1A1A]/60">Independent beauty agency</p>
+                <h3 className="display text-[2.6rem] font-semibold leading-[0.92] tracking-[-0.035em] sm:text-5xl md:text-[3.4rem]">
+                  Creative <em className="font-normal">that</em><br /> moves brands.
+                </h3>
+                <p className="mt-5 max-w-sm text-base font-medium leading-snug text-[#1A1A1A]/80 sm:text-lg">
+                  Strategy, creator-led content &amp; performance advertising.
+                </p>
+              </div>
+              <a href="#approach" className="group relative z-10 mt-8 flex items-center justify-between gap-3 border-t border-[#1A1A1A]/20 pt-4 text-sm font-semibold">
                 Learn about our approach
                 <ArrowUpRight size={17} className="transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
               </a>
+              <span aria-hidden="true" className="display absolute -bottom-10 -right-3 text-[10rem] leading-none text-[#1A1A1A]/[0.045]">B</span>
             </div>
           </Reveal>
         </div>
