@@ -5,7 +5,6 @@ type Payload={name?:unknown;email?:unknown;company?:unknown;website?:unknown;cat
 const categories=["Skincare","Makeup","Haircare","Fragrance","Wellness","Other"];
 const allowedPlatforms=["TikTok Spark Ads","Meta Partnership Ads","Open to recommendations"];
 const allowedGoals=["Build brand awareness","Launch a product","Educate audiences","Drive product consideration","Create reusable UGC","Create reusable creator content","Explore a new market","Other"];
-const allowedBudgets=["Under US$1,000","US$1,000–US$5,000","US$5,000–US$15,000","US$15,000+","Still being scoped","Budget in another currency"];
 const emailPattern=/^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 const clean=(v:unknown,max=3000)=>typeof v==="string"?v.trim().slice(0,max):"";
 const escapeHtml=(value:string)=>{const entities:Record<string,string>={"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"};return value.replace(/[&<>"']/g,char=>entities[char]||char);};
@@ -32,7 +31,6 @@ export default async function handler(req:Request,res:Response){
  if(!emailPattern.test(email)){res.status(400).json({error:"Enter a valid work email address."});return;}
  if(!categories.includes(category)){res.status(400).json({error:"Choose a valid brand category."});return;}
  if(!allowedGoals.includes(goal)){res.status(400).json({error:"Choose a valid campaign goal."});return;}
- if(!allowedBudgets.includes(budget)){res.status(400).json({error:"Choose a valid budget range."});return;}
  if(platforms.some(item=>!allowedPlatforms.includes(item))){res.status(400).json({error:"Choose valid advertising platforms."});return;}
  if(source==="campaign-fit"&&(!timeline||!market)){res.status(400).json({error:"Add the campaign timeline and target market."});return;}
  if(website){try{const parsed=new URL(website);if(!["http:","https:"].includes(parsed.protocol))throw new Error();}catch{res.status(400).json({error:"Enter a valid website URL, including https://."});return;}}
