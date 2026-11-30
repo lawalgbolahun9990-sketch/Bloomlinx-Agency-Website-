@@ -376,6 +376,10 @@ export function Creators() {
                 <img
                   src={c.img}
                   alt={`Portrait for ${c.n}`}
+                  width={900}
+                  height={1100}
+                  loading="lazy"
+                  decoding="async"
                   className="h-full w-full object-cover transition-transform duration-[1400ms] group-hover:scale-105"
                 />
               </div>
