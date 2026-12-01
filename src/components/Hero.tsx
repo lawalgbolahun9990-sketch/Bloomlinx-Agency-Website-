@@ -1,41 +1,5 @@
-import { Target,PlayCircle,ChartColumn,Globe2 } from "lucide-react";
-
-const heroFeatures=[
-  {number:"01",title:"Brand-First Strategy",detail:"Built around your goals.",Icon:Target},
-  {number:"02",title:"Creator-Led Creative",detail:"Made for your audience.",Icon:PlayCircle},
-  {number:"03",title:"Connected Paid Social",detail:"Creative and media together.",Icon:ChartColumn},
-  {number:"04",title:"Global Perspective",detail:"Built from Africa. Looking outward.",Icon:Globe2},
-];
-
-export default function Hero(){
- return <header id="top" className="relative isolate flex min-h-[820px] flex-col overflow-hidden bg-[#F5F0E7] md:min-h-[min(900px,100svh)]">
-  <img src="/images/hero.png" alt="Beauty portrait holding a skincare product" width={1800} height={1200} className="absolute inset-0 h-full w-full object-cover object-[72%_center]" fetchPriority="high" decoding="async"/>
-  <div className="absolute inset-0 bg-[linear-gradient(90deg,rgba(250,247,239,0.98)_0%,rgba(250,247,239,0.94)_31%,rgba(250,247,239,0.70)_43%,rgba(250,247,239,0.12)_65%,rgba(250,247,239,0.02)_100%)]"/>
-  <div className="absolute inset-0 bg-[linear-gradient(0deg,rgba(250,247,239,0.12),transparent_28%)]"/>
-  <div className="relative z-10 mx-auto flex w-full max-w-[1680px] flex-1 flex-col justify-center px-6 pb-36 pt-32 md:px-12 md:pb-36 md:pt-36">
-   <div className="max-w-[590px]">
-    <p className="mb-5 text-[10px] font-semibold uppercase tracking-[0.22em] text-forest/70 md:text-xs md:tracking-[0.24em]">Built from Africa. Looking outward.</p>
-    <h1 className="display max-w-[590px] text-[clamp(3.2rem,5.2vw,5rem)] leading-[0.91] tracking-[-0.045em] text-forest">
-      <span className="block">Converting Creator</span>
-      <span className="block">Influence into</span>
-      <span className="block"><span className="text-rose">Measurable</span> Brand</span>
-      <span className="block text-rose">Growth.</span>
-    </h1>
-    <p className="mt-7 max-w-[550px] text-base leading-[1.5] text-forest/75 md:text-[19px]">Bloomlinx is an independent beauty creative and performance advertising agency. We connect creator-led UGC production and paid social through one brand-first approach for beauty brands in African and international markets.</p>
-    <div className="mt-8 flex flex-wrap items-center gap-6">
-      <a href="/contact#enquiry" className="inline-flex min-h-12 items-center justify-center rounded-full bg-forest px-7 py-3.5 text-sm font-semibold text-cream shadow-md transition hover:bg-moss">Book a Discovery Call</a>
-      <a href="/how-we-work" className="inline-flex min-h-12 items-center border-b border-forest pb-0.5 text-sm font-medium text-forest transition hover:text-rose hover:border-rose">Explore Our Approach</a>
-    </div>
-   </div>
-  </div>
-  <div className="absolute inset-x-5 bottom-4 z-20 mx-auto grid max-w-[1600px] grid-cols-2 overflow-hidden rounded-[28px] border border-white/70 bg-[rgba(250,249,245,0.94)] px-4 py-4 shadow-[0_12px_50px_rgba(36,42,37,0.10)] backdrop-blur-xl md:inset-x-7 md:bottom-0 md:grid-cols-4 md:rounded-t-[30px] md:rounded-b-none md:px-5 md:py-7">
-   {heroFeatures.map(({number,title,detail,Icon},index)=><div key={number} className={"flex min-h-[76px] items-center gap-3 px-2 py-2 md:gap-4 md:px-5 "+(index%2===1?"border-l border-forest/10":"")+(index>=2?"border-t border-forest/10 md:border-t-0":"")+(index===2?"md:border-l":"")}>
-    <div className="flex shrink-0 items-center gap-2 md:gap-3">
-     <span className="display text-xl text-rose md:text-2xl">{number}</span>
-     <Icon aria-hidden="true" size={30} strokeWidth={1.5} className="text-forest md:h-10 md:w-10"/>
-    </div>
-    <div className="min-w-0"><p className="text-[12px] font-semibold leading-tight text-forest md:text-base">{title}</p><p className="mt-1 text-[10px] leading-snug text-forest/55 md:text-xs">{detail}</p></div>
-   </div>)}
-  </div>
- </header>;
-}
+import { BarChart3,Globe2,PlayCircle,Target } from "lucide-react";
+import { TextLink } from "./ui";
+const features=[{icon:Target,title:"Brand-First Strategy",sub:"Built around your goals."},{icon:PlayCircle,title:"Creator-Led Creative",sub:"Made for your audience."},{icon:BarChart3,title:"Connected Paid Social",sub:"Creative and media together."},{icon:Globe2,title:"Global Perspective",sub:"Built from Africa. Looking outward."}];
+export default function Hero(){// A/B test alternative: "Turning Creator-Led Creative into Measurable Brand Growth."
+return <header id="top" className="relative flex flex-col overflow-hidden md:min-h-[max(820px,100svh)]"><img src="/images/hero.png" alt="Beauty portrait holding a skincare product" width={1800} height={1200} className="hidden md:absolute md:inset-0 md:block md:h-full md:w-full md:object-cover md:object-[75%_center]" fetchPriority="high" decoding="async"/><div className="absolute inset-0 hidden bg-[linear-gradient(to_bottom,#FAF9F5_0%,#FAF9F5_42%,rgba(250,249,245,0)_62%)] md:hidden"/><div className="absolute inset-0 hidden bg-[linear-gradient(to_right,rgba(250,249,245,0.95)_0%,rgba(250,249,245,0.8)_30%,rgba(250,249,245,0)_58%)] md:block"/><div className="relative z-10 mx-auto flex w-full max-w-[1680px] flex-col justify-center px-5 pb-8 pt-[112px] md:flex-1 md:px-12 md:pb-7 md:pt-[150px]"><p className="mb-4 text-[10px] font-semibold uppercase tracking-[0.2em] text-forest/70 md:mb-5 md:text-xs md:tracking-[0.24em]">Built from Africa. Looking outward.</p><h1 className="display flex max-w-[min(100%,48rem)] flex-col items-start text-left text-[clamp(2.35rem,5.2vw,4.5rem)] leading-[0.98] md:leading-[1.02] tracking-[-0.04em] [-webkit-text-stroke:0.45px_rgba(19,36,27,0.32)]"><span className="pl-1">Converting Creator</span><span className="pl-1">Influence into</span><span className="pl-1"><span className="text-rose">Measurable</span>{" "}Brand <span className="text-rose">Growth.</span></span></h1><p className="mt-5 max-w-[34rem] self-start text-left text-[0.94rem] leading-[1.5] text-forest/80 md:mt-8 md:text-[1.22rem] md:leading-snug">Bloomlinx is an independent beauty creative and performance advertising agency. We connect creator-led UGC production and paid social through one brand-first approach for beauty brands in African and international markets.</p><div className="mt-6 flex flex-wrap items-center justify-start gap-x-6 gap-y-3 md:mt-10"><a href="/contact#enquiry" className="inline-flex items-center gap-3 rounded-full bg-forest px-6 py-3.5 text-[0.95rem] font-medium text-cream shadow-md transition hover:bg-moss">Book a Discovery Call</a><TextLink href="#approach" className="text-forest">Explore Our Approach</TextLink></div></div><div className="relative h-[390px] w-full md:hidden"><img src="/images/hero.png" alt="Beauty portrait holding a skincare product" width={1800} height={1200} className="h-full w-full object-cover object-[76%_center]" loading="eager" decoding="async"/><div className="absolute inset-x-0 top-0 h-20 bg-gradient-to-b from-cream to-transparent"/></div><div className="relative z-10 mx-auto -mt-8 w-full max-w-[1680px] px-3 md:mt-0 md:px-6"><div className="grid grid-cols-2 gap-x-3 gap-y-4 rounded-t-[22px] bg-paper/95 px-4 py-5 shadow-[0_-10px_40px_-20px_rgba(19,36,27,0.3)] backdrop-blur md:grid-cols-4 md:rounded-t-[34px] md:px-10 md:py-8">{features.map((f,i)=><div key={f.title} className={"flex items-center gap-3 md:gap-5 md:px-6 "+(i>0?"md:border-l md:border-forest/15 ":"")+(i===0?"md:pl-0":"")}><f.icon strokeWidth={1.2} className="h-7 w-7 shrink-0 md:h-12 md:w-12"/><div><p className="text-[0.72rem] font-medium leading-tight md:text-[1.05rem]">{f.title}</p><p className="mt-0.5 text-[0.64rem] leading-tight text-forest/55 md:text-[0.9rem]">{f.sub}</p></div></div>)}</div></div></header>;}
