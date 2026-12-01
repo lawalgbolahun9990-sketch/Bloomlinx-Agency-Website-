@@ -5,8 +5,8 @@ import Hero from "./components/Hero";
 import Footer from "./components/Footer";
 import Analytics from "./components/Analytics";
 import StickyMobileCTA from "./components/StickyMobileCTA";
-import { About,Approach,Creators,FAQ,GlobalReach,Services,Showcase } from "./components/Sections";
-import { PositioningSection,CampaignStructureSection,BestFitSection } from "./components/HomeExtras";
+import { About,Approach,Creators,FAQ,GlobalReach } from "./components/Sections";
+import { BestFitSection } from "./components/HomeExtras";
 import ProofSection from "./components/Proof";
 
 import AboutPage from "./pages/AboutPage";
@@ -46,7 +46,7 @@ function HomePage(){
  {question:"How do TikTok Spark Ads and Meta Partnership Ads fit in?",answer:"They allow eligible creator content to be used in paid social placements, subject to creator authorisation, account permissions and the campaign's agreed usage terms."}
  ];
  const faqSchema={"@context":"https://schema.org","@type":"FAQPage","mainEntity":faq.map(item=>({"@type":"Question",name:item.question,acceptedAnswer:{"@type":"Answer",text:item.answer}}))};
- return <main id="main-content"><Hero/><About/><Approach/><Showcase/><PositioningSection/><Services/><CampaignStructureSection/><Creators/><ProofSection/><GlobalReach/><BestFitSection/><FAQ/><script type="application/ld+json" dangerouslySetInnerHTML={{__html:JSON.stringify(faqSchema)}}/></main>;
+ return <main id="main-content"><Hero/><About/><Approach/><Creators/><ProofSection/><GlobalReach/><BestFitSection/><FAQ/><script type="application/ld+json" dangerouslySetInnerHTML={{__html:JSON.stringify(faqSchema)}}/></main>;
 }
 export default function App(){
  const path=window.location.pathname.replace(/\/+$/,"")||"/";
