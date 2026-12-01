@@ -399,7 +399,9 @@ export function Creators() {
           </Reveal>
         ))}
       </div>
-      <p className="mt-8 max-w-2xl text-xs leading-relaxed text-forest/55">Creator profiles are shown with their consent.</p>
+      <p className="mt-8 max-w-2xl text-xs leading-relaxed text-forest/55">
+        Figures are approximate and should be reconfirmed before publication. Creator profiles are shown with their consent.
+      </p>
       <div className="mt-6">
         <TextLink href="https://creators.bloomlinxagency.com">Explore the network</TextLink>
       </div>
@@ -449,11 +451,16 @@ export function GlobalReach() {
 /* FAQ                                                                 */
 /* ------------------------------------------------------------------ */
 const faqs = [
-  ["How does pricing work?", "[pricing default]"],
-  ["What is the typical campaign timeline?", "[typical timeline]"],
-  ["How are creators selected?", "We assess audience relevance, location, category experience, content quality and fit with the campaign brief."],
-  ["Who owns the content?", "[content usage default] Full ownership, licensing, paid advertising permissions and usage periods are set out in the campaign agreement and our terms."],
-  ["How often is performance reported?", "[reporting frequency] Reports cover campaign objectives, platform data, creative performance and next steps."]
+  ["What does Bloomlinx do?", "Bloomlinx is an independent beauty creative and performance advertising agency. We connect creative strategy, creator-led UGC production and paid social into one approach."],
+  ["Which advertising formats do you work with?", "Our paid social work focuses on TikTok Spark Ads and Meta Partnership Ads."],
+  ["How does pricing work?", "The agency fee is agreed separately according to the services and campaign scope. Creator compensation and paid media budgets are discussed separately for each engagement."],
+  ["Is there a minimum engagement?", "We do not publish a fixed minimum on the website. The appropriate scope depends on the brief and is discussed during the discovery process."],
+  ["How long does a campaign take?", "Timing depends on the scope, creator availability, production requirements and approval process. A proposed schedule is discussed after the brief is understood."],
+  ["How are creators selected?", "We consider the campaign objective, audience relevance, market, category, content quality and creative fit. Follower count is only one consideration."],
+  ["Which markets does Bloomlinx work in?", "Bloomlinx is built from Africa with an international outlook. Specific market availability is assessed against each campaign brief."],
+  ["How is performance reported?", "Reporting scope and measures are agreed before activation. Campaign reporting should reflect the objectives, media activity and available platform data."],
+  ["Who owns the content and how can it be used?", "Content usage, licensing, paid amplification permissions and duration must be agreed in writing for each campaign before publication or advertising."],
+  ["How do TikTok Spark Ads and Meta Partnership Ads fit in?", "They allow eligible creator content to be used in paid social placements, subject to creator authorisation, account permissions and the campaign's agreed usage terms."]
 ]
 
 export function FAQ() {
