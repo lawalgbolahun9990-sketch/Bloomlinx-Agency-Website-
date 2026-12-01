@@ -3,8 +3,10 @@ import Nav from "./components/Nav";
 import Hero from "./components/Hero";
 import Footer from "./components/Footer";
 import Analytics from "./components/Analytics";
-import { Creators,FAQ } from "./components/Sections";
-import { HomeServices,HomeProcess,ClosingCTA,SampleCampaignSection } from "./components/HomeSections";
+import StickyMobileCTA from "./components/StickyMobileCTA";
+import { About,Approach,Creators,FAQ,GlobalReach,Services,Showcase } from "./components/Sections";
+import { PositioningSection,CampaignStructureSection,BestFitSection } from "./components/HomeExtras";
+import ProofSection from "./components/Proof";
 
 import AboutPage from "./pages/AboutPage";
 import StudioPage from "./pages/StudioPage";
@@ -31,14 +33,19 @@ const pageMeta:Record<string,{title:string;description:string}>={
 };
 function HomePage(){
  const faq=[
- {question:"How does pricing work?",answer:"[pricing default]"},
- {question:"What is the typical campaign timeline?",answer:"[typical timeline]"},
- {question:"How are creators selected?",answer:"We assess audience relevance, location, category experience, content quality and fit with the campaign brief."},
- {question:"Who owns the content?",answer:"[content usage default] Full ownership, licensing, paid advertising permissions and usage periods are set out in the campaign agreement and our terms."},
- {question:"How often is performance reported?",answer:"[reporting frequency] Reports cover campaign objectives, platform data, creative performance and next steps."}
+ {question:"What does Bloomlinx do?",answer:"Bloomlinx is an independent beauty creative and performance advertising agency. We connect creative strategy, creator-led UGC production and paid social into one approach."},
+ {question:"Which advertising formats do you work with?",answer:"Our paid social work focuses on TikTok Spark Ads and Meta Partnership Ads."},
+ {question:"How does pricing work?",answer:"The agency fee is agreed separately according to the services and campaign scope. Creator compensation and paid media budgets are discussed separately for each engagement."},
+ {question:"Is there a minimum engagement?",answer:"We do not publish a fixed minimum on the website. The appropriate scope depends on the brief and is discussed during the discovery process."},
+ {question:"How long does a campaign take?",answer:"Timing depends on the scope, creator availability, production requirements and approval process. A proposed schedule is discussed after the brief is understood."},
+ {question:"How are creators selected?",answer:"We consider the campaign objective, audience relevance, market, category, content quality and creative fit. Follower count is only one consideration."},
+ {question:"Which markets does Bloomlinx work in?",answer:"Bloomlinx is built from Africa with an international outlook. Specific market availability is assessed against each campaign brief."},
+ {question:"How is performance reported?",answer:"Reporting scope and measures are agreed before activation. Campaign reporting should reflect the objectives, media activity and available platform data."},
+ {question:"Who owns the content and how can it be used?",answer:"Content usage, licensing, paid amplification permissions and duration must be agreed in writing for each campaign before publication or advertising."},
+ {question:"How do TikTok Spark Ads and Meta Partnership Ads fit in?",answer:"They allow eligible creator content to be used in paid social placements, subject to creator authorisation, account permissions and the campaign's agreed usage terms."}
  ];
  const faqSchema={"@context":"https://schema.org","@type":"FAQPage","mainEntity":faq.map(item=>({"@type":"Question",name:item.question,acceptedAnswer:{"@type":"Answer",text:item.answer}}))};
- return <main id="main-content"><Hero/><HomeServices/><SampleCampaignSection/><HomeProcess/><Creators/><FAQ/><ClosingCTA/><script type="application/ld+json" dangerouslySetInnerHTML={{__html:JSON.stringify(faqSchema)}}/></main>;
+ return <main id="main-content"><Hero/><About/><Approach/><Showcase/><PositioningSection/><Services/><CampaignStructureSection/><Creators/><ProofSection/><GlobalReach/><BestFitSection/><FAQ/><script type="application/ld+json" dangerouslySetInnerHTML={{__html:JSON.stringify(faqSchema)}}/></main>;
 }
 export default function App(){
  const path=window.location.pathname.replace(/\/+$/,"")||"/";
@@ -63,5 +70,5 @@ export default function App(){
   if(path==="/services")structured.push({"@context":"https://schema.org","@type":"Service","name":"Beauty creative and performance advertising","provider":{"@type":"Organization","name":"Bloomlinx Agency","url":site},"serviceType":["Creative strategy","Creator-led UGC production","TikTok Spark Ads","Meta Partnership Ads","Campaign optimisation"],"areaServed":["Africa","International markets"]});
   let schema=document.getElementById("bloomlinx-global-schema") as HTMLScriptElement|null;if(!schema){schema=document.createElement("script");schema.id="bloomlinx-global-schema";schema.type="application/ld+json";document.head.appendChild(schema);}schema.text=JSON.stringify(structured);
  },[path,meta.title,meta.description,known]);
- return <div className="min-h-screen bg-cream"><a href="#main-content" className="skip-link">Skip to content</a><Nav/>{path==="/"?<HomePage/>:Page?<Page/>:<NotFoundPage/>}<Footer/><Analytics/></div>;
+ return <div className="min-h-screen bg-cream"><a href="#main-content" className="skip-link">Skip to content</a><Nav/>{path==="/"?<HomePage/>:Page?<Page/>:<NotFoundPage/>}<Footer/>{path==="/"&&<StickyMobileCTA/>}<Analytics/></div>;
 }
