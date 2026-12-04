@@ -1,12 +1,8 @@
 import { useEffect,type ComponentType } from "react";
 import Nav from "./components/Nav";
-import Hero from "./components/Hero";
+import HomeRedesign from "./pages/HomeRedesign";
 import Footer from "./components/Footer";
 import Analytics from "./components/Analytics";
-import StickyMobileCTA from "./components/StickyMobileCTA";
-import { About,Approach,Creators,FAQ } from "./components/Sections";
-
-import ProofSection from "./components/Proof";
 
 import AboutPage from "./pages/AboutPage";
 import StudioPage from "./pages/StudioPage";
@@ -31,22 +27,6 @@ const pageMeta:Record<string,{title:string;description:string}>={
  "/terms":{title:"Website Terms | Bloomlinx Agency",description:"Terms governing access to and use of the Bloomlinx Agency website."},
  "/404":{title:"Page Not Found | Bloomlinx Agency",description:"The page you requested could not be found. Explore Bloomlinx Agency."}
 };
-function HomePage(){
- const faq=[
- {question:"What does Bloomlinx do?",answer:"Bloomlinx is an independent beauty creative and performance advertising agency. We connect creative strategy, creator-led UGC production and paid social into one approach."},
- {question:"Which advertising formats do you work with?",answer:"Our paid social work focuses on TikTok Spark Ads and Meta Partnership Ads."},
- {question:"How does pricing work?",answer:"The agency fee is agreed separately according to the services and campaign scope. Creator compensation and paid media budgets are discussed separately for each engagement."},
- {question:"Is there a minimum engagement?",answer:"We do not publish a fixed minimum on the website. The appropriate scope depends on the brief and is discussed during the discovery process."},
- {question:"How long does a campaign take?",answer:"Timing depends on the scope, creator availability, production requirements and approval process. A proposed schedule is discussed after the brief is understood."},
- {question:"How are creators selected?",answer:"We consider the campaign objective, audience relevance, market, category, content quality and creative fit. Follower count is only one consideration."},
- {question:"Which markets does Bloomlinx work in?",answer:"Bloomlinx is built from Africa with an international outlook. Specific market availability is assessed against each campaign brief."},
- {question:"How is performance reported?",answer:"Reporting scope and measures are agreed before activation. Campaign reporting should reflect the objectives, media activity and available platform data."},
- {question:"Who owns the content and how can it be used?",answer:"Content usage, licensing, paid amplification permissions and duration must be agreed in writing for each campaign before publication or advertising."},
- {question:"How do TikTok Spark Ads and Meta Partnership Ads fit in?",answer:"They allow eligible creator content to be used in paid social placements, subject to creator authorisation, account permissions and the campaign's agreed usage terms."}
- ];
- const faqSchema={"@context":"https://schema.org","@type":"FAQPage","mainEntity":faq.map(item=>({"@type":"Question",name:item.question,acceptedAnswer:{"@type":"Answer",text:item.answer}}))};
- return <main id="main-content"><Hero/><About/><Approach/><Creators/><ProofSection/><FAQ/><script type="application/ld+json" dangerouslySetInnerHTML={{__html:JSON.stringify(faqSchema)}}/></main>;
-}
 export default function App(){
  const path=window.location.pathname.replace(/\/+$/,"")||"/";
  const pages:Record<string,ComponentType>={"/about":AboutPage,"/studio":StudioPage,"/campaign-fit":StudioPage,"/services":ServicesPage,"/how-we-work":HowWeWorkPage,"/creators":CreatorsPage,"/contact":ContactPage,"/privacy":PrivacyPage,"/terms":TermsPage,"/404":NotFoundPage};
@@ -58,8 +38,8 @@ export default function App(){
   const canonicalPath=path==="/studio"?"/campaign-fit":path;
   const canonical=new URL(path==="/404"||!known?"/":canonicalPath,site).toString();
   setMeta("description",meta.description);
-  // TODO: When Bloomlinx confirms launch, remove the noindex, nofollow setting and enable index, follow for production pages.
-  setMeta("robots","noindex, nofollow");
+  const productionHost = ["bloomlinxagency.com", "www.bloomlinxagency.com"].includes(window.location.hostname);
+  setMeta("robots", productionHost ? "index, follow" : "noindex, nofollow");
   setMeta("og:type","website","property");setMeta("og:site_name","Bloomlinx Agency","property");setMeta("og:title",meta.title,"property");setMeta("og:description",meta.description,"property");setMeta("og:url",canonical,"property");setMeta("og:image",new URL("/og-image.svg",site).toString(),"property");
   setMeta("twitter:card","summary_large_image");setMeta("twitter:title",meta.title);setMeta("twitter:description",meta.description);setMeta("twitter:image",new URL("/og-image.svg",site).toString());
   let canonicalLink=document.head.querySelector<HTMLLinkElement>('link[rel="canonical"]');if(!canonicalLink){canonicalLink=document.createElement("link");canonicalLink.rel="canonical";document.head.appendChild(canonicalLink);}canonicalLink.href=canonical;
@@ -70,5 +50,5 @@ export default function App(){
   if(path==="/services")structured.push({"@context":"https://schema.org","@type":"Service","name":"Beauty creative and performance advertising","provider":{"@type":"Organization","name":"Bloomlinx Agency","url":site},"serviceType":["Creative strategy","Creator-led UGC production","TikTok Spark Ads","Meta Partnership Ads","Campaign optimisation"],"areaServed":["Africa","International markets"]});
   let schema=document.getElementById("bloomlinx-global-schema") as HTMLScriptElement|null;if(!schema){schema=document.createElement("script");schema.id="bloomlinx-global-schema";schema.type="application/ld+json";document.head.appendChild(schema);}schema.text=JSON.stringify(structured);
  },[path,meta.title,meta.description,known]);
- return <div className="min-h-screen bg-cream"><a href="#main-content" className="skip-link">Skip to content</a><Nav/>{path==="/"?<HomePage/>:Page?<Page/>:<NotFoundPage/>}<Footer/>{path==="/"&&<StickyMobileCTA/>}<Analytics/></div>;
+ return <div className="min-h-screen bg-cream"><a href="#main-content" className="skip-link">Skip to content</a><Nav/>{path==="/"?<HomeRedesign/>:Page?<Page/>:<NotFoundPage/>}<Footer/><Analytics/></div>;
 }
