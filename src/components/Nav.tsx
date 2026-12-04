@@ -3,7 +3,7 @@ import { ArrowRight,Menu,X } from "lucide-react";
 export function Logo({className=""}:{className?:string}){return <a href="/" className={"inline-flex items-center gap-2.5 text-forest "+className} aria-label="Bloomlinx home"><img src="/favicon.svg" alt="" aria-hidden="true" className="h-8 w-8 shrink-0 object-contain md:h-9 md:w-9"/><span className="flex flex-col items-start gap-[3px] font-brand text-forest"><span className="text-[1.42rem] font-extrabold leading-[0.9] tracking-[-0.055em] md:text-[1.62rem]">Bloomlinx</span><span className="pl-[1px] text-[0.72rem] font-bold uppercase leading-none tracking-[0.25em] md:text-[0.78rem]">Agency</span></span></a>;}
 const links=[["Services","/#services"],["Our Process","/#process"],["Campaign Concept","/#campaign"],["Measurement","/#measurement"],["About","/#about"]];
 export default function Nav(){
- const [open,setOpen]=useState(false);const [scrolled,setScrolled]=useState(false);const path=window.location.pathname.replace(/\/+$/,"")||"/";const isHome=path==="/";
+ const [open,setOpen]=useState(false);const path=window.location.pathname.replace(/\/+$/,"")||"/";
  const active=(href:string)=>path===href||path.startsWith(href+"/");
  useEffect(()=>{document.body.style.overflow=open?"hidden":"";return()=>{document.body.style.overflow="";};},[open]);
  const navSurface="border-forest/10 bg-cream/95 shadow-[0_4px_24px_rgba(36,42,37,0.05)]";
