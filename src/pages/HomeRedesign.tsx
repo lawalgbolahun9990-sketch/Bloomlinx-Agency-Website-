@@ -1,4 +1,4 @@
-import { ArrowDown, ArrowRight, ArrowUpRight, BarChart3, Check, Instagram, MousePointer2, Play, Target, Users } from "lucide-react";
+import { ArrowDown, ArrowRight, ArrowUpRight, BarChart3, Check, MousePointer2, Play, Target } from "lucide-react";
 
 const contact = "/contact#enquiry";
 const services = [
@@ -60,11 +60,11 @@ export default function HomeRedesign() {
 
     <section className="process-section" id="process">
       <div className="process-top"><div><p className="section-note">How we work</p><h2 className="editorial-heading">From business problem to <em>better decisions.</em></h2></div><p>Our process connects strategy, creative execution and measurement. The exact scope depends on the campaign, but the thinking stays consistent.</p></div>
-      <div className="process-layout"><div className="process-image"><img src="/images/strategy-first.jpg" alt="Creative planning for a beauty marketing campaign" loading="lazy"/><div>THE BLOOMLINX APPROACH</div></div><ol className="process-steps">{stages.map(([n,title,desc])=><li key={n}><span>{n}</span><div><h3>{title}</h3><p>{desc}</p></div><Check size={17}/></li>)}</ol></div>
+      <div className="process-layout"><div className="process-image"><img src="/images/campaign.jpg" alt="Creative planning for a beauty marketing campaign" loading="lazy"/><div>THE BLOOMLINX APPROACH</div></div><ol className="process-steps">{stages.map(([n,title,desc])=><li key={n}><span>{n}</span><div><h3>{title}</h3><p>{desc}</p></div><Check size={17}/></li>)}</ol></div>
     </section>
 
     <section className="campaign-section" id="campaign">
-      <div className="campaign-art"><img src="/images/product-story.jpg" alt="Beauty product campaign image" loading="lazy"/><div className="campaign-art-label">CONCEPT / 001</div></div>
+      <div className="campaign-art"><img src="/images/texture.jpg" alt="Beauty product campaign image" loading="lazy"/><div className="campaign-art-label">CONCEPT / 001</div></div>
       <div className="campaign-copy"><p className="section-note">Illustrative campaign concept</p><h2>A skincare launch, <em>planned with purpose.</em></h2><p className="campaign-disclaimer">A hypothetical example. This is not completed client work and contains no campaign results.</p>
         <div className="campaign-brief"><div><span>THE CHALLENGE</span><p>A skincare brand is introducing a new serum. The audience needs to understand what the product does and why it belongs in their routine.</p></div><div><span>THE OBJECTIVE</span><p>Build product awareness and support consideration and first purchases.</p></div><div><span>THE AUDIENCE</span><p>People actively interested in skincare routines, ingredient education and product demonstrations in the chosen launch market.</p></div><div><span>THE CAMPAIGN</span><p>Creator-led routine videos and product explainers, supported by UGC assets and paid Meta and TikTok distribution.</p></div><div><span>THE MEASUREMENT</span><p>Review reach, views, engagement, click-throughs, website activity, conversions and spend against the agreed objective.</p></div></div>
         <a className="text-link" href={contact}>Discuss a campaign like this <ArrowUpRight size={16}/></a>
@@ -82,7 +82,7 @@ export default function HomeRedesign() {
 
     <section className="about-section" id="about">
       <div className="about-copy"><p className="section-note">About Bloomlinx</p><h2>Beauty marketing should understand <em>the business behind the product.</em></h2><p>Bloomlinx is a beauty-focused marketing and advertising agency built in Nigeria, working towards African and international markets.</p><p>Our approach brings brand understanding, creator-led content, paid social and campaign measurement into one connected process. We do not assume every brand needs the same channel or creator. The brief determines the approach.</p><a className="text-link" href="/about">More about Bloomlinx <ArrowUpRight size={16}/></a></div>
-      <div className="about-image"><img src="/images/people-influence.jpg" alt="Beauty creator and product in a lifestyle setting" loading="lazy"/><div>BEAUTY / PEOPLE / CULTURE</div></div>
+      <div className="about-image"><img src="/images/creator-3.jpg" alt="Beauty creator and product in a lifestyle setting" loading="lazy"/><div>BEAUTY / PEOPLE / CULTURE</div></div>
     </section>
 
     <section className="final-cta" id="contact"><div><p className="section-note">Start a conversation</p><h2>What does your <em>brand need next?</em></h2><p>Tell us about your product, audience and marketing objective. We can start with the problem you want to solve.</p></div><a href={contact} className="button-light">Book a Discovery Call <ArrowUpRight size={18}/></a><span className="cta-watermark">B.</span></section>
