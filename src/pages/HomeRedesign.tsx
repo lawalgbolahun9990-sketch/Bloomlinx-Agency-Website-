@@ -1,7 +1,8 @@
 import { ArrowDown, ArrowUpRight, BarChart3, Check, MousePointer2, Play, Target } from "lucide-react";
 import type { ReactNode } from "react";
 
-const contact = "/contact#booking";
+const contact = "/contact#enquiry";
+const booking = "/contact#booking";
 const services = [
   { number: "01", title: "Influencer marketing", intro: "Creator partnerships built around the brand brief.", body: "We identify creators by audience relevance, market, category and content fit. Then we plan the campaign, coordinate the partnership and review what it delivers.", detail: "Creator research · Campaign planning · Coordination · Reporting", tone: "service-coral", image: "/images/creator-1.jpg", alt: "Beauty creator portrait from Bloomlinx's existing image library" },
   { number: "02", title: "UGC campaigns", intro: "Useful content, made with a clear job to do.", body: "We plan creator-led content around product education, routines, demonstrations and brand stories. Each brief defines the intended message, format and usage before production.", detail: "Creative direction · Creator briefs · Content coordination · Usage planning", tone: "service-yellow", image: "/images/creator-film.jpg", alt: "Creator-led beauty content production" },
@@ -22,7 +23,7 @@ const metrics = [
   ["Attention", "Reach · Impressions · Views"],
   ["Response", "Engagement · Audience growth · Clicks"],
   ["Action", "Website visits · Leads · Conversions · Sales"],
-  ["Efficiency", "Ad spend · Cost per result · ROAS"]
+  ["Efficiency", "Ad spend · Cost per result · Return on ad spend (ROAS)"]
 ];
 
 function SectionTitle({ children, note }: { children: ReactNode; note?: string }) {
@@ -36,12 +37,12 @@ export default function HomeRedesign() {
         <p className="hero-kicker">Beauty marketing · Africa & international</p>
         <h1>Marketing for <em>beauty</em> brands.</h1>
         <p className="hero-description">We plan and execute influencer campaigns, UGC and paid advertising for beauty brands — then measure what the work achieves.</p>
-        <div className="hero-actions"><a className="button-dark" href={contact}>Book a Discovery Call <ArrowUpRight size={17}/></a><a className="text-link" href="#services">Explore our services <ArrowDown size={15}/></a></div>
+        <div className="hero-actions"><a className="button-dark" href={booking}>Book a Discovery Call <ArrowUpRight size={17}/></a><a className="text-link" href="#services">Explore our services <ArrowDown size={15}/></a></div>
         <p className="hero-footnote">Skincare · Makeup · Haircare · Fragrance · Body care</p>
       </div>
       <div className="home-hero-visual">
         <img src="/images/hero.png" alt="Beauty portrait holding a skincare product" fetchPriority="high" decoding="async"/>
-        <div className="hero-image-caption"><span>BEAUTY, IN ITS ELEMENT</span><span>01 / 04</span></div>
+        <div className="hero-image-caption"><span>BEAUTY, IN ITS ELEMENT</span><span>BLOOMLINX / BEAUTY MARKETING</span></div>
         <div className="hero-stamp"><span>BRAND</span><b>FIRST.</b></div>
       </div>
       <div className="hero-bottom"><span>Bloomlinx Agency</span><span>Creative strategy / Creator campaigns / Paid media</span><a href="#approach" aria-label="Scroll to our approach"><ArrowDown size={18}/></a></div>
@@ -82,10 +83,10 @@ export default function HomeRedesign() {
     </section>
 
     <section className="about-section" id="about">
-      <div className="about-copy"><p className="section-note">About Bloomlinx</p><h2>Beauty marketing should understand <em>the business behind the product.</em></h2><p>Bloomlinx is a beauty-focused marketing and advertising agency built in Nigeria, working towards African and international markets.</p><p>Our approach brings brand understanding, creator-led content, paid social and campaign measurement into one connected process. We do not assume every brand needs the same channel or creator. The brief determines the approach.</p><a className="text-link" href="/about">More about Bloomlinx <ArrowUpRight size={16}/></a></div>
+      <div className="about-copy"><p className="section-note">About Bloomlinx</p><h2>Beauty marketing should understand <em>the business behind the product.</em></h2><p>Bloomlinx is a beauty-focused marketing and advertising agency built in Nigeria, serving African and international beauty brands.</p><p>Our approach brings brand understanding, creator-led content, paid social and campaign measurement into one connected process. We do not assume every brand needs the same channel or creator. The brief determines the approach.</p><a className="text-link" href="/about">More about Bloomlinx <ArrowUpRight size={16}/></a></div>
       <div className="about-image"><img src="/images/creator-3.jpg" alt="Beauty creator and product in a lifestyle setting" loading="lazy"/><div>BEAUTY / PEOPLE / CULTURE</div></div>
     </section>
 
-    <section className="final-cta" id="contact"><div><p className="section-note">Start a conversation</p><h2>What does your <em>brand need next?</em></h2><p>Tell us about your product, audience and marketing objective. We can start with the problem you want to solve.</p></div><a href={contact} className="button-light">Book a Discovery Call <ArrowUpRight size={18}/></a><span className="cta-watermark">B.</span></section>
+    <section className="final-cta" id="contact"><div><p className="section-note">Start a conversation</p><h2>What does your <em>brand need next?</em></h2><p>Tell us about your product, audience and marketing objective. We can start with the problem you want to solve.</p></div><a href={booking} className="button-light">Book a Discovery Call <ArrowUpRight size={18}/></a><span className="cta-watermark">B.</span></section>
   </main>;
 }
