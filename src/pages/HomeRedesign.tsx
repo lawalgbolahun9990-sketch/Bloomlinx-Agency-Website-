@@ -1,4 +1,5 @@
-import { ArrowDown, ArrowRight, ArrowUpRight, BarChart3, Check, MousePointer2, Play, Target } from "lucide-react";
+import { ArrowDown, ArrowUpRight, BarChart3, Check, MousePointer2, Play, Target } from "lucide-react";
+import type { ReactNode } from "react";
 
 const contact = "/contact#enquiry";
 const services = [
@@ -24,7 +25,7 @@ const metrics = [
   ["Efficiency", "Ad spend · Cost per result · ROAS"]
 ];
 
-function SectionTitle({ children, note }: { children: React.ReactNode; note?: string }) {
+function SectionTitle({ children, note }: { children: ReactNode; note?: string }) {
   return <div className="max-w-3xl"><p className="section-note">{note}</p><h2 className="editorial-heading">{children}</h2></div>;
 }
 
