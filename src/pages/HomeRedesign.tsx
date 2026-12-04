@@ -1,4 +1,4 @@
-import { ArrowDown, ArrowUpRight, BarChart3, Check, MousePointer2, Play, Target } from "lucide-react";
+import { ArrowDown, ArrowRight, ArrowUpRight, BarChart3, Check, MousePointer2, Play, Target } from "lucide-react";
 import type { ReactNode } from "react";
 
 const contact = "/contact#enquiry";
