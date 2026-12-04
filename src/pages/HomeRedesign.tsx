@@ -1,7 +1,7 @@
 import { ArrowDown, ArrowUpRight, BarChart3, Check, MousePointer2, Play, Target } from "lucide-react";
 import type { ReactNode } from "react";
 
-const contact = "/contact#enquiry";
+const contact = "/contact#booking";
 const services = [
   { number: "01", title: "Influencer marketing", intro: "Creator partnerships built around the brand brief.", body: "We identify creators by audience relevance, market, category and content fit. Then we plan the campaign, coordinate the partnership and review what it delivers.", detail: "Creator research · Campaign planning · Coordination · Reporting", tone: "service-coral", image: "/images/creator-1.jpg", alt: "Beauty creator portrait from Bloomlinx's existing image library" },
   { number: "02", title: "UGC campaigns", intro: "Useful content, made with a clear job to do.", body: "We plan creator-led content around product education, routines, demonstrations and brand stories. Each brief defines the intended message, format and usage before production.", detail: "Creative direction · Creator briefs · Content coordination · Usage planning", tone: "service-yellow", image: "/images/creator-film.jpg", alt: "Creator-led beauty content production" },
